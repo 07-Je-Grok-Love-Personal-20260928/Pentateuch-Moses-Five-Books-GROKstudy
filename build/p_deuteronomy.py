@@ -2,9 +2,11 @@
 from lib import *
 import enrich
 import maps,lmap
+import iconmap
 HERO=hero('📜 第五卷 · 34 章 · 圣约更新之书','申命记 <small style="font-size:.5em;color:var(--mut)">Deuteronomy · דְּבָרִים</small>',
  '一句话：<b>在进入应许之地之前，摩西向新的一代重述神的作为与律法，呼召他们尽心爱耶和华、拣选生命，并以圣约更新的方式把百姓交给约书亚。</b>「申命」= 再次申明（希腊文 deuteronomion「第二律法」，源自七十士译本对17:18「律法书的副本」的翻译）。',('📜','❤️','⛰️'),LEGEND)
 S=[]
+S.append(iconmap.block('deuteronomy'))
 S.append(part('p-intro','📌','总纲'))
 S.append(sec('core','💎','核心一把抓',
  call('core','一句话','在进迦南前，摩西重申圣约：'+mk('听、爱、记念、选择生命','app')+'；律法写在外面，神还要使人'+mk('心里受割礼','ch')+'。')

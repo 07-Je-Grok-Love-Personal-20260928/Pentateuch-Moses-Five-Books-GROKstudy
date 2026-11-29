@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 from lib import *
 import json,os
+import iconmap
 HERO=hero('🔗 来源 · 核对报告 · 版本','来源与核对','本站的信条引文全部来自 ccifellowship.org，并在发布前逐条在线核对；其他改革宗网站作为参考与背景资料。',('🔗','✅','📑'),'')
 def build_body():
     S=[]
+    S.append(iconmap.block('sources'))
     vf='verify.json'; v=json.load(open(vf)) if os.path.exists(vf) else None
     S.append(part('p-verify','✅','核对与原文'))
     if v:
@@ -19,7 +21,7 @@ def build_body():
     S.append(sec('refs','📚','参考网站（背景与教义立场）',UL(*[f'<a href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u in [
      ('ccreformed.org（基督教华人改革宗教会）三项联合信条','https://www.ccreformed.org/threeforms/'),('reformedbeginner.net 为什么再版论如此有争议？','https://www.reformedbeginner.net/why-is-republication-so-controversial/'),('reformedbeginner.net 加尔文论新旧约的连续性','https://www.reformedbeginner.net/sacramental-scaffolding-calvin-on-the-continuity-of-the-old-and-new-covenants/'),('reformedbeginner.net 大公信经','https://www.reformedbeginner.net/ecumenical-creeds/'),('reformedbeginner.net 关于异端','https://www.reformedbeginner.net/all-about-heresy/'),('canrc.org 加拿大改革宗教会 · 合一','https://canrc.org/unity'),('urcna.org 联合改革宗教会 · 三项联合信条','https://www.urcna.org/threeforms'),('heritagereformed.com 传承改革宗教会 · 教义重点','https://heritagereformed.com/about-the-hrc/doctrinal-emphasis-major-teachings/'),('prca.org 新教改革宗教会 · 多特信经','https://www.prca.org/about/official-standards/creeds/three-forms-of-unity/canons-of-dordrecht'),('opc.org 正统长老会 · 信条','https://www.opc.org/confessions.html'),('canadianreformedseminary.ca 加拿大改革宗神学院','https://canadianreformedseminary.ca/about/who-we-are/'),('wts.edu 威斯敏斯特神学院 · 历史','https://www.wts.edu/about/history'),('crts.edu','https://crts.edu/en/intro/')]]),'#0ea5e9','#6366f1','03'))
     
-    S.append(sec('ver','🏷️','版本历史',table(['版本','日期（台北时间）','说明'],[['v1.0.0','2026-10-23','首次发布：总览、五卷书、圣约神学、地图·时间线、三大信经、信条与五经、记忆中心、来源与核对报告。'],['v2.0.0','2026-11-14','新增多幅地图与情景示意图、可切换的实时底图（自托管 Leaflet + 自动换源）、笔记标记图例、圣经工程普通话点击播放概述、滚动与动画性能优化、更鲜明的配色与可视化。'],['v3.0.0','2026-11-14','三级可折叠目录（全站页面为一级），目录可拖动改宽并记住宽度；滚动与动画再次优化；章节编号与结构整理。'],['v4.0.0','2026-11-29','资料说明移至各页底部；经文出处可点击弹出和合本修订版（2010）；增补关键字、预表、会幕路径、悖逆模式、十诫与海德堡对照、新约引用；滚动再优化。']]),'#7c3aed','#ec4899','05'))
+    S.append(sec('ver','🏷️','版本历史',table(['版本','日期（台北时间）','说明'],[['v1.0.0','2026-10-23','首次发布：总览、五卷书、圣约神学、地图·时间线、三大信经、信条与五经、记忆中心、来源与核对报告。'],['v2.0.0','2026-11-14','新增多幅地图与情景示意图、可切换的实时底图（自托管 Leaflet + 自动换源）、笔记标记图例、圣经工程普通话点击播放概述、滚动与动画性能优化、更鲜明的配色与可视化。'],['v3.0.0','2026-11-14','三级可折叠目录（全站页面为一级），目录可拖动改宽并记住宽度；滚动与动画再次优化；章节编号与结构整理。'],['v4.0.0','2026-11-29','资料说明移至各页底部；经文出处可点击弹出和合本修订版（2010）；增补关键字、预表、会幕路径、悖逆模式、十诫与海德堡对照、新约引用；滚动再优化。'],['v5.0.0','2026-11-29','各模块增加可切换五种模式的图标记忆地图（一屏图块不截断、可点开要点）；创世记至申命记按章图块；总览、圣约、信经、信条主题、地图与时间线、记忆中心亦同；图块与切换动画。']]),'#7c3aed','#ec4899','05'))
     S.append(endpart())
     S.append(notes_part(
         P('核对方法：构建时记录每一处引文，在线抓取对应 CCI 原页，去除 HTML 标签、空白与脚注标记后，检查引文是否完整包含在原页文字中。'),

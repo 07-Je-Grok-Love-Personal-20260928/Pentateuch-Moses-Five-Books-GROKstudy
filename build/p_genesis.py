@@ -2,9 +2,11 @@
 from lib import *
 import enrich
 import maps,lmap,schematic
+import iconmap
 HERO=hero('🌅 第一卷 · 50 章 · 起源之书','创世记 <small style="font-size:.5em;color:var(--mut)">Genesis · בְּרֵאשִׁית</small>',
  '一句话：<b>神创造万有；人背约堕落；神却应许女人的后裔，并拣选亚伯拉罕一家，使万族因他的后裔得福。</b>前11章是「四大事件」（创造、堕落、洪水、巴别），后39章是「四位人物」（亚伯拉罕、以撒、雅各、约瑟）。',('🌍','🌈','⭐'),LEGEND)
 S=[]
+S.append(iconmap.block('genesis'))
 S.append(part('p-intro','📌','总纲'))
 S.append(sec('core','💎','核心一把抓',
  call('core','一句话','神'+mk('创造万有','core')+'；人'+mk('背约堕落','core')+'；神应许'+mk('女人的后裔','ch')+'，并拣选亚伯拉罕一家，使万族因他的后裔得福。')

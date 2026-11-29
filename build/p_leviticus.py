@@ -2,9 +2,11 @@
 from lib import *
 import enrich
 import lmap,schematic
+import iconmap
 HERO=hero('🐑 第三卷 · 27 章 · 圣洁之书','利未记 <small style="font-size:.5em;color:var(--mut)">Leviticus · וַיִּקְרָא</small>',
  '一句话：<b>圣洁的神既已住在百姓中间，就亲自吩咐有罪的百姓如何借着祭司与献祭亲近祂，并且如何在生活的每个领域分别为圣。</b>前半：<mark class="g">近神之道</mark>（献祭，1–16）；后半：<mark class="t">与神同行</mark>（圣洁，17–27）。',('🐑','🔥','🕯️'),LEGEND)
 S=[]
+S.append(iconmap.block('leviticus'))
 S.append(part('p-intro','📌','总纲'))
 S.append(sec('core','💎','核心一把抓',
  call('core','一句话','圣洁的神要住在有罪的百姓中，因此赐下'+mk('献祭、祭司与洁净','core')+'之路；'+mk('赎罪日','ch')+'是全书心脏，指向基督一次永远的献上。')

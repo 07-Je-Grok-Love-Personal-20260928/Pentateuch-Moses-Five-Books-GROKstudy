@@ -2,11 +2,13 @@
 from lib import *
 import enrich
 import maps,lmap,schematic
+import iconmap
 LIT='全能永在的神，你施行公义的审判，用洪水惩罚了不信和悖逆的世人，因着恩慈，你拯救并保守了信你的挪亚和他的全家。你使顽梗的法老及其军兵葬身红海，却带领你的百姓以色列民在海中走干地——这正是洗礼的象征。'
 LITU='https://ccifellowship.org/books/book-of-praise/liturgical-forms/2'
 HERO=hero('🔥 第二卷 · 40 章 · 救赎之书','出埃及记 <small style="font-size:.5em;color:var(--mut)">Exodus · שְׁמוֹת</small>',
  '一句话：<b>耶和华记念祂与亚伯拉罕的约，用大能的手救赎以色列脱离埃及为奴之家，在西奈与他们立约，并降临住在他们中间。</b>三段：<mark class="g">救赎</mark>（1–18）→ <mark class="t">立约</mark>（19–24）→ <mark class="v">同住</mark>（25–40）。',('🔥','🌊','⛰️'),LEGEND)
 S=[]
+S.append(iconmap.block('exodus'))
 S.append(part('p-intro','📌','总纲'))
 S.append(sec('core','💎','核心一把抓',
  call('core','一句话','耶和华'+mk('听见哀声','core')+'，用大能的手'+mk('救赎','ch')+'祂的百姓，在西奈'+mk('立约','ch')+'，并支搭会幕要'+mk('住在他们中间','ch')+'。')

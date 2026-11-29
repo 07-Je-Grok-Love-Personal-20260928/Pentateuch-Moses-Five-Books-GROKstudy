@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from lib import *
 import re
+import iconmap
 U={k:CR[k]['url'] for k in CR}
 def C(k,frag): 
     assert frag in CR[k]['text'],frag
@@ -25,6 +26,7 @@ HERO=hero('✝️ 三大公教会信经 · 纯净背诵版 + 深度比较','三�
  '使徒信经、尼西亚信经、亚他那修信经——纯净背诵版，可遮盖、首字提示、朗读与放大。下方比较三者的异同、所针对的异端，以及<mark class="g">为什么需要三个而不是一个</mark>。',('✝️','🕊️','👑'),
  chips(('比利时信条第9条：我们甘愿接受三大信经','g'),('海德堡第23问：使徒信经','t')))
 S=[]
+S.append(iconmap.block('creeds'))
 S.append(part('p-recite','📖','纯净背诵'))
 S.append(sec('apostles','🕊️','使徒信经（纯净背诵版）',reader('apostles','🕊️','约2–4世纪 · 起源于罗马教会的洗礼信条（古罗马信经）'),'#0ea5e9','#6366f1','01'))
 S.append(sec('nicene','👑','尼西亚信经（纯净背诵版）',reader('nicene','👑','主后325年尼西亚会议 · 381年君士坦丁堡会议扩充（尼西亚-君士坦丁堡信经）'),'#a855f7','#ec4899','02'))

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import html as _h
-VERSION='v4.0.0'; DATE='2026-11-29'; TAG='v4.0.0-20261129'
-SLUG='pentateuch-20261129-v4-grokstudy'
+VERSION='v5.0.0'; DATE='2026-11-29'; TAG='v5.0.0-20261129'
+SLUG='pentateuch-20261129-v5-grokstudy'
 PAGES=[('index.html','🏠','总览'),('genesis.html','🌅','创世记'),('exodus.html','🔥','出埃及记'),('leviticus.html','🐑','利未记'),('numbers.html','🏕️','民数记'),('deuteronomy.html','📜','申命记'),
 ('covenant.html','🤝','圣约神学'),('atlas.html','🗺️','地图·时间线'),('creeds.html','✝️','三大信经'),('confessions.html','📚','信条与五经'),('memory.html','🧠','记忆中心'),('sources.html','🔗','来源')]
 def page(fn,title,desc,hero,body,bk=None):
@@ -14,7 +14,7 @@ def page(fn,title,desc,hero,body,bk=None):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{_h.escape(title)} · 摩西五经 GROKstudy</title><meta name="description" content="{_h.escape(desc)}">
 <meta name="theme-color" content="#0d1430"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
-<link rel="stylesheet" href="assets/site.css?v={VERSION}"><meta name="view-transition" content="same-origin">
+<link rel="stylesheet" href="assets/site.css?v={VERSION}"><link rel="stylesheet" href="assets/mmap.css?v={VERSION}"><meta name="view-transition" content="same-origin">
 <script>try{{var t=localStorage.getItem('p5-theme');if(t)document.documentElement.dataset.theme=t;var w=localStorage.getItem('p5-tocw');if(w){{var n=+w;if(n>=200&&n<=800)document.documentElement.style.setProperty('--toc',n+'px')}}}}catch(e){{}}</script></head>
 <body><div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div><header class="top"><button class="tb" data-a="toc" aria-label="显示/隐藏目录" title="目录（快捷键 T）">☰</button>
 <a class="brand" href="index.html"><b>摩西五经</b><small>GROKstudy · 欧陆改革宗</small></a><nav class="pnav" aria-label="页面">{nav}</nav>
@@ -24,4 +24,4 @@ def page(fn,title,desc,hero,body,bk=None):
 <div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="拖动以调整目录宽度" tabindex="0"></div></aside><div class="scrim"></div>
 <main id="main"{(" data-bk=\""+bk+"\"" if bk else "")}><div class="hero">{hero}</div>{body}{pager}
 <footer>📜 摩西五经 · 欧陆改革宗深度解读 · <span class="ver">{SLUG}</span> · {VERSION}（{DATE}，台北时间） · 资料说明见本页底部 · <a href="sources.html">来源与核对</a> · 快捷键 T 目录</footer></main>
-<button class="totop" aria-label="回到顶部">↑</button><script src="assets/verse.js?v={VERSION}" defer></script><script src="assets/site.js?v={VERSION}" defer></script></body></html>'''
+<button class="totop" aria-label="回到顶部">↑</button><script src="assets/verse.js?v={VERSION}" defer></script><script src="assets/mmap.js?v={VERSION}" defer></script><script src="assets/site.js?v={VERSION}" defer></script></body></html>'''

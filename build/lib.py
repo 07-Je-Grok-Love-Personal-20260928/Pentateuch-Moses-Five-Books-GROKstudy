@@ -181,6 +181,7 @@ COMMON_NOTES = (
     '文中加引号或引文框的经文按<b>和合本</b>核对。点击经文出处弹出<b>和合本修订版（2010）</b>，经文离线打包自信望爱 <a href="https://bible.fhl.net" target="_blank" rel="noopener">bible.fhl.net</a> JSON API（<code>version=rcuv</code>，<code>gb=1</code> 简体）。未能取得的经节只显示出处与在线链接，<b>不编造经文</b>。',
     '地图有三层：① 离线情景示意图（本站绘制）；② 离线概念方位图与 Natural Earth（公有领域）地理底图；③ 自托管 Leaflet 实时地图，可在 OSM、Humanitarian OSM、CARTO、Esri、OpenTopoMap 等九种无需密钥的底图间切换，瓦片失败自动换源。古代地点多为学界通行推定。',
     '动画概述为圣经工程（BibleProject）官方普通话频道，经核验后以点击方式嵌入（youtube-nocookie），不自动加载播放器；本站神学立场以欧陆改革宗三项联合信条为准。',
+    '图标记忆地图的短标题、完整标题与图标为本站学习辅助，不是信条或圣经原文；一屏图块与完整标题均完整显示、不加省略号。图块可点开看要点并跳到相关段落。',
     '本站为学习用途的个人整理。完整核对报告、参考网站与版本历史见 <a href="sources.html">来源与核对</a>。'
   )
 )

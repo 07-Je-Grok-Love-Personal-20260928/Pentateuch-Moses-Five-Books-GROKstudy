@@ -2,9 +2,11 @@
 from lib import *
 import enrich
 import schematic
+import iconmap
 HERO=hero('🤝 圣约神学 · 欧陆改革宗正统','圣约神学与五经',
  '圣经是一部<b>圣约的历史</b>：神在永恒中定下救赎的计划，在伊甸立工作之约，人背约后立刻启示恩典之约，并在挪亚、亚伯拉罕、摩西、大卫中逐步施行，直到在基督里成全为新约。五经正是这一切的起点。',('🤝','🌈','🔥'),LEGEND)
 S=[]
+S.append(iconmap.block('covenant'))
 S.append(part('p-what','📘','圣约是什么'))
 S.append(sec('pic','🎨','一幅图看创15：谁从肉块中走过',
  schematic.scene('covenant')+call('ch','要点','近东立约要双方走过劈开的牲畜；创15 只有神经过——'+mk('恩典之约由神单方面担保','ch')+'，也预表祂自己担当咒诅。'),'#7c3aed','#f59e0b','00'))

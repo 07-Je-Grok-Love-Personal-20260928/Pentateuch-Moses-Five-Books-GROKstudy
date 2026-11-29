@@ -10,7 +10,7 @@ import shutil
 ST=os.path.join(os.path.dirname(os.path.abspath(__file__)),'static')
 A=os.path.join(OUT,'assets')
 os.makedirs(A,exist_ok=True)
-for fn in ('site.css','site.js','verse.js'):
+for fn in ('site.css','site.js','verse.js','mmap.css','mmap.js'):
     shutil.copy2(os.path.join(ST,fn), os.path.join(A,fn))
 vend_src=os.path.join(ST,'vendor')
 vend_dst=os.path.join(A,'vendor')

@@ -2,9 +2,11 @@
 from lib import *
 import enrich
 import maps,lmap
+import iconmap
 HERO=hero('🏕️ 第四卷 · 36 章 · 旷野之书','民数记 <small style="font-size:.5em;color:var(--mut)">Numbers · בְּמִדְבַּר</small>',
  '一句话：<b>出埃及的一代因不信倒毙旷野，但信实的神保守、管教并带领新的一代来到应许之地的门口。</b>两次数点（1 与 26），两代人；中间是 38 年的漂流。',('🏕️','🐍','⭐'),LEGEND)
 S=[]
+S.append(iconmap.block('numbers'))
 S.append(part('p-intro','📌','总纲'))
 S.append(sec('core','💎','核心一把抓',
  call('core','一句话','神数点祂的军队，百姓却在加低斯'+mk('不信','hard')+'；神审判，却仍'+mk('信实守约','ch')+'，把新一代带到摩押平原。')

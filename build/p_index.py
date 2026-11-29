@@ -2,10 +2,12 @@
 from lib import *
 import enrich
 import lmap
+import iconmap
 HERO=hero('🏛️ 全本圣经视野 → 逐卷深读 · 欧陆改革宗正统','摩西五经 <span style="color:var(--gold)">Torah</span>',
  '创世记 · 出埃及记 · 利未记 · 民数记 · 申命记 —— 从「起初神创造天地」到「摩西站在毗斯迦山顶」。本站以<b>三项联合信条</b>（海德堡要理问答、比利时信条、多特信经）与<b>三大公教会信经</b>为框架，串联时间线、故事线、地理、真实历史背景、古代近东文化、圣经神学与圣约神学。',
  ('📜','🔥','🐑'),LEGEND)
 S=[]
+S.append(iconmap.block('index'))
 S.append(part('p-intro','📌','总纲'))
 S.append(sec('core','💎','一页抓住核心',
  call('core','五经的本质','神'+mk('创造', 'core')+'万有，人'+mk('背约堕落','core')+'，神却以'+mk('恩典之约','ch')+'应许'+mk('女人的后裔','ch')+'，救赎一班子民，住在他们中间，并带他们走向应许之地——这一切在基督里成全。')

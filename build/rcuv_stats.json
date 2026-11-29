@@ -1,14 +1,14 @@
 {
-"refs": 1774,
-"unique_refs": 974,
+"refs": 1809,
+"unique_refs": 976,
 "pages": {},
-"needed": 2104,
-"embedded": 2103,
+"needed": 2105,
+"embedded": 2104,
 "missing": [
 "2CO.13.14"
 ],
 "omitted_in_rcuv": [],
-"chapters_with_headings": 81,
+"chapters_with_headings": 82,
 "books": 47,
 "kb": 257
 }

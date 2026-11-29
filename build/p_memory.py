@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 from lib import *
 import enrich
+import iconmap
 HERO=hero('🧠 口诀 · 记忆卡 · 测验','记忆中心','把五经装进脑海：一手五指、一卷一字、一卷一图、一卷一节、一卷一基督。',('🧠','🃏','✅'),LEGEND)
 S=[]
+S.append(iconmap.block('memory'))
 S.append(part('p-method','📝','记忆方法'))
 S.append(sec('marks','📝','用标记来记',
  MARKLEGEND+P('各卷正文已用红/金/蓝/紫/绿/虚线/波浪线标出教义、钥节、背景、基督与圣约、应用与难点。先扫标记，再读全文，记忆会更快。'),
