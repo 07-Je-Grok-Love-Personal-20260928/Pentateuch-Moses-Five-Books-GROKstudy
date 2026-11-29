@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import html as _h
-VERSION='v3.0.0'; DATE='2026-11-14'; TAG='v3.0.0-20261114'
-SLUG='pentateuch-20261114-v3-grokstudy'
+VERSION='v4.0.0'; DATE='2026-11-29'; TAG='v4.0.0-20261129'
+SLUG='pentateuch-20261129-v4-grokstudy'
 PAGES=[('index.html','🏠','总览'),('genesis.html','🌅','创世记'),('exodus.html','🔥','出埃及记'),('leviticus.html','🐑','利未记'),('numbers.html','🏕️','民数记'),('deuteronomy.html','📜','申命记'),
 ('covenant.html','🤝','圣约神学'),('atlas.html','🗺️','地图·时间线'),('creeds.html','✝️','三大信经'),('confessions.html','📚','信条与五经'),('memory.html','🧠','记忆中心'),('sources.html','🔗','来源')]
-def page(fn,title,desc,hero,body):
+def page(fn,title,desc,hero,body,bk=None):
     nav=''.join(f'<a href="{f}"{" class=on" if f==fn else ""}>{i} {t}</a>' for f,i,t in PAGES)
     pl=''.join(f'<a href="{f}"{" class=on" if f==fn else ""}><span>{i}</span>{t}</a>' for f,i,t in PAGES)
     idx=[p[0] for p in PAGES].index(fn)
@@ -22,8 +22,6 @@ def page(fn,title,desc,hero,body):
 <div class="prog"></div><aside class="toc" aria-label="目录"><div class="toc-hd"><h4>📑 目录</h4><button class="tb" data-a="toc-all" title="全部展开或折叠" aria-label="全部展开或折叠">↕</button><button class="tb" data-a="toc" style="width:30px;height:30px;font-size:14px" aria-label="收起目录">⟨</button></div>
 <input id="tocq" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录"><nav class="tocnav"><ol id="tocl"></ol></nav>
 <div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="拖动以调整目录宽度" tabindex="0"></div></aside><div class="scrim"></div>
-<main id="main"><div class="hero">{hero}</div>{body}{pager}
-<footer>📜 摩西五经 · 欧陆改革宗深度解读 · <span class="ver">{SLUG}</span> · {VERSION}（{DATE}，台北时间）<br>
-信经与三项联合信条原文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（基督教华人网络团契《敬拜手册》）；经文为和合本。本站为学习用途的个人整理，解读文字为本站概括。<br>
-<a href="sources.html">🔗 来源与核对报告</a> · 快捷键：T 目录 · 🎯 只看重点</footer></main>
-<button class="totop" aria-label="回到顶部">↑</button><script src="assets/site.js?v={VERSION}" defer></script></body></html>'''
+<main id="main"{(" data-bk=\""+bk+"\"" if bk else "")}><div class="hero">{hero}</div>{body}{pager}
+<footer>📜 摩西五经 · 欧陆改革宗深度解读 · <span class="ver">{SLUG}</span> · {VERSION}（{DATE}，台北时间） · 资料说明见本页底部 · <a href="sources.html">来源与核对</a> · 快捷键 T 目录</footer></main>
+<button class="totop" aria-label="回到顶部">↑</button><script src="assets/verse.js?v={VERSION}" defer></script><script src="assets/site.js?v={VERSION}" defer></script></body></html>'''

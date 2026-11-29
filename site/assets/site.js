@@ -129,9 +129,22 @@ d.querySelectorAll('[data-a=fs]').forEach(x=>x.addEventListener('click',()=>{let
 /* 滚动：进度 / 回顶 / 高亮 —— rAF + passive */
 const pr=d.querySelector('.prog'),tt=d.querySelector('.totop');let tick=0;
 const heads=[...d.querySelectorAll('main section.part>h2, main section.sec>h3, main h4[id]')];
+let lastPart=null;
+const setOpen=(li,on)=>{if(!li)return;li.classList.toggle('open',!!on);const t=li.querySelector(':scope > .row > .twisty');if(t)t.setAttribute('aria-expanded',on?'true':'false')};
 const expandBranch=a=>{
+  const page=a.closest('li.l1');
+  const part=a.closest('li.l2')||a.closest('li.l3')&&a.closest('li.l3').closest('li.l2');
+  if(page){
+    ol.querySelectorAll(':scope > li.l1').forEach(li=>setOpen(li,li===page));
+    page.querySelectorAll(':scope > .kids > .in > li.l2').forEach(li=>setOpen(li,li===part));
+  }
   let n=a.closest('li');
-  while(n&&n!==ol){if(n.matches&&n.matches('li')){n.classList.add('open');const t=n.querySelector(':scope > .row > .twisty');if(t)t.setAttribute('aria-expanded','true')}n=n.parentElement}
+  while(n&&n!==ol){if(n.matches&&n.matches('li'))setOpen(n,true);n=n.parentElement}
+  if(part&&part!==lastPart){
+    lastPart=part;
+    const nav=ol.closest('.tocnav');
+    if(nav){const nr=nav.getBoundingClientRect(),pr=part.getBoundingClientRect();nav.scrollTop+=pr.top-nr.top-8}
+  }
 };
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
   const id=e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));

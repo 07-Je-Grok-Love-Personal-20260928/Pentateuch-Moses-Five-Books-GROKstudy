@@ -181,7 +181,7 @@ def _render(spec,outdir):
             f'<img src="assets/maps/{spec["id"]}.svg" alt="{_h.escape(spec["title"])}" width="{W}" height="{H}" loading="lazy" decoding="async">'
             f'<figcaption class="mapcap"><span>🗺️ {_h.escape(spec["title"])}</span>'
             f'<a href="assets/maps/{spec["id"]}.svg" target="_blank" rel="noopener">🔍 全屏 / 放大查看</a></figcaption></figure>'
-            f'<p class="note">真实地理底图：Natural Earth（公有领域）海岸线、河流、湖泊，本站本地绘制，无第三方地图服务。{_h.escape(spec.get("rcap",""))}。古代地点多为学界通行推定，标“推定/有争议”处尚无定论。</p><ul class="mapleg">{leg}</ul>')
+            f'<p class="note">{_h.escape(spec.get("rcap") or "地点编号见下表。")}</p><ul class="mapleg">{leg}</ul>')
 if __name__=='__main__':
     import os;os.makedirs('../site/assets/maps',exist_ok=True)
     for s in ALL: h=render(s,'../site/assets/maps');print(s['id'],len(h))

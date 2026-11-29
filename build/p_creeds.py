@@ -20,9 +20,9 @@ def reader(k,icon,sub):
     cls=''.join(f'<p class="cl">{(lambda m: f"<span class=n>{m[1]}</span>{esc(m[2])}" if m else esc(l))(re.match(r"^(\d+)\)\s*(.*)$",l,re.S))}</p>' for l in L)
     fl=''.join(f'<div>{esc(first(l))}</div>' for l in L)
     return (f'<div class="creedbox" id="r-{k}"><div class="rbar"><button type="button" data-m="mask">🙈 遮盖背诵（点句显示）</button><button type="button" data-m="first">🔤 首字提示</button><button type="button" data-m="big">🔍 放大</button><button type="button" data-m="small">🔎 缩小</button><button type="button" data-m="speak">🔊 朗读</button><button type="button" data-m="copy">📋 复制全文</button></div>'
-            f'<div class="creed"><h3>{icon} {esc(CR[k]["title"])}</h3><div class="meta">{sub}<br>原文逐字取自：<a href="{U[k]}" target="_blank" rel="noopener">{U[k]}</a></div>{cls}<div class="fl">{fl}</div></div></div>')
+            f'<div class="creed"><h3>{icon} {esc(CR[k]["title"])}</h3><div class="meta">{sub}</div>{cls}<div class="fl">{fl}</div></div></div>')
 HERO=hero('✝️ 三大公教会信经 · 纯净背诵版 + 深度比较','三大信经 <small style="font-size:.5em;color:var(--mut)">Ecumenical Creeds</small>',
- '使徒信经、尼西亚信经、亚他那修信经——全文<b>逐字取自 ccifellowship.org《敬拜手册》</b>，提供遮盖背诵、首字提示、朗读与放大。下方深度比较三者的异同、所针对的异端，以及<mark class="g">为什么需要三个而不是一个</mark>。',('✝️','🕊️','👑'),
+ '使徒信经、尼西亚信经、亚他那修信经——纯净背诵版，可遮盖、首字提示、朗读与放大。下方比较三者的异同、所针对的异端，以及<mark class="g">为什么需要三个而不是一个</mark>。',('✝️','🕊️','👑'),
  chips(('比利时信条第9条：我们甘愿接受三大信经','g'),('海德堡第23问：使徒信经','t')))
 S=[]
 S.append(part('p-recite','📖','纯净背诵'))
@@ -70,4 +70,5 @@ S.append(part('p-study','🌱','记忆'))
 S.append(sec('mem','🧠','记忆卡与测验',flash([('使徒信经的三段？','父（创造）· 子（救赎）· 圣灵（成圣：教会、赦罪、复活、永生）'),('尼西亚信经关键词？','与父同质（homoousios）'),('亚他那修信经的两大部分？','三位一体（3–28）· 道成肉身（29–41）'),('filioque？','「和子」：圣灵从父和子而出（589 托莱多）'),('「其位格不紊」对付？','撒伯流主义'),('「其本质不分」对付？','阿里乌主义 / 三神论'),('「并非因两质相混」对付？','欧迪奇主义'),('「而非两位」对付？','聂斯脱利主义')])
  +quiz([('哪个信经源自罗马的洗礼信条？',['使徒信经','尼西亚信经','亚他那修信经','迦克墩信经'],0,'古罗马信经。'),('「受生却非被造」主要针对？',['诺斯底','阿里乌','撒伯流','欧迪奇'],1,'阿里乌说子是受造的。'),('比利时信条第几条接受三大信经？',['第1条','第9条','第25条','第37条'],1,'第9条。'),('亚他那修信经由谁所写？',['亚他那修本人','奥古斯丁','不详；约5–6世纪拉丁教会','路德'],2,'以亚他那修命名，非其本人所写。'),('马吉安的错误与五经关系最密切，因为他？',['否认圣灵','拒绝旧约的神就是父神','否认复活','否认教会'],1,'所以使徒信经宣告「全能的父，创造天地的主」。')]),'#ec4899','#8b5cf6','10'))
 S.append(endpart())
+S.append(notes_part('三大信经全文逐字取自 ccifellowship.org《敬拜手册》：'+UL('<a href="https://ccifellowship.org/books/book-of-praise/creeds/apostles-creed" target="_blank" rel="noopener">使徒信经</a>','<a href="https://ccifellowship.org/books/book-of-praise/creeds/nicene-creed" target="_blank" rel="noopener">尼西亚信经</a>','<a href="https://ccifellowship.org/books/book-of-praise/creeds/athanasian-creed" target="_blank" rel="noopener">亚他那修信经</a>'),))
 BODY=''.join(S); TITLE='三大信经'; DESC='使徒信经、尼西亚信经、亚他那修信经纯净背诵版（CCI 逐字），以及深度比较：异同、所针对的异端、为何需要三个。'

@@ -1,7 +1,7 @@
 {
- "time": "2026-11-14 13:21",
- "n": 165,
- "ok": 165,
+ "time": "2026-11-29 16:15",
+ "n": 167,
+ "ok": 167,
  "pages": 56,
  "items": [
   {
@@ -426,6 +426,13 @@
   },
   {
    "kind": "HC",
+   "id": 93,
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part1/lord-day-34",
+   "ok": true,
+   "code": 200
+  },
+  {
+   "kind": "HC",
    "id": 96,
    "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part1/lord-day-35",
    "ok": true,
@@ -827,6 +834,13 @@
    "kind": "DT",
    "id": "3-4/11",
    "url": "https://ccifellowship.org/books/book-of-praise/confessions/canons-of-dort/section3-4/11",
+   "ok": true,
+   "code": 200
+  },
+  {
+   "kind": "HC",
+   "id": 115,
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part1/lord-day-44",
    "ok": true,
    "code": 200
   },

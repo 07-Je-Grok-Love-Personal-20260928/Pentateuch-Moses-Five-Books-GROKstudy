@@ -161,7 +161,7 @@ VIDEOS={
  'num':('7NhEnritZKA','民数记','圣经工程官方普通话概述（约5分钟）'),
  'deu':('h4mYierOEGU','申命记','圣经工程官方普通话概述（约6分钟）'),
 }
-def video(*keys,lead='点击封面后才加载播放器，不自动播放。视频为圣经工程（BibleProject）官方普通话概述，作结构导览；本站神学立场以欧陆改革宗三项联合信条为准。'):
+def video(*keys,lead='点击封面播放。'):
     figs=[]
     for k in keys:
         i,title,note=VIDEOS[k]
@@ -172,3 +172,30 @@ def video(*keys,lead='点击封面后才加载播放器，不自动播放。视�
             f'<span class="play" aria-hidden="true">▶</span><b>{esc(title)}</b></button>'
             f'<figcaption>📹 {esc(note)} · <a href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener">在 YouTube 打开</a>（BibleProject 普通话频道）</figcaption></figure>')
     return (f'<div class="vidsec"><p class="note">{lead}</p><div class="vidgrid">{"".join(figs)}</div></div>')
+
+
+COMMON_NOTES = (
+  UL(
+    '信经与三项联合信条原文<b>逐字</b>取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a> 基督教华人网络团契《敬拜手册》，发布前在线逐条核对。标「CCI 原文」者为引文；标「本站概括」「要旨」者不是原文。',
+    'CCI《圣经故事》第一册第23–30章原页返回404，本站未引用。',
+    '文中加引号或引文框的经文按<b>和合本</b>核对。点击经文出处弹出<b>和合本修订版（2010）</b>，经文离线打包自信望爱 <a href="https://bible.fhl.net" target="_blank" rel="noopener">bible.fhl.net</a> JSON API（<code>version=rcuv</code>，<code>gb=1</code> 简体）。未能取得的经节只显示出处与在线链接，<b>不编造经文</b>。',
+    '地图有三层：① 离线情景示意图（本站绘制）；② 离线概念方位图与 Natural Earth（公有领域）地理底图；③ 自托管 Leaflet 实时地图，可在 OSM、Humanitarian OSM、CARTO、Esri、OpenTopoMap 等九种无需密钥的底图间切换，瓦片失败自动换源。古代地点多为学界通行推定。',
+    '动画概述为圣经工程（BibleProject）官方普通话频道，经核验后以点击方式嵌入（youtube-nocookie），不自动加载播放器；本站神学立场以欧陆改革宗三项联合信条为准。',
+    '本站为学习用途的个人整理。完整核对报告、参考网站与版本历史见 <a href="sources.html">来源与核对</a>。'
+  )
+)
+def notes_part(*extras):
+    """页面最底部可折叠的「资料来源与说明」。extras 为本页专有说明（字符串或已是 HTML）。"""
+    extra=''
+    if extras:
+        bits=[]
+        for x in extras:
+            if not x: continue
+            bits.append(x if str(x).lstrip().startswith('<') else f'<p>{x}</p>')
+        extra='<div class="src-extra">'+''.join(bits)+'</div>'
+    body = (extra + '<p class="src-k">通用说明</p>' + COMMON_NOTES
+            + P('<a href="sources.html">🔗 完整核对报告与版本历史</a>'))
+    return (part('p-notes','📎','资料来源与说明','#64748b','#0ea5e9')
+            + sec('notes','📎','资料来源与说明',
+                  fold('展开说明', body, False),'#64748b','#0ea5e9','99')
+            + endpart())

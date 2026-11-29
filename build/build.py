@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os,re,json,importlib,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-import lib,tpl
+import lib,tpl,vref,rcuv
 from bible import verses
 OUT='../site'
 
@@ -10,7 +10,7 @@ import shutil
 ST=os.path.join(os.path.dirname(os.path.abspath(__file__)),'static')
 A=os.path.join(OUT,'assets')
 os.makedirs(A,exist_ok=True)
-for fn in ('site.css','site.js'):
+for fn in ('site.css','site.js','verse.js'):
     shutil.copy2(os.path.join(ST,fn), os.path.join(A,fn))
 vend_src=os.path.join(ST,'vendor')
 vend_dst=os.path.join(A,'vendor')
@@ -44,10 +44,15 @@ for fn,mod in MODS.items():
     lib.reset_outline()
     m=importlib.import_module(mod)
     body=m.build_body() if hasattr(m,'build_body') else m.BODY
-    h=tpl.page(fn,m.TITLE,m.DESC,m.HERO,body)
+    page_bk={'genesis.html':'GEN','exodus.html':'EXO','leviticus.html':'LEV','numbers.html':'NUM','deuteronomy.html':'DEU'}.get(fn)
+    h=tpl.page(fn,m.TITLE,m.DESC,m.HERO,body,bk=page_bk)
+    h=vref.wrap(h)
     lint(fn,h)
     open(f'{OUT}/{fn}','w',encoding='utf-8').write(h)
     print(fn,len(h))
 json.dump(lib.USED,open('used.json','w'),ensure_ascii=False,indent=0)
 print('USED',len(lib.USED)); print('LINT',len(warn))
+print('VREF',vref.STATS.get('refs'),'unique',len(vref.REFS))
+st=rcuv.build_json(OUT,'rcuv_stats.json')
+print('RCUV missing',len(st.get('missing') or []))
 for w in warn: print(' ',w)

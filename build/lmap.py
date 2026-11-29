@@ -49,7 +49,7 @@ def live_html(data):
             f'<div class="livebar"><label>底图来源</label><select class="tilesel" aria-label="选择地图底图">{opts}</select>'
             f'<span class="livestat">进入视野并打开此页后再加载 · 失败将自动切换下一源</span></div>'
             f'<div class="livepane" role="application" aria-label="{_h.escape(data.get("title","实时地图"))}"></div>'
-            f'<figcaption>🌐 实时地图：{ _h.escape(data.get("title",""))} · 可切换 9 种无需密钥的全球底图（OSM / CARTO / Esri / OpenTopoMap 等）。瓦片需网络；若当前源失败会自动换源。离线请看「情景示意图」与「真实地理底图」。</figcaption></figure>')
+            f'<figcaption>🌐 实时地图：{_h.escape(data.get("title",""))}（可切换底图）</figcaption></figure>')
 
 def block(title, scene_key=None, spec=None, live=None, zoom=7, history='', culture='', note=''):
     """Tabbed: scene (offline) / geo SVG (offline) / live (network). Plus history/culture panels."""
