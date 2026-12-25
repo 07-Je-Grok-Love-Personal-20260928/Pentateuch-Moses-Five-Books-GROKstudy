@@ -1,7 +1,7 @@
 {
- "time": "2026-11-29 18:58",
- "n": 167,
- "ok": 167,
+ "time": "2026-12-24 16:46",
+ "n": 166,
+ "ok": 166,
  "pages": 56,
  "items": [
   {
@@ -420,13 +420,6 @@
   {
    "kind": "HC",
    "id": 95,
-   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part1/lord-day-34",
-   "ok": true,
-   "code": 200
-  },
-  {
-   "kind": "HC",
-   "id": 93,
    "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part1/lord-day-34",
    "ok": true,
    "code": 200

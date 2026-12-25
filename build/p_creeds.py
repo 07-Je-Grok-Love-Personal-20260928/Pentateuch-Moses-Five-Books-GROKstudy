@@ -16,15 +16,51 @@ def first(l):
     l=re.sub(r'^\d+\)\s*','',l)
     cl=[c for c in re.split(r'[，；。、！!：]',l) if c.strip()]
     return ''.join(c.strip()[0] for c in cl)
+def _wrap_clauses(k, idx, l):
+    if k == 'apostles':
+        if idx == 1: return f'<p class="cl ca" id="apostles-1">{esc(l)}</p>'
+        if idx == 2:
+            parts = l.split('；')
+            spans = []
+            for j, pt in enumerate(parts):
+                sep = '；' if j < len(parts) - 1 else ''
+                spans.append(f'<span class="ca" id="apostles-{2+j}">{esc(pt)}{sep}</span>')
+            return '<p class="cl">' + ''.join(spans) + '</p>'
+        return f'<p class="cl ca" id="apostles-{idx+5}">{esc(l)}</p>'
+    if k == 'nicene':
+        if idx == 1: return f'<p class="cl ca" id="nicene-1">{esc(l)}</p>'
+        if idx == 2:
+            parts = l.split('；')
+            s2 = esc(parts[0]) + '；'
+            s3 = esc(parts[1]) + '；'
+            s4 = '；'.join(esc(x) for x in parts[2:])
+            return f'<p class="cl"><span class="ca" id="nicene-2">{s2}</span><span class="ca" id="nicene-3">{s3}</span><span class="ca" id="nicene-4">{s4}</span></p>'
+        if idx == 3:
+            i5 = l.find('他为了我们')
+            p5, rest = l[:i5], l[i5:]
+            parts = rest.split('；')
+            s6 = esc(parts[0]) + '；' + esc(parts[1]) + '；'
+            s7 = esc(parts[2]) + '；'
+            s8 = '；'.join(esc(x) for x in parts[3:])
+            return f'<p class="cl"><span class="ca" id="nicene-5">{esc(p5)}</span><span class="ca" id="nicene-6">{s6}</span><span class="ca" id="nicene-7">{s7}</span><span class="ca" id="nicene-8">{s8}</span></p>'
+        if idx == 4:
+            parts = l.split('；')
+            s9 = esc(parts[0]) + '；'
+            s10 = '；'.join(esc(x) for x in parts[1:])
+            return f'<p class="cl"><span class="ca" id="nicene-9">{s9}</span><span class="ca" id="nicene-10">{s10}</span></p>'
+        return f'<p class="cl ca" id="nicene-{idx+6}">{esc(l)}</p>'
+    m = re.match(r"^(\d+)\)\s*(.*)$", l, re.S)
+    inner = f'<span class=n>{m[1]}</span>{esc(m[2])}' if m else esc(l)
+    return f'<p class="cl ca" id="athanasian-{idx}">{inner}</p>'
+
 def reader(k,icon,sub):
     L=lines(k); USED.append(('CREED',k,U[k],CR[k]['text']))
-    cls=''.join(f'<p class="cl">{(lambda m: f"<span class=n>{m[1]}</span>{esc(m[2])}" if m else esc(l))(re.match(r"^(\d+)\)\s*(.*)$",l,re.S))}</p>' for l in L)
+    cls=''.join(_wrap_clauses(k, i, l) for i, l in enumerate(L, 1))
     fl=''.join(f'<div>{esc(first(l))}</div>' for l in L)
     return (f'<div class="creedbox" id="r-{k}"><div class="rbar"><button type="button" data-m="mask">🙈 遮盖背诵（点句显示）</button><button type="button" data-m="first">🔤 首字提示</button><button type="button" data-m="big">🔍 放大</button><button type="button" data-m="small">🔎 缩小</button><button type="button" data-m="speak">🔊 朗读</button><button type="button" data-m="copy">📋 复制全文</button></div>'
             f'<div class="creed"><h3>{icon} {esc(CR[k]["title"])}</h3><div class="meta">{sub}</div>{cls}<div class="fl">{fl}</div></div></div>')
 HERO=hero('✝️ 三大公教会信经 · 纯净背诵版 + 深度比较','三大信经 <small style="font-size:.5em;color:var(--mut)">Ecumenical Creeds</small>',
- '使徒信经、尼西亚信经、亚他那修信经——纯净背诵版，可遮盖、首字提示、朗读与放大。下方比较三者的异同、所针对的异端，以及<mark class="g">为什么需要三个而不是一个</mark>。',('✝️','🕊️','👑'),
- chips(('比利时信条第9条：我们甘愿接受三大信经','g'),('海德堡第23问：使徒信经','t')))
+ '使徒信经、尼西亚信经、亚他那修信经——纯净背诵版，可遮盖、首字提示、朗读与放大。下方比较三者的异同、所针对的异端，以及<mark class="g">为什么需要三个而不是一个</mark>。',('✝️','🕊️','👑'))
 S=[]
 S.append(iconmap.block('creeds'))
 S.append(part('p-recite','📖','纯净背诵'))

@@ -106,3 +106,13 @@ section.part[id^="p-mmap"]{content-visibility:visible;contain:none}
   html.float-ok .mmap.reveal.in .icm-t,
   html.float-ok .mmap.reveal.in .mmap-kw{transition:none}
 }
+
+/* ===== v6: 修复两位数章号拆行 & 手机模式按钮单行滚动 ===== */
+.mmap-kw{display:inline-flex;align-items:baseline;gap:4px}
+.mmap-kw b{white-space:nowrap;flex-shrink:0}
+.mmap-kw span{overflow-wrap:break-word;word-break:normal}
+@media (max-width:680px){
+  .mmap-tabs{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .mmap-tabs::-webkit-scrollbar{display:none}
+  .mmap-tabs button{flex:0 0 auto;white-space:nowrap;padding:5px 10px;font-size:12.5px}
+}

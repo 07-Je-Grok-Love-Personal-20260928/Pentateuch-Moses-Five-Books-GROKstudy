@@ -58,10 +58,11 @@ def block(title, scene_key=None, spec=None, live=None, zoom=7, history='', cultu
         tabs.append(('scene','🎨 情景示意图（离线）'))
         panes.append(('scene', schematic.scene(scene_key)))
     if spec is not None:
+        zb='<div class="zoom-bar"><button type="button" class="zoom-btn">🔍 放大查看（支持缩放/拖动）</button></div>'
         tabs.append(('idea','🧭 概念方位图（离线）'))
-        panes.append(('idea', rmap.new_concept(spec)))
+        panes.append(('idea', zb + rmap.new_concept(spec)))
         tabs.append(('geo','🗺️ 真实地理底图（离线）'))
-        panes.append(('geo', maps.render(spec)))
+        panes.append(('geo', zb + maps.render(spec)))
     if live is None and spec is not None:
         live=live_from_spec(spec, zoom=zoom)
     if live:

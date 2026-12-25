@@ -2,10 +2,23 @@
 """Hand-drawn offline concept / scene / explanatory SVGs. No network."""
 import html as _h
 
+_SEQ=0
+def _uniq_ids(body):
+    global _SEQ
+    _SEQ+=1
+    p=f'sc{_SEQ}_'
+    import re as _re
+    ids=set(_re.findall(r'id="([^"]+)"', body))
+    for i in ids:
+        body=body.replace(f'id="{i}"', f'id="{p}{i}"').replace(f'url(#{i})', f'url(#{p}{i})')
+    return body
+
 def _svg(w,h,title,body,cls='scene'):
-    return (f'<figure class="scene {cls}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
+    body=_uniq_ids(body)
+    return (f'<figure class="scene {cls}"><div class="zoom-bar"><button type="button" class="zoom-btn">🔍 放大查看（支持缩放/拖动）</button></div>'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{_h.escape(title)}" preserveAspectRatio="xMidYMid meet">{body}</svg>'
-            f'<figcaption>🎨 {_h.escape(title)}（离线示意图，不依赖网络）</figcaption></figure>')
+            f'<figcaption>🎨 {_h.escape(title)}（离线示意图，点击可放大）</figcaption></figure>')
 
 def _defs(uid, stops=None):
     stops = stops or (('#1a2a58','#0b1a33'),)
@@ -329,8 +342,157 @@ def sacrifices():
 '''
     return _svg(940,320,'利未记五祭示意图',body)
 
+
+def canaan_patriarchs():
+    u='cpat'
+    body=_defs(u,('#141c38','#1f2d24'))+f'''
+<rect width="1080" height="470" rx="18" fill="url(#{u}-bg)"/>
+<text x="540" y="34" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">族长时代的迦南：中央山地圣约纵轴与寄居帐棚</text>
+<text x="540" y="56" text-anchor="middle" fill="#cbd5e1" font-size="13.5">从示剑到别是巴：在迦南城邦之间支搭帐棚、筑坛求告耶和华的名（创12–35）</text>
+<!-- Mediterranean Sea -->
+<path d="M0,70 L210,70 C205,175 180,300 135,445 L0,445 Z" fill="#1e4d7a" opacity=".78"/>
+<text x="95" y="255" text-anchor="middle" fill="#93c5fd" font-size="19" font-weight="800">大 海</text>
+<text x="95" y="278" text-anchor="middle" fill="#bfdbfe" font-size="12.5">（地中海）</text>
+<!-- Coastal Plain -->
+<path d="M210,70 L325,70 L265,445 L135,445 C180,300 205,175 210,70 Z" fill="#4b6043" opacity=".32"/>
+<text x="235" y="395" text-anchor="middle" fill="#a7f3d0" font-size="12">沿海大道（迦南/非利士城邦）</text>
+<!-- Central Hill Country Ridge -->
+<path d="M350,82 C445,95 475,205 455,345 C430,415 365,435 315,430 C300,320 315,180 350,82 Z" fill="#7c633a" opacity=".38" stroke="#f5c451" stroke-opacity=".35"/>
+<text x="395" y="108" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">中央山地（族长之路）</text>
+<!-- Jordan Rift, Galilee & Dead Sea -->
+<ellipse cx="635" cy="128" rx="22" ry="28" fill="#2563eb" opacity=".82"/>
+<text x="695" y="132" fill="#93c5fd" font-size="12.5">基尼烈湖</text>
+<path d="M635,156 C630,210 640,255 632,295" fill="none" stroke="#60a5fa" stroke-width="5"/>
+<text x="668" y="232" fill="#93c5fd" font-size="13">约旦河谷</text>
+<ellipse cx="632" cy="355" rx="26" ry="56" fill="#1d4ed8" opacity=".88"/>
+<text x="632" y="359" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="700">盐海</text>
+<text x="725" y="380" fill="#fca5a5" font-size="12.5">所多玛·蛾摩拉平原（创13、19）</text>
+<!-- Patriarchal Spine Route -->
+<path d="M445,150 L435,205 L430,265 L418,325 L370,388" fill="none" stroke="#f5c451" stroke-width="4" stroke-dasharray="8 6" class="rt"/>
+<path d="M370,388 L278,362" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="5 5"/>
+<path d="M435,205 L605,220" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 5"/>
+<!-- Key Cities -->
+<g fill="#f5c451" font-weight="800" font-size="14">
+  <circle cx="445" cy="150" r="7"/><text x="462" y="155" fill="#fde68a">多坍（创37 约瑟被卖）</text>
+  <circle cx="435" cy="205" r="8"/><text x="454" y="202" fill="#fff">示剑（创12:6 首次筑坛）</text>
+  <circle cx="430" cy="265" r="8"/><text x="448" y="269" fill="#fff">伯特利（创28 天梯之梦）</text>
+  <circle cx="418" cy="325" r="9" fill="#fb923c"/><text x="436" y="328" fill="#fed7aa">希伯仑 / 幔利（创13、18、23 麦比拉洞）</text>
+  <circle cx="370" cy="388" r="8"/><text x="388" y="393" fill="#fff">别是巴（创21、26 盟誓之井）</text>
+  <circle cx="278" cy="362" r="6" fill="#fb923c"/><text x="200" y="356" fill="#fdba74" font-size="13">基拉耳</text>
+  <circle cx="605" cy="220" r="6" fill="#a78bfa"/><text x="618" y="218" fill="#ddd6fe" font-size="13">雅博渡口（创32）</text>
+</g>
+<!-- Info Card -->
+<rect x="775" y="95" width="275" height="225" rx="14" fill="rgba(15,23,42,.72)" stroke="rgba(245,196,81,.45)"/>
+<text x="912" y="124" text-anchor="middle" fill="#f5c451" font-size="15" font-weight="800">族长生活的三个记号</text>
+<text x="795" y="156" fill="#e2e8f0" font-size="13.5">⛺ 帐棚：作客旅与寄居的</text>
+<text x="795" y="182" fill="#cbd5e1" font-size="12.5">　（来11:9 等候有根基的城）</text>
+<text x="795" y="214" fill="#e2e8f0" font-size="13.5">🔥 祭坛：每到一处求告主名</text>
+<text x="795" y="240" fill="#cbd5e1" font-size="12.5">　（创12:7–8；13:18）</text>
+<text x="795" y="272" fill="#e2e8f0" font-size="13.5">🪨 麦比拉洞：信心的凭据</text>
+<text x="795" y="298" fill="#cbd5e1" font-size="12.5">　（创23 唯独买下的坟地）</text>
+<text x="540" y="452" text-anchor="middle" fill="#cbd5e1" font-size="13">族长们未得着全地，却凭信心在应许之地中央山地反复行走、筑坛并埋葬。</text>
+'''
+    return _svg(1080,470,'族长时代的迦南：中央山地圣约纵轴',body)
+
+def exodus_main():
+    u='exom'
+    body=_defs(u,('#121a36','#281d14'))+f'''
+<rect width="1080" height="440" rx="18" fill="url(#{u}-bg)"/>
+<text x="540" y="34" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">出埃及主路线：从歌珊为奴之家到西奈立约之山（出12–19）</text>
+<text x="540" y="56" text-anchor="middle" fill="#cbd5e1" font-size="13.5">七个关键站口：逾越救赎 → 红海分开 → 苦水变甜 → 降吗哪 → 磐石出水 → 西奈立约</text>
+<!-- Water / Sinai Peninsula -->
+<path d="M295,125 L365,245 L335,280 L255,155 Z" fill="#1e4d7a" opacity=".75"/>
+<text x="290" y="218" fill="#93c5fd" font-size="13" font-weight="700">红海（芦苇海）</text>
+<path d="M590,260 L665,155 L740,260 Z" fill="#5c4033" opacity=".82" stroke="#f5c451" stroke-width="2"/>
+<path d="M645,180 Q665,115 685,180" fill="#fb923c" opacity=".65"/>
+<text x="665" y="285" text-anchor="middle" fill="#fde68a" font-size="16" font-weight="800">西奈山 / 何烈山</text>
+<text x="665" y="306" text-anchor="middle" fill="#e2e8f0" font-size="12.5">十诫 · 约书 · 血立约 · 会幕样式（出19–40）</text>
+<!-- Route Path -->
+<path d="M110,130 L215,140 L315,175 L405,215 L475,260 L545,305 L640,245" fill="none" stroke="#f5c451" stroke-width="5" stroke-dasharray="10 6" class="rt"/>
+<!-- Stations -->
+<g font-size="13.5" font-weight="800">
+  <circle cx="110" cy="130" r="9" fill="#f87171"/><text x="110" y="108" text-anchor="middle" fill="#fecaca">① 兰塞 / 歌珊</text><text x="110" y="160" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="400">逾越节起行（出12）</text>
+  <circle cx="215" cy="140" r="8" fill="#fb923c"/><text x="215" y="118" text-anchor="middle" fill="#fed7aa">② 疏割·以倘</text><text x="215" y="170" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="400">云柱火柱（出13:21）</text>
+  <circle cx="315" cy="175" r="9" fill="#38bdf8"/><text x="345" y="158" fill="#bae6fd">③ 过红海（出14–15）</text>
+  <circle cx="405" cy="215" r="8" fill="#2dd4bf"/><text x="425" y="206" fill="#99f6e4">④ 玛拉（出15 苦水变甜）</text>
+  <circle cx="475" cy="260" r="8" fill="#4ade80"/><text x="495" y="254" fill="#bbf7d0">⑤ 以琳 → 汛的旷野（出16 吗哪）</text>
+  <circle cx="545" cy="305" r="8" fill="#a78bfa"/><text x="545" y="335" text-anchor="middle" fill="#ddd6fe">⑥ 利非订（出17 磐石出水 · 胜亚玛力）</text>
+  <circle cx="640" cy="245" r="10" fill="#f5c451"/>
+</g>
+<!-- Right Theology Panel -->
+<rect x="775" y="92" width="275" height="270" rx="14" fill="rgba(15,23,42,.74)" stroke="rgba(245,196,81,.45)"/>
+<text x="912" y="122" text-anchor="middle" fill="#f5c451" font-size="15.5" font-weight="800">救赎先于律法（出20:2）</text>
+<text x="795" y="156" fill="#e2e8f0" font-size="13.5">1. 羔羊之血：脱离审判（出12）</text>
+<text x="795" y="190" fill="#e2e8f0" font-size="13.5">2. 海中受洗：脱离法老（林前10:2）</text>
+<text x="795" y="224" fill="#e2e8f0" font-size="13.5">3. 吗哪与磐石：基督供应（林前10:4）</text>
+<text x="795" y="258" fill="#e2e8f0" font-size="13.5">4. 西奈立约：祭司国度（出19:6）</text>
+<text x="795" y="292" fill="#e2e8f0" font-size="13.5">5. 会幕荣光：神住民中（出40:34）</text>
+<text x="795" y="335" fill="#fde68a" font-size="12.5">注：路线学说比较见下一图「路线比较」。</text>
+<text x="540" y="418" text-anchor="middle" fill="#cbd5e1" font-size="13">神没有先给律法再救他们，而是先用大能救赎，再把他们领到西奈山归自己为圣。</text>
+'''
+    return _svg(1080,440,'出埃及主路线情景图（歌珊至西奈）',body)
+
+def pisgah_view():
+    u='pisg'
+    body=_defs(u,('#181c3a','#2c2116'))+f'''
+<rect width="1080" height="450" rx="18" fill="url(#{u}-bg)"/>
+<text x="540" y="34" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">毗斯迦山顶的眺望：摩西远望应许之地（申34:1–4）</text>
+<text x="540" y="56" text-anchor="middle" fill="#cbd5e1" font-size="13.5">「耶和华把基列全地直到但……犹大全地直到西海，南地和棕树城耶利哥的平原直到琐珥，都指给他看。」</text>
+<!-- Western Horizon / Mediterranean -->
+<rect x="28" y="84" width="120" height="310" rx="12" fill="#1e4d7a" opacity=".72"/>
+<text x="88" y="242" text-anchor="middle" fill="#93c5fd" font-size="18" font-weight="800">西 海</text>
+<text x="88" y="266" text-anchor="middle" fill="#bfdbfe" font-size="12">（地中海）</text>
+<!-- Promised Land Panoramic Arc -->
+<path d="M165,92 L620,92 L620,394 L165,394 Z" fill="#2e4a38" opacity=".38" stroke="rgba(74,222,128,.35)" rx="12"/>
+<!-- Jordan & Dead Sea -->
+<path d="M645,95 L645,275" stroke="#60a5fa" stroke-width="6"/>
+<ellipse cx="645" cy="338" rx="22" ry="52" fill="#1d4ed8" opacity=".85"/>
+<text x="645" y="342" text-anchor="middle" fill="#dbeafe" font-size="12" font-weight="700">盐海</text>
+<!-- Sightlines from Pisgah -->
+<g stroke="#f5c451" stroke-width="2.2" stroke-dasharray="7 5" opacity=".82">
+  <line x1="875" y1="265" x2="535" y2="120"/>
+  <line x1="875" y1="265" x2="355" y2="185"/>
+  <line x1="875" y1="265" x2="265" y2="275"/>
+  <line x1="875" y1="265" x2="525" y2="272"/>
+  <line x1="875" y1="265" x2="390" y2="365"/>
+</g>
+<!-- Regions Seen by Moses -->
+<g font-weight="800" font-size="14">
+  <rect x="445" y="102" width="165" height="44" rx="10" fill="rgba(45,212,191,.22)" stroke="#2dd4bf"/>
+  <text x="527" y="122" text-anchor="middle" fill="#99f6e4">北：基列直到但</text>
+  <text x="527" y="139" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="400">拿弗他利全地</text>
+
+  <rect x="255" y="164" width="190" height="44" rx="10" fill="rgba(96,165,250,.22)" stroke="#60a5fa"/>
+  <text x="350" y="184" text-anchor="middle" fill="#bfdbfe">中：以法莲与玛拿西</text>
+  <text x="350" y="201" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="400">中央山地心脏</text>
+
+  <rect x="180" y="252" width="175" height="46" rx="10" fill="rgba(245,196,81,.22)" stroke="#f5c451"/>
+  <text x="267" y="273" text-anchor="middle" fill="#fde68a">西：犹大全地直到西海</text>
+  <text x="267" y="290" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="400">君王支派产业</text>
+
+  <rect x="462" y="252" width="148" height="44" rx="10" fill="rgba(74,222,128,.24)" stroke="#4ade80"/>
+  <text x="536" y="272" text-anchor="middle" fill="#bbf7d0">近处：耶利哥平原</text>
+  <text x="536" y="289" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="400">棕树城（对岸）</text>
+
+  <rect x="305" y="344" width="185" height="42" rx="10" fill="rgba(251,146,60,.22)" stroke="#fb923c"/>
+  <text x="397" y="369" text-anchor="middle" fill="#fed7aa">南：南地直到琐珥</text>
+</g>
+<!-- Mount Pisgah / Nebo -->
+<path d="M750,394 L875,185 L1035,394 Z" fill="#6b4c35" stroke="#f5c451" stroke-width="2.5"/>
+<circle cx="875" cy="185" r="8" fill="#f5c451"/>
+<text x="890" y="168" text-anchor="middle" fill="#fde68a" font-size="17" font-weight="800">尼波山 · 毗斯迦山顶</text>
+<text x="890" y="242" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">摩西（120岁）</text>
+<text x="890" y="266" text-anchor="middle" fill="#e2e8f0" font-size="12.5">眼睛没有昏花</text>
+<text x="890" y="286" text-anchor="middle" fill="#e2e8f0" font-size="12.5">精神没有衰败（申34:7）</text>
+<text x="890" y="322" text-anchor="middle" fill="#fca5a5" font-size="12.5">律法的仆人看见却不得进去</text>
+<text x="890" y="344" text-anchor="middle" fill="#a78bfa" font-size="12.5" font-weight="700">→ 约书亚（耶稣）领民进安息</text>
+<text x="540" y="428" text-anchor="middle" fill="#cbd5e1" font-size="13">五经在约旦河东落幕：摩西望见应许，指向那位更大的先知与中保——耶稣基督（申18:15；太17:3）。</text>
+'''
+    return _svg(1080,450,'毗斯迦山顶的眺望情景图（申34:1–4）',body)
+
 SCENES={
     'ane':ane_world,'abraham':abraham,'joseph':joseph,'exo_routes':exo_routes,
+    'canaan_pat':canaan_patriarchs,'exo_main':exodus_main,'pisgah':pisgah_view,
     'camp':camp,'wander':wander,'transjordan':transjordan,'tribes':tribes,
     'covenant':covenant_pieces,'sacrifices':sacrifices,
 }

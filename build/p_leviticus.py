@@ -2,7 +2,7 @@
 from lib import *
 import enrich
 import lmap,schematic
-import iconmap
+import iconmap, chapters, discuss, visuals
 HERO=hero('🐑 第三卷 · 27 章 · 圣洁之书','利未记 <small style="font-size:.5em;color:var(--mut)">Leviticus · וַיִּקְרָא</small>',
  '一句话：<b>圣洁的神既已住在百姓中间，就亲自吩咐有罪的百姓如何借着祭司与献祭亲近祂，并且如何在生活的每个领域分别为圣。</b>前半：<mark class="g">近神之道</mark>（献祭，1–16）；后半：<mark class="t">与神同行</mark>（圣洁，17–27）。',('🐑','🔥','🕯️'),LEGEND)
 S=[]
@@ -68,6 +68,11 @@ S.append(sec('map','🗺️','示意图：五祭与会幕安营',
    culture='近东神庙是「神的家」，常由君王供养祭司；利未记强调：道路是神赐的，不是人买通神。'),
  '#0ea5e9','#22c55e','08'))
 S.append(sec('watch','🎬','动画导览（点击后播放）',video('lev'),'#f43f5e','#f59e0b','09'))
+S.append(endpart())
+S.append(part('p-chapters','📖','礼仪年历、逐章导读与讨论题','#a78bfa','#ec4899'))
+S.append(sec('calendar','🗓️','利未记礼仪年历环形图（七大节期与禧年）',visuals.svg_leviticus_calendar(),'#a78bfa','#f59e0b','14'))
+S.append(sec('chapters','📖','逐章导读（利未记 1–27 章）',chapters.render('leviticus'),'#3b82f6','#0ea5e9','15'))
+S.append(sec('discuss','💬','思考与讨论题（罪—救赎—感恩）',discuss.render('leviticus'),'#ec4899','#8b5cf6','16'))
 S.append(endpart())
 S.append(notes_part())
 BODY=''.join(S); TITLE='利未记' ; DESC='利未记深度解读：五祭、祭司、洁净、赎罪日、节期与禧年；近东对照；基督的大祭司职分与信条。'

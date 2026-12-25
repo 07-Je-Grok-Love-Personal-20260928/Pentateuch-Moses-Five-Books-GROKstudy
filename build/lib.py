@@ -45,26 +45,31 @@ def CQ(tag,title,text,url):
     return f'<div class="cq"><div class="h"><span class="tag">{esc(tag)}</span>{esc(title)}</div><p class="a">{esc(text)}</p><div class="src">原文出处：<a href="{url}" target="_blank" rel="noopener">{url}</a></div></div>'
 # ---------- 大纲编号 / 多级标题 ----------
 CN=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六']
-_part_i=0; _sec_i=0
-def reset_outline():
-    global _part_i,_sec_i; _part_i=_sec_i=0
+_page_i=0; _part_i=0; _sec_i=0
+def reset_outline(page_idx=0):
+    global _page_i,_part_i,_sec_i; _page_i=page_idx; _part_i=0; _sec_i=0
 def _cn(n):
     return CN[n] if n<len(CN) else str(n)
 def part(id,icon,title,c1='#7c3aed',c2='#0ea5e9'):
-    """一级（页内）：一、二、三…… 对应目录二级（全站以页面为一级）。"""
+    """页内一级板块：编号与目录二级（如 2.1、2.2）完全一致。"""
     global _part_i,_sec_i
     _part_i+=1; _sec_i=0
-    no=_cn(_part_i)+'、'
+    no=f'{_page_i}.{_part_i}' if _page_i else (_cn(_part_i)+'、')
     return (f'<section class="part" id="{id}">'
             f'<h2 data-t="{esc(title)}" data-no="{no}"><span class="ic" style="--c1:{c1};--c2:{c2}">{icon}</span>'
             f'<span class="nu">{no}</span><span>{title}</span></h2>')
 def endpart():
     return '</section>'
 def sec(id,icon,title,body,c1='#7c3aed',c2='#0ea5e9',no=''):
-    """二级（页内 1.1）：在 part 内自动编号。"""
+    """页内二级小节：编号与目录三级（如 2.1.1）一致。"""
     global _sec_i
     _sec_i+=1
-    num=f'{_part_i}.{_sec_i}' if _part_i else (no or str(_sec_i))
+    if _page_i and _part_i:
+        num=f'{_page_i}.{_part_i}.{_sec_i}'
+    elif _part_i:
+        num=f'{_part_i}.{_sec_i}'
+    else:
+        num=no or str(_sec_i)
     return (f'<section class="sec" id="{id}"><h3 data-t="{esc(title)}" data-no="{num}">'
             f'<span class="ic" style="--c1:{c1};--c2:{c2}">{icon}</span>'
             f'<span class="nu">{num}</span><span>{title}</span></h3>{body}</section>')
@@ -151,7 +156,8 @@ MARKLEGEND=('<div class="nleg" role="note"><h4>笔记标记图例</h4><ul>'
     '<li><mark class="mk hard">难点疑义</mark> 玫红底 · 虚线</li>'
     '<li><span class="un core wavy">波浪线</span> 特别提醒 / 易混点</li>'
     '</ul></div>')
-LEGEND=chips(('⭐ 重点','g'),('🧩 难点','r'),('✝️ 指向基督','v'),('🤝 圣约','t'),('🏺 真实背景','s'),('🌍 近东文化','o'),('🌱 应用','n'),('📜 信条原文（CCI 逐字）',''))+MARKLEGEND
+BOTTOM_LEGEND=chips(('⭐ 重点','g'),('🧩 难点','r'),('✝️ 指向基督','v'),('🤝 圣约','t'),('🏺 真实背景','s'),('🌍 近东文化','o'),('🌱 应用','n'),('📜 信条原文（CCI 逐字）',''))+MARKLEGEND
+LEGEND=''
 VIDEOS={
  'gen1':('nGpETp-p-4Y','创世记 1–11章','圣经工程官方普通话概述（约5分钟）'),
  'gen2':('z47Z_FNblgM','创世记 12–50章','圣经工程官方普通话概述（约4分钟）'),
@@ -194,9 +200,9 @@ def notes_part(*extras):
             if not x: continue
             bits.append(x if str(x).lstrip().startswith('<') else f'<p>{x}</p>')
         extra='<div class="src-extra">'+''.join(bits)+'</div>'
-    body = (extra + '<p class="src-k">通用说明</p>' + COMMON_NOTES
-            + P('<a href="sources.html">🔗 完整核对报告与版本历史</a>'))
+    body = (extra + '<p class="src-k">卡片与笔记标记图例</p>' + BOTTOM_LEGEND
+            + '<p class="src-k">通用说明</p>' + COMMON_NOTES
+            + P('<a href="sources.html">🔗 完整核对报告、术语表与版本历史</a>'))
     return (part('p-notes','📎','资料来源与说明','#64748b','#0ea5e9')
-            + sec('notes','📎','资料来源与说明',
-                  fold('展开说明', body, False),'#64748b','#0ea5e9','99')
+            + '<div class="notes-box" id="notes">' + fold('展开资料来源、图例与说明', body, False) + '</div>'
             + endpart())

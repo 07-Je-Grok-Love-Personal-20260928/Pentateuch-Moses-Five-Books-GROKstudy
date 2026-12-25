@@ -1,14 +1,16 @@
 {
-"refs": 1809,
-"unique_refs": 976,
+"refs": 2242,
+"unique_refs": 1270,
 "pages": {},
-"needed": 2105,
-"embedded": 2104,
+"needed": 2643,
+"embedded": 2641,
 "missing": [
 "2CO.13.14"
 ],
-"omitted_in_rcuv": [],
-"chapters_with_headings": 82,
+"omitted_in_rcuv": [
+"ACT.8.37"
+],
+"chapters_with_headings": 204,
 "books": 47,
-"kb": 257
+"kb": 330
 }

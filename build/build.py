@@ -40,16 +40,40 @@ def lint(fn,html):
             if i<0: ok=False;break
             pos=i+len(p)
         if not ok: warn.append((fn,ref,q,v[:90]))
+PAGE_IDX={f:i+1 for i,(f,_,_) in enumerate(tpl.PAGES)}
+SEARCH_IDX=[]
+def _strip(s): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',s)).strip()
+def _index_page(fn, ptitle, html):
+    SEARCH_IDX.append(dict(u=fn, p=ptitle, k='页面', t=ptitle, s=''))
+    for m in re.finditer(r'<section class="(?:part|sec)" id="([^"]+)">\s*<h[23][^>]*data-t="([^"]+)"', html):
+        SEARCH_IDX.append(dict(u=f'{fn}#{m[1]}', p=ptitle, k='小节', t=m[2], s=''))
+    for m in re.finditer(r'<article class="ch-card" id="(ch-\d+)"[^>]*>(.*?)</article>', html, re.S):
+        no = re.search(r'<span class="ch-no">([^<]+)</span>', m[2])
+        tt = re.search(r'<span class="ch-tt">([^<]+)</span>', m[2])
+        ps = re.findall(r'<p[^>]*>(.*?)</p>', m[2], re.S)
+        ex = _strip(' '.join(ps))[:130]
+        SEARCH_IDX.append(dict(u=f'{fn}#{m[1]}', p=ptitle, k='逐章导读', t=(no[1]+' ' if no else '')+(tt[1] if tt else m[1]), s=ex))
+    for m in re.finditer(r'<div class="gloss-card" id="(term-[^"]+)"[^>]*>(.*?)</div>\s*(?=<div class="gloss-card"|</div>)', html, re.S):
+        b = re.search(r'<b>([^<]+)</b>', m[2])
+        tr = re.search(r'<span class="tr">([^<]+)</span>', m[2])
+        ex = _strip(m[2])[:130]
+        tid=m[1].replace('term-',''); SEARCH_IDX.append(dict(u=f'{fn}#{m[1]}', p=ptitle, k='术语', t=(b[1] if b else m[1])+(' ('+tr[1]+')' if tr else '')+(' ['+tid+']' if tid not in (tr[1].lower() if tr else '') else ''), s=ex))
+    for m in re.finditer(r'<div class="disc-card [^"]*"[^>]*>.*?<p class="disc-q">([^<]+)</p>', html, re.S):
+        SEARCH_IDX.append(dict(u=f'{fn}#discuss', p=ptitle, k='讨论题', t=_strip(m[1])[:70], s='罪—救赎—感恩讨论题'))
 for fn,mod in MODS.items():
-    lib.reset_outline()
+    lib.reset_outline(PAGE_IDX.get(fn, 0))
     m=importlib.import_module(mod)
     body=m.build_body() if hasattr(m,'build_body') else m.BODY
     page_bk={'genesis.html':'GEN','exodus.html':'EXO','leviticus.html':'LEV','numbers.html':'NUM','deuteronomy.html':'DEU'}.get(fn)
     h=tpl.page(fn,m.TITLE,m.DESC,m.HERO,body,bk=page_bk)
     h=vref.wrap(h)
     lint(fn,h)
+    _index_page(fn, m.TITLE, h)
     open(f'{OUT}/{fn}','w',encoding='utf-8').write(h)
     print(fn,len(h))
+os.makedirs(f'{OUT}/assets/data', exist_ok=True)
+json.dump(SEARCH_IDX, open(f'{OUT}/assets/data/search.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+print('SEARCH_IDX', len(SEARCH_IDX))
 json.dump(lib.USED,open('used.json','w'),ensure_ascii=False,indent=0)
 print('USED',len(lib.USED)); print('LINT',len(warn))
 print('VREF',vref.STATS.get('refs'),'unique',len(vref.REFS))

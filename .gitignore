@@ -6,3 +6,4 @@ __pycache__/
 site/CNAME
 CNAME
 deploy-surge/
+build/__pycache__/
