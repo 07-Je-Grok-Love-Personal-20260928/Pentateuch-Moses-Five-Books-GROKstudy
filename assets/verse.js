@@ -44,8 +44,8 @@ function place(adj){if(!cur||!pop||pop.hidden)return;var rs=cur.getClientRects()
   var r=rs[0]||cur.getBoundingClientRect();if(cur._px!=null){for(var i=0;i<rs.length;i++){var x=rs[i];if(cur._px>=x.left-2&&cur._px<=x.right+2&&cur._py>=x.top-2&&cur._py<=x.bottom+2){r=x;break}}}
   var sheet=vw<600;pop.classList.toggle('sheet',sheet);
   if(sheet){pop.style.left='';pop.style.top='';pop.style.maxHeight='';if(adj){var lim=vh-pop.offsetHeight-14;if(r.bottom>lim&&r.top>70){var dy=Math.min(r.bottom-lim+8,r.top-70);lastY+=dy;scrollBy({top:dy,behavior:'smooth'})}}return}
-  if(r.bottom<56||r.top>vh){if(adj==='scroll')close();return}
-  var w=pop.offsetWidth,x0=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),below=vh-r.bottom-14,above=r.top-14-60;
+  if(adj==='scroll'&&(r.bottom<56||r.top>vh)){close();return}
+  var w=pop.offsetWidth,tocEl=document.querySelector('aside.toc'),minX=8;if(tocEl&&innerWidth>1024&&!document.body.classList.contains('toc-off')){var tr=tocEl.getBoundingClientRect();if(tr.right>0)minX=Math.max(8,tr.right+12);}var x0=Math.min(Math.max(minX,r.left+r.width/2-w/2),Math.max(minX,vw-w-8)),below=vh-r.bottom-14,above=r.top-14-60;
   var mh=Math.max(170,Math.min(440,Math.max(below,above)));pop.style.maxHeight=mh+'px';var h=pop.offsetHeight;
   var up=below<h&&above>below,y=up?r.top-h-10:r.bottom+10;
   pop.classList.toggle('up',up);pop.style.left=x0+'px';pop.style.top=Math.max(62,Math.min(y,vh-h-6))+'px';
