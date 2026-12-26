@@ -15,10 +15,10 @@ def _uniq_ids(body):
 
 def _svg(w,h,title,body,cls='scene'):
     body=_uniq_ids(body)
-    return (f'<figure class="scene {cls}"><div class="zoom-bar"><button type="button" class="zoom-btn">🔍 放大查看（支持缩放/拖动）</button></div>'
+    return (f'<figure class="scene {cls}"><div class="zoom-bar"><button type="button" class="zoom-btn">🔍 放大查看</button></div>'
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{_h.escape(title)}" preserveAspectRatio="xMidYMid meet">{body}</svg>'
-            f'<figcaption>🎨 {_h.escape(title)}（离线示意图，点击可放大）</figcaption></figure>')
+            f'<figcaption>🎨 {_h.escape(title)}</figcaption></figure>')
 
 def _defs(uid, stops=None):
     stops = stops or (('#1a2a58','#0b1a33'),)

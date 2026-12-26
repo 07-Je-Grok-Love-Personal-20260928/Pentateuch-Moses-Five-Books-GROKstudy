@@ -1,25 +1,25 @@
-# 摩西五经 Pentateuch-20261225-v6.0.0-GROKstudy
+# 摩西五经 Pentateuch-20261226-v7.0.0-GROKstudy
 
 **欧陆改革宗正统视角的摩西五经（创世记 · 出埃及记 · 利未记 · 民数记 · 申命记）研读网站**：全本圣经视野 → 逐卷深读；时间线、故事线、地理地图、真实历史背景、古代近东文化、圣经神学与圣约神学；三项联合信条（海德堡要理问答、比利时信条、多特信经）与三大公教会信经原文逐字引自 [ccifellowship.org](https://ccifellowship.org)。
 
-当前版本：**v6.0.0**（2026-12-24 17:00，北京时间 UTC+8）。
+当前版本：**v7.0.0**（2026-12-26 11:25，北京时间 UTC+8）。
 
-## 🌐 在线访问（v6.0.0）
+## 🌐 在线访问（v7.0.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/ |
-| Surge | https://pentateuch-20261225-v6-grokstudy.surge.sh |
-| Netlify | https://pentateuch-20261225-v6-grokstudy.netlify.app |
+| Surge | https://pentateuch-20261226-v7-grokstudy.surge.sh |
+| Netlify | https://pentateuch-20261226-v7-grokstudy.netlify.app |
 
 - 仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy
-- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v6.0.0-20261225
+- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v7.0.0-20261226
 
 ## 📚 页面（12 页）
 
 | 页面 | 内容 |
 |---|---|
-| index.html 总览 | 核心主线、五卷一览、故事与时间线、海德堡读法、新约如何使用五经 |
+| index.html 摩西五经 | 直入核心全景、五经基督预表全景图（12大预表可点击跳章）、五卷一览、故事与时间线、分支连线思维导图、海德堡读法、新约如何使用五经 |
 | genesis.html 创世记 | 编号篇章、toledot 大纲、关键字与基督预表、近东 / 亚伯拉罕 / 约瑟地图、信条原文 |
 | exodus.html 出埃及记 | 会幕路径（由外到内）、关键字、路线诸说、十灾与西奈之约 |
 | leviticus.html 利未记 | 五祭、节期年历、关键字、会幕空间与圣洁 |
@@ -30,14 +30,14 @@
 | confessions.html 信条对照 | 主题对照；十诫与海德堡主日34–44（CCI 原文）；西敏斯特仅作要旨 |
 | atlas.html 地图·时间线 | 情景图 + 地理底图 + 9 源实时地图，历史与文化，总时间线 |
 | memory.html 记忆 | 标记图例、数字记忆、翻转卡与测验 |
-| sources.html 来源与核对 | 逐字核对报告、参考网站、版本记录；方法说明在页底 |
+| sources.html 导读与来源 | 逐字核对报告、参考网站、版本记录、希伯来关键词术语表、使用指南与阅读路线 |
 
 各模块页首有「图标记忆地图」（五种模式可切换：一屏图块 / 完整标题 / 结构分段 / 圣约与基督脉络 / 关键词谱）。一屏模式短标题完整显示、不截断。各页最底部有可折叠的「资料来源与说明」。正文中的经文出处可点击，弹出或在手机上滑出【和合本修订版（2010）】；引文框仍按和合本核对。
 
 ## ✅ 引文与经文
 
-- 信条/信经引文共 166 处（已去除信条页重复的第 93 问卡片），2026-12-24 17:00（北京时间 UTC+8）对 ccifellowship.org 56 个实时页面逐字核对：**166/166 通过**。
-- 经文出处共链接 **2242** 处（1270 个不重复引用）；弹出经文离线打包自信望爱 [bible.fhl.net](https://bible.fhl.net) JSON API（`version=rcuv`，`gb=1` 简体）。已收录 2641 节；**1** 处未能取得：林后13:14（修订版本章止于 13:13），弹出时改为出处与在线链接，不编造经文。
+- 信条/信经引文共 166 处，2026-12-26 11:20（北京时间 UTC+8）对 ccifellowship.org 56 个实时页面逐字核对：**166/166 通过**。
+- 经文出处共链接 **2669** 处（1457 个不重复引用）；弹出经文离线打包自信望爱 [bible.fhl.net](https://bible.fhl.net) JSON API（`version=rcuv`，`gb=1` 简体）。已收录 3333 节（47 卷书）；**1** 处未能取得：林后13:14（修订版本章止于 13:13），弹出时改为出处与在线链接，不编造经文。
 - 西敏斯特标准仅以「要旨」形式概述，不作逐字引用。
 
 ## 🛠 构建
@@ -53,6 +53,7 @@ python3 verify.py              # 实时核对信条引文 → verify.json，再�
 
 | 版本 | 日期（台北时间） | 说明 | 部署 |
 |---|---|---|---|
+| v7.0.0（v7.0.0-20261226） | 2026-12-26 | 参照全本圣经参考站全面重构导航（顶部四组下拉导航、可一键隐藏/恢复顶栏、与正文 一、/1.1/1.1.1 100% 同步的三级图标目录、1/2/3/全部层级展开、浮动快捷导航 FAB、面包屑、三要点条与 5 套高对比主题）；首页更名为「摩西五经」直入核心研读并将使用指南移至「导读与来源」末尾；全站清理影响阅读的冗余括号注释；新增《五经中的基督预表全景》（12 可点击节点）、《摩西律法的三重区分与三重功用》流程图、《十诫两块法版与海德堡感恩对照》矢量图，升级思维导图分支连线；全站 2,669 处经文弹窗与 4 倍降速模拟手机 61–62fps 顺滑体验通过两轮多设备 QA。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v7](https://pentateuch-20261226-v7-grokstudy.surge.sh) · [Netlify v7](https://pentateuch-20261226-v7-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v7.0.0-20261226) |
 | v6.0.0（v6.0.0-20261225） | 2026-12-25 | 新增五卷共 187 章逐章导读与精准章级锚点跳转（#ch-N）、每卷罪—救赎—感恩讨论题与参考要点、24 词希伯来关键词与神学术语表、全站搜索（473 条索引）、神的名字专题、创世记上古与十二支派可点击家谱图、利未记礼仪年历环形图、三项联合信条 × 五经主题总矩阵；新增 3 幅专用离线情景示意图（族长时代的迦南、出埃及主路线、毗斯迦山顶眺望）与页内可缩放/拖动示意图灯箱；信经 36 图块精准跳至对应条文；修复关键词谱两位数章号拆行、统一目录与正文编号（含十一/十二、去重资料说明）、图例全移至页底、浅色模式 WCAG AAA 对比度、打印白底展开与桌面经文弹窗避让目录栏。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v6](https://pentateuch-20261225-v6-grokstudy.surge.sh) · [Netlify v6](https://pentateuch-20261225-v6-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v6.0.0-20261225) |
 | v5.0.0（v5.0.0-20261129） | 2026-11-29 | 各模块增加可切换五种模式的图标记忆地图（一屏图块完整短标题、不截断；可点开要点或跳到段落）；五卷按章图块（创50/出40/利27/民36/申34），以及总览、圣约、信经条目、十三主题、地图与时间线、记忆中心、来源；图块与切换使用 GPU 动画并尊重减少动态。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge](https://pentateuch-20261129-v5-grokstudy.surge.sh) · [Netlify](https://pentateuch-20261129-v5-grokstudy.netlify.app) |
 | v4.0.0（v4.0.0-20261129） | 2026-11-29 | 各页资料/核对/方法说明移至底部可折叠栏；经文出处可点击弹出和合本修订版（2010，离线打包）；增补关键字、会幕路径、悖逆模式、十诫与海德堡对照、新约引用；目录滚动时当前篇章置顶、其余收至一级；滚动再优化。 | [Surge v4](https://pentateuch-20261129-v4-grokstudy.surge.sh) · [Netlify v4](https://pentateuch-20261129-v4-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v4.0.0-20261129) |

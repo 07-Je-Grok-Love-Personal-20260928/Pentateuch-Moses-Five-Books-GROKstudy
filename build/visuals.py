@@ -3,8 +3,8 @@
 import html as _h
 
 def _wrap_vis(title, svg_html, cap=''):
-    return (f'<figure class="vis-svg"><div class="zoom-bar"><button type="button" class="zoom-btn">🔍 放大查看（支持缩放/拖动）</button></div>'
-            f'{svg_html}<figcaption>{_h.escape(cap or title)}（点击可放大；节点可点按跳转章节）</figcaption></figure>')
+    return (f'<figure class="vis-svg"><div class="zoom-bar"><button type="button" class="zoom-btn">🔍 放大查看</button></div>'
+            f'{svg_html}<figcaption>{_h.escape(cap or title)}</figcaption></figure>')
 
 def svg_primeval_genealogy(prefix=''):
     """创世记 5、10、11、36 章：从亚当到亚伯拉罕的应许后裔线（对比以扫/以东）。"""
@@ -166,3 +166,120 @@ def svg_confessions_matrix():
 {"".join(rows)}
 </svg>'''
     return _wrap_vis('三项联合信条 × 摩西五经八大主题对照矩阵', svg)
+
+
+def svg_typology():
+    """五经中的基督预表全景（12个可点击节点，按五卷排布并汇聚于基督）"""
+    nodes = [
+        # (x, y, book, label, ref, href, col)
+        (24, 58, '创', '女人的后裔', '创3:15', 'genesis.html#ch-gen-3', '#f5c451'),
+        (24, 134, '创', '挪亚方舟', '创6–8', 'genesis.html#ch-gen-6', '#f5c451'),
+        (24, 210, '创', '麦基洗德', '创14:18', 'genesis.html#ch-gen-14', '#f5c451'),
+        (24, 286, '创', '摩利亚献以撒', '创22', 'genesis.html#ch-gen-22', '#f5c451'),
+        (232, 58, '出', '逾越节羔羊', '出12', 'exodus.html#ch-exo-12', '#fb923c'),
+        (232, 152, '出', '天降吗哪·磐石', '出16–17', 'exodus.html#ch-exo-16', '#fb923c'),
+        (232, 246, '出', '会幕与施恩座', '出25–40', 'exodus.html#ch-exo-25', '#fb923c'),
+        (440, 88, '利', '五祭代赎体系', '利1–7', 'leviticus.html#ch-lev-1', '#ff6b8b'),
+        (440, 216, '利', '赎罪日大祭司', '利16', 'leviticus.html#ch-lev-16', '#ff6b8b'),
+        (648, 88, '民', '旷野举起铜蛇', '民21:4–9', 'numbers.html#ch-num-21', '#a78bfa'),
+        (648, 216, '民', '雅各之星与杖', '民24:17', 'numbers.html#ch-num-24', '#a78bfa'),
+        (856, 152, '申', '像摩西的先知', '申18:15', 'deuteronomy.html#ch-deu-18', '#2dd4bf'),
+    ]
+    items = []
+    for x, y, bk, lb, rf, href, c in nodes:
+        cx = x + 90
+        cy = y + 28
+        items.append(
+            f'<line x1="{cx}" y1="{cy+28}" x2="540" y2="358" stroke="{c}" stroke-width="1.3" stroke-dasharray="4 4" opacity=".45"/>'
+            f'<a href="{href}">'
+            f'<rect x="{x}" y="{y}" width="180" height="58" rx="12" fill="#131c3a" stroke="{c}" stroke-width="2"/>'
+            f'<rect x="{x+8}" y="{y+10}" width="26" height="22" rx="6" fill="{c}"/>'
+            f'<text x="{x+21}" y="{y+26}" text-anchor="middle" fill="#0d1328" font-size="13" font-weight="800">{bk}</text>'
+            f'<text x="{x+42}" y="{y+26}" fill="#f4f7ff" font-size="14" font-weight="800">{lb}</text>'
+            f'<text x="{x+42}" y="{y+46}" fill="{c}" font-size="12" font-weight="700">{rf}</text>'
+            f'</a>'
+        )
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 432" role="img" aria-label="五经中的基督预表全景">'
+        '<rect width="1060" height="432" rx="18" fill="#0b1228"/>'
+        '<text x="530" y="34" text-anchor="middle" fill="#f5c451" font-size="19" font-weight="800">五经中的基督预表全景：影儿指向实体（西2:17）</text>'
+        + ''.join(items) +
+        '<rect x="190" y="354" width="680" height="58" rx="16" fill="#231942" stroke="#f5c451" stroke-width="2.5"/>'
+        '<text x="530" y="379" text-anchor="middle" fill="#ffe29a" font-size="17" font-weight="800">✝️ 耶稣基督 · 唯一的先知、祭司与君王（路24:27）</text>'
+        '<text x="530" y="401" text-anchor="middle" fill="#cbd5f5" font-size="13">旧约是应许与预表，新约是实体与成全；点按任意节点可直达对应经卷章节</text>'
+        '</svg>'
+    )
+    return _wrap_vis('五经中的基督预表全景', svg, '五经中的基督预表全景（12大预表指向基督）')
+
+
+def svg_law_triad():
+    """摩西律法的三重区分与三重功用流程图"""
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 410" role="img" aria-label="摩西律法的三重区分与三重功用">'
+        '<rect width="1060" height="410" rx="18" fill="#0b1228"/>'
+        '<text x="530" y="34" text-anchor="middle" fill="#f5c451" font-size="19" font-weight="800">改革宗圣约神学：摩西律法的三重区分与三重功用</text>'
+        # Left panel: Threefold division
+        '<rect x="24" y="54" width="494" height="332" rx="16" fill="#111a36" stroke="#60a5fa" stroke-width="1.8"/>'
+        '<text x="271" y="84" text-anchor="middle" fill="#7dd3fc" font-size="16" font-weight="800">一、律法的三类划分（比利时信条第25条）</text>'
+        '<rect x="44" y="102" width="454" height="78" rx="12" fill="#172448" stroke="#f5c451" stroke-width="1.8"/>'
+        '<text x="62" y="128" fill="#f5c451" font-size="15" font-weight="800">1. 道德律（十诫：出20 / 申5）</text>'
+        '<text x="62" y="150" fill="#e2e8f0" font-size="13">反映神永恒圣洁的本性 · 基督成全其要求与咒诅</text>'
+        '<text x="62" y="170" fill="#4ade80" font-size="12.5" font-weight="700">今日存废：永远有效，为一切时代与信徒感恩的准则</text>'
+        '<rect x="44" y="194" width="454" height="78" rx="12" fill="#172448" stroke="#ff6b8b" stroke-width="1.8"/>'
+        '<text x="62" y="220" fill="#ff6b8b" font-size="15" font-weight="800">2. 礼仪律（会幕 · 五祭 · 洁净 · 节期）</text>'
+        '<text x="62" y="242" fill="#e2e8f0" font-size="13">基督献祭与中保职分的预表影儿（来10:1）</text>'
+        '<text x="62" y="262" fill="#fda4af" font-size="12.5" font-weight="700">今日存废：仪式在基督里已经成全废止，实体真理长存</text>'
+        '<rect x="44" y="286" width="454" height="82" rx="12" fill="#172448" stroke="#2dd4bf" stroke-width="1.8"/>'
+        '<text x="62" y="312" fill="#2dd4bf" font-size="15" font-weight="800">3. 民事律（以色列神权政体的司法条例）</text>'
+        '<text x="62" y="334" fill="#e2e8f0" font-size="13">将十诫具体应用于旧约以色列国度生活</text>'
+        '<text x="62" y="354" fill="#5eead4" font-size="12.5" font-weight="700">今日存废：随旧约政体结束，其普遍公平原则仍有教导价值</text>'
+        # Right panel: Threefold use
+        '<rect x="542" y="54" width="494" height="332" rx="16" fill="#111a36" stroke="#a78bfa" stroke-width="1.8"/>'
+        '<text x="789" y="84" text-anchor="middle" fill="#c4b5fd" font-size="16" font-weight="800">二、道德律的三重功用（加尔文 · 海德堡）</text>'
+        '<rect x="562" y="102" width="454" height="78" rx="12" fill="#1a1f42" stroke="#60a5fa" stroke-width="1.8"/>'
+        '<text x="580" y="128" fill="#60a5fa" font-size="15" font-weight="800">第一功用 · 民事规范（约束社会）</text>'
+        '<text x="580" y="150" fill="#e2e8f0" font-size="13">藉外在律例与良心抑制罪恶泛滥，维持公共秩序</text>'
+        '<text x="580" y="170" fill="#93c5fd" font-size="12.5" font-weight="700">对象：全人类社会 · 彰显神的普遍恩典</text>'
+        '<rect x="562" y="194" width="454" height="78" rx="12" fill="#1a1f42" stroke="#fb923c" stroke-width="1.8"/>'
+        '<text x="580" y="220" fill="#fb923c" font-size="15" font-weight="800">第二功用 · 显明罪恶（训蒙师傅）</text>'
+        '<text x="580" y="242" fill="#e2e8f0" font-size="13">如明镜照出人的败坏无能，引我们归向基督（加3:24）</text>'
+        '<text x="580" y="262" fill="#fdba74" font-size="12.5" font-weight="700">对应：海德堡第一部分「人的罪与愁苦」（第3–11问）</text>'
+        '<rect x="562" y="286" width="454" height="82" rx="12" fill="#1a1f42" stroke="#4ade80" stroke-width="2.2"/>'
+        '<text x="580" y="312" fill="#4ade80" font-size="15" font-weight="800">第三功用 · 感恩准则（首要功用）</text>'
+        '<text x="580" y="334" fill="#e2e8f0" font-size="13">教导蒙恩称义的信徒如何讨天父喜悦、结出圣灵果子</text>'
+        '<text x="580" y="354" fill="#86efac" font-size="12.5" font-weight="700">对应：海德堡第三部分「感恩」（主日34–44，第92–115问）</text>'
+        '</svg>'
+    )
+    return _wrap_vis('摩西律法的三重区分与三重功用', svg, '摩西律法的三重区分与三重功用')
+
+
+def svg_decalogue():
+    """十诫两块法版与海德堡主日34–44感恩对照图"""
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" role="img" aria-label="十诫两块法版与海德堡要理问答对照">'
+        '<rect width="1040" height="400" rx="18" fill="#0b1228"/>'
+        '<text x="520" y="34" text-anchor="middle" fill="#f5c451" font-size="19" font-weight="800">十诫两块法版 × 海德堡要理问答（主日34–44）</text>'
+        # Tablet 1
+        '<path d="M40,95 Q40,56 80,56 L460,56 Q500,56 500,95 L500,318 L40,318 Z" fill="#152042" stroke="#f5c451" stroke-width="2.2"/>'
+        '<text x="270" y="88" text-anchor="middle" fill="#f5c451" font-size="16" font-weight="800">第一块法版：爱神（第 1–4 诫）</text>'
+        '<text x="64" y="128" fill="#f8fafc" font-size="14" font-weight="700">第一诫 · 不可有别的神</text><text x="370" y="128" fill="#93c5fd" font-size="13">主日34 · Q94–95</text>'
+        '<text x="64" y="172" fill="#f8fafc" font-size="14" font-weight="700">第二诫 · 不可雕刻拜偶像</text><text x="370" y="172" fill="#93c5fd" font-size="13">主日35 · Q96–98</text>'
+        '<text x="64" y="216" fill="#f8fafc" font-size="14" font-weight="700">第三诫 · 不可妄称主名</text><text x="370" y="216" fill="#93c5fd" font-size="13">主日36–37 · Q99–102</text>'
+        '<text x="64" y="260" fill="#f8fafc" font-size="14" font-weight="700">第四诫 · 当记念安息日</text><text x="370" y="260" fill="#93c5fd" font-size="13">主日38 · Q103</text>'
+        '<text x="270" y="300" text-anchor="middle" fill="#fde68a" font-size="13">敬拜的对象 · 方式 · 态度 · 时间</text>'
+        # Tablet 2
+        '<path d="M540,95 Q540,56 580,56 L960,56 Q1000,56 1000,95 L1000,318 L540,318 Z" fill="#152042" stroke="#2dd4bf" stroke-width="2.2"/>'
+        '<text x="770" y="88" text-anchor="middle" fill="#2dd4bf" font-size="16" font-weight="800">第二块法版：爱人（第 5–10 诫）</text>'
+        '<text x="564" y="124" fill="#f8fafc" font-size="14" font-weight="700">第五诫 · 当孝敬父母</text><text x="874" y="124" fill="#5eead4" font-size="13">主日39 · Q104</text>'
+        '<text x="564" y="156" fill="#f8fafc" font-size="14" font-weight="700">第六诫 · 不可杀人</text><text x="874" y="156" fill="#5eead4" font-size="13">主日40 · Q105–107</text>'
+        '<text x="564" y="188" fill="#f8fafc" font-size="14" font-weight="700">第七诫 · 不可奸淫</text><text x="874" y="188" fill="#5eead4" font-size="13">主日41 · Q108–109</text>'
+        '<text x="564" y="220" fill="#f8fafc" font-size="14" font-weight="700">第八诫 · 不可偷盗</text><text x="874" y="220" fill="#5eead4" font-size="13">主日42 · Q110–111</text>'
+        '<text x="564" y="252" fill="#f8fafc" font-size="14" font-weight="700">第九诫 · 不可作假见证</text><text x="874" y="252" fill="#5eead4" font-size="13">主日43 · Q112</text>'
+        '<text x="564" y="284" fill="#f8fafc" font-size="14" font-weight="700">第十诫 · 不可贪恋</text><text x="874" y="284" fill="#5eead4" font-size="13">主日44 · Q113–115</text>'
+        '<text x="770" y="308" text-anchor="middle" fill="#99f6e4" font-size="12.5">权柄 · 生命 · 婚姻 · 财产 · 真理 · 内心</text>'
+        # Footer gospel grace banner
+        '<rect x="40" y="334" width="960" height="48" rx="12" fill="#231942" stroke="#a78bfa" stroke-width="1.8"/>'
+        '<text x="520" y="363" text-anchor="middle" fill="#ede9fe" font-size="14" font-weight="800">前言（出20:2）：先蒙救赎，后守诫命 — 十诫是蒙恩儿女的感恩生活蓝图（海德堡 Q86、Q92）</text>'
+        '</svg>'
+    )
+    return _wrap_vis('十诫两块法版与海德堡要理问答对照', svg, '十诫两块法版与海德堡要理问答（主日34–44）')

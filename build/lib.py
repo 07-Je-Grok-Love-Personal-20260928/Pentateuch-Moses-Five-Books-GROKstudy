@@ -14,7 +14,7 @@ def V(ref,show=None):
     """和合本经文（getbible.net 'cus' 简体和合本，构建时取得）"""
     parts=[r.strip() for r in ref.split(';')]
     t=''.join(verses(p) for p in parts)
-    return f'<blockquote class="vs">{esc(t)}<cite>— {esc(show or ref)}（和合本）</cite></blockquote>'
+    return f'<blockquote class="vs">{esc(t)}<cite>— {esc(show or ref)}</cite></blockquote>'
 def VI(ref): return f'「{esc(verses(ref))}」<span class="cs sm">（{esc(ref)}）</span>'
 def HC(n,note=''):
     q=HCQ[n];USED.append(('HC',n,q['url'],plain(q['question'])+plain(q['answer'])))
@@ -27,7 +27,7 @@ def BC(n,note='',paras=None):
     if paras: ps=[ps[i] for i in paras]
     for p in ps: USED.append(('BC',n,a['url'],plain(p)))
     rf='；'.join(f'{i+1}. {r}' for i,r in enumerate(a['refs']))
-    part='' if not paras else '（节录：第 '+'、'.join(str(i+1) for i in paras)+' 段）'
+    part=''
     return (f'<div class="cq"><div class="h"><span class="tag">比利时信条</span>{esc(a["title"])}{part}{(" · "+note) if note else ""}</div>'
             +''.join(f'<p class="a">{sup(p)}</p>' for p in ps)+(f'<div class="rf">经文出处：{esc(rf)}</div>' if rf and not paras else '')
             +f'<div class="src">原文出处：<a href="{a["url"]}" target="_blank" rel="noopener">{a["url"]}</a></div></div>')
@@ -54,9 +54,9 @@ def part(id,icon,title,c1='#7c3aed',c2='#0ea5e9'):
     """页内一级板块：编号与目录二级（如 2.1、2.2）完全一致。"""
     global _part_i,_sec_i
     _part_i+=1; _sec_i=0
-    no=f'{_page_i}.{_part_i}' if _page_i else (_cn(_part_i)+'、')
+    no=_cn(_part_i)+'、'
     return (f'<section class="part" id="{id}">'
-            f'<h2 data-t="{esc(title)}" data-no="{no}"><span class="ic" style="--c1:{c1};--c2:{c2}">{icon}</span>'
+            f'<h2 data-t="{esc(title)}" data-no="{no}" data-ic="{esc(icon)}"><span class="ic" style="--c1:{c1};--c2:{c2}">{icon}</span>'
             f'<span class="nu">{no}</span><span>{title}</span></h2>')
 def endpart():
     return '</section>'
@@ -64,13 +64,8 @@ def sec(id,icon,title,body,c1='#7c3aed',c2='#0ea5e9',no=''):
     """页内二级小节：编号与目录三级（如 2.1.1）一致。"""
     global _sec_i
     _sec_i+=1
-    if _page_i and _part_i:
-        num=f'{_page_i}.{_part_i}.{_sec_i}'
-    elif _part_i:
-        num=f'{_part_i}.{_sec_i}'
-    else:
-        num=no or str(_sec_i)
-    return (f'<section class="sec" id="{id}"><h3 data-t="{esc(title)}" data-no="{num}">'
+    num=f'{_part_i}.{_sec_i}' if _part_i else (no or str(_sec_i))
+    return (f'<section class="sec" id="{id}"><h3 data-t="{esc(title)}" data-no="{num}" data-ic="{esc(icon)}">'
             f'<span class="ic" style="--c1:{c1};--c2:{c2}">{icon}</span>'
             f'<span class="nu">{num}</span><span>{title}</span></h3>{body}</section>')
 def h3(id,t):
@@ -101,8 +96,8 @@ def flow(steps):
 def mind(core,branches):
     o=[]
     for i,(t,leaves) in enumerate(branches):
-        o.append(f'<div style="--c:{COL[i%len(COL)]}"><h5>{t}</h5><div class="lf">{"".join(f"<span>{l}</span>" for l in leaves)}</div></div>')
-    return f'<div class="mind"><div class="core">{core}</div><div class="br">{"".join(o)}</div></div>'
+        o.append(f'<div class="mb" style="--c:{COL[i%len(COL)]}"><div class="mstem" aria-hidden="true"></div><h5>{t}</h5><div class="lf">{"".join(f"<span>{l}</span>" for l in leaves)}</div></div>')
+    return f'<div class="mind"><div class="core">{core}</div><div class="mroot" aria-hidden="true"></div><div class="br">{"".join(o)}</div></div>'
 def flash(cards):
     return '<div class="flash">'+''.join(f'<div class="fc" role="button" aria-label="记忆卡：{esc(re.sub("<[^>]+>","",a))}"><div class="in"><div class="fa">{a}<small>点按翻面</small></div><div class="fb">{b}</div></div></div>' for a,b in cards)+'</div>'
 def quiz(items):
@@ -118,6 +113,12 @@ def chips(*cs): return '<div class="legend">'+''.join(f'<span class="chip {c}">{
 LEGEND=chips(('⭐ 重点','g'),('🧩 难点','r'),('✝️ 指向基督','v'),('🤝 圣约','t'),('🏺 真实背景','s'),('🌍 近东文化','o'),('🌱 应用','n'),('📜 信条原文（CCI 逐字）',''))
 def hero(kick,title,lead,fl=('📜','🔥','🐑'),extra=''):
     return f'<div class="kick">{kick}</div><h1>{title}</h1><p class="lead">{lead}</p>{extra}<div class="floaters">{"".join(f"<span>{x}</span>" for x in fl)}</div>'
+def tldr(items):
+    """参考网站式本页三要点条：items=[(color_css, title, desc), ...]"""
+    return '<div class="tldr" role="list" aria-label="本页要点">'+''.join(
+        f'<div role="listitem" style="--c:{c}"><i>{i+1}</i><b>{t}</b><span>{d}</span></div>'
+        for i,(c,t,d) in enumerate(items)
+    )+'</div>'
 def kv(pairs): return '<dl class="kv">'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in pairs)+'</dl>'
 BKC=[('#b45309','#7c2d12'),('#be123c','#7f1d1d'),('#0f766e','#134e4a'),('#4338ca','#1e1b4b'),('#7e22ce','#3b0764'),('#0369a1','#0c4a6e'),('#a16207','#713f12')]
 def big5(items): return '<div class="big5">'+''.join(f'<a href="{h}" style="--c1:{BKC[i%7][0]};--c2:{BKC[i%7][1]}"><span class="e">{e}</span><span class="t">{t}</span><span class="s">{s}</span></a>' for i,(h,e,t,s) in enumerate(items))+'</div>'
@@ -176,7 +177,7 @@ def video(*keys,lead='点击封面播放。'):
             f'<button type="button" class="ytbtn" aria-label="播放：{esc(title)}">'
             f'<img src="https://i.ytimg.com/vi/{i}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
             f'<span class="play" aria-hidden="true">▶</span><b>{esc(title)}</b></button>'
-            f'<figcaption>📹 {esc(note)} · <a href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener">在 YouTube 打开</a>（BibleProject 普通话频道）</figcaption></figure>')
+            f'<figcaption>📹 {esc(note)} · <a href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener">在 YouTube 打开</a></figcaption></figure>')
     return (f'<div class="vidsec"><p class="note">{lead}</p><div class="vidgrid">{"".join(figs)}</div></div>')
 
 

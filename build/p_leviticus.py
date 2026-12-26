@@ -46,7 +46,7 @@ S.append(sec('cov','🤝','圣约神学：旧约的献祭能除罪吗？',
  P('不能凭自身除罪（来10:4），但旧约信徒并非靠行为得救：献祭是神所设立的<b>预表与圣礼性的记号</b>，指向将来的基督；以色列信徒凭信心仰望应许的弥赛亚而得救。')
  +DT('3-4','6')+DT('1','8')
  +card('cov','利26：约的祝福与咒诅','26:12 是圣约公式：「我要在你们中间行走，我要作你们的神，你们要作我的子民。」即使在咒诅之后，神说：「我就要记念我与雅各所立的约，与以撒所立的约，与亚伯拉罕所立的约」（26:42）——恩典之约的信实胜过百姓的不信。'),'#14b8a6','#0ea5e9','10'))
-S.append(sec('conf','📜','信条对照（CCI 原文逐字）',BC(21,paras=[0])+DT('2','2')+DT('2','3')+HC(4)+HC(66),'#a16207','#7c2d12','11'))
+S.append(sec('conf','📜','信条对照',BC(21,paras=[0])+DT('2','2')+DT('2','3')+HC(4)+HC(66),'#a16207','#7c2d12','11'))
 S.append(endpart())
 S.append(part('p-study','🌱','研习与记忆'))
 S.append(sec('keys','🔑','关键字',enrich.lev_keys(),'#7c3aed','#f59e0b','13'))
@@ -67,12 +67,12 @@ S.append(sec('map','🗺️','示意图：五祭与会幕安营',
    history='利未记的叙事背景是「会幕立起之后」（出40；利1:1）：耶和华从会幕中呼叫摩西。空间本身在讲神学：越靠近至圣所，越要圣洁。',
    culture='近东神庙是「神的家」，常由君王供养祭司；利未记强调：道路是神赐的，不是人买通神。'),
  '#0ea5e9','#22c55e','08'))
-S.append(sec('watch','🎬','动画导览（点击后播放）',video('lev'),'#f43f5e','#f59e0b','09'))
+S.append(sec('watch','🎬','动画导览',video('lev'),'#f43f5e','#f59e0b','09'))
 S.append(endpart())
 S.append(part('p-chapters','📖','礼仪年历、逐章导读与讨论题','#a78bfa','#ec4899'))
-S.append(sec('calendar','🗓️','利未记礼仪年历环形图（七大节期与禧年）',visuals.svg_leviticus_calendar(),'#a78bfa','#f59e0b','14'))
-S.append(sec('chapters','📖','逐章导读（利未记 1–27 章）',chapters.render('leviticus'),'#3b82f6','#0ea5e9','15'))
-S.append(sec('discuss','💬','思考与讨论题（罪—救赎—感恩）',discuss.render('leviticus'),'#ec4899','#8b5cf6','16'))
+S.append(sec('calendar','🗓️','利未记礼仪年历环形图',visuals.svg_leviticus_calendar(),'#a78bfa','#f59e0b','14'))
+S.append(sec('chapters','📖','逐章导读：利未记 1–27 章',chapters.render('leviticus'),'#3b82f6','#0ea5e9','15'))
+S.append(sec('discuss','💬','思考与讨论题',discuss.render('leviticus'),'#ec4899','#8b5cf6','16'))
 S.append(endpart())
 S.append(notes_part())
 BODY=''.join(S); TITLE='利未记' ; DESC='利未记深度解读：五祭、祭司、洁净、赎罪日、节期与禧年；近东对照；基督的大祭司职分与信条。'

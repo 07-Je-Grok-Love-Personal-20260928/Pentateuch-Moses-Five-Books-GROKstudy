@@ -1,9 +1,9 @@
 {
-"refs": 2242,
-"unique_refs": 1270,
+"refs": 2669,
+"unique_refs": 1457,
 "pages": {},
-"needed": 2643,
-"embedded": 2641,
+"needed": 3335,
+"embedded": 3333,
 "missing": [
 "2CO.13.14"
 ],
@@ -12,5 +12,5 @@
 ],
 "chapters_with_headings": 204,
 "books": 47,
-"kb": 330
+"kb": 409
 }
