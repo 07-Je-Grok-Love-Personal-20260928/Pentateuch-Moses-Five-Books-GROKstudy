@@ -671,3 +671,172 @@ section.sec{overflow-x:clip}
 .mmap-tabs,.tabbar{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .mmap-tabs::-webkit-scrollbar,.tabbar::-webkit-scrollbar{display:none}
 .tabbar button{flex:0 0 auto;white-space:nowrap}
+
+/* =====================================================================
+   v8.0.0: 摩西五经 · 10套欧陆改革宗语义标记(+纯净无标) · 手机顶栏导航 ·
+   100%横向铺满 · 紧凑页头 · 折叠箭头同行 · 主题底色标签 · 若隐若现悬浮按钮
+   ===================================================================== */
+:root{--mk-ink:#111318}
+
+/* 1. 全站 100% 横向铺满，不浪费右侧空白 */
+main{padding:calc(var(--topv) + 12px) clamp(10px,1.4vw,22px) 52px;max-width:none}
+.phead,.tldr,section.part,section.sec,.card,.ch-card,.disc-card,.gloss-card,.cq,.call{max-width:none}
+.phead .lead,.card p,.sec p,.ch-card p,.disc-ans p{max-width:none}
+
+/* 2. 紧凑页头（替代旧版硕大 .hero 横幅，首屏直入正文） */
+.phead{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--gold)}
+.ph-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.phead h1{margin:0;font:900 clamp(20px,2.4vw,28px)/1.25 var(--ser);color:var(--fg);letter-spacing:.01em}
+.phead h1 small{font-size:.55em;font-weight:700;color:var(--mut)}
+.ph-kick{font-size:12px;font-weight:700;color:var(--gold);opacity:.9}
+.phead .lead{margin:5px 0 0;font-size:14.5px;line-height:1.68;color:var(--fg2)}
+@media (max-width:600px){.phead{padding:10px 12px;margin-bottom:10px}.phead .lead{font-size:13.8px}}
+
+/* 3. 顶栏与手机端导航恢复（去左上角品牌标题，6组两字精炼导航全端直达） */
+.top{display:flex;align-items:center;gap:6px;padding:0 10px}
+.top .nav{display:flex!important;align-items:center;gap:3px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:visible;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+.top .nav::-webkit-scrollbar{display:none}
+.ng{position:relative;flex:0 0 auto}
+.ngb{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:5px 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--fg2);font:700 13.5px/1.2 var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.ngb:hover,.ng.on .ngb,.ng.open .ngb{background:var(--glass2);color:var(--fg)}
+.ng.on .ngb{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--fg)}
+.ngb .gn{color:var(--gold);font-weight:900}
+.ngb i{font-style:normal;font-size:10px;opacity:.7;transition:transform .16s}
+.ng.open .ngb i{transform:rotate(180deg)}
+/* 固定定位下拉面板，避免被 .nav 的横向滚动裁切且永不溢出视口 */
+.ndd{position:fixed!important;top:calc(var(--top) - 2px)!important;left:var(--ddx,10px)!important;right:auto!important;min-width:240px;max-width:min(310px,calc(100vw - 20px));max-height:min(72vh,calc(100dvh - var(--top) - 16px));overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:85}
+@media (max-width:600px){
+  .top{gap:4px;padding:0 6px}
+  .top .nav{gap:2px}
+  .ngb{padding:4px 7px;font-size:12.5px;gap:2px}
+  .ngb .gi{display:none}
+  .ttools{gap:3px}
+}
+
+/* 4. 主题 + 语义标记融合面板（每个主题标签直接使用该主题自身配色作为底色） */
+.tpop{width:min(316px,calc(100vw - 18px));max-height:min(80vh,calc(100dvh - var(--top) - 16px));overflow-y:auto;padding:10px;gap:10px}
+.tp-sec{display:flex;flex-direction:column;gap:6px}
+.tp-hd{font:800 11.5px/1.2 var(--sans);color:var(--mut);letter-spacing:.03em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.th-list{display:flex;flex-direction:column;gap:5px}
+.tpop .th-btn{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:7px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--sa) 40%,transparent);background:var(--sw);color:var(--si);cursor:pointer;font:inherit;transition:transform .12s,box-shadow .15s,border-color .15s}
+.tpop .th-btn:hover{transform:translateY(-1px);border-color:var(--sa)}
+.tpop .th-btn.on,.tpop .th-btn:hover{background:var(--sw)!important;border-color:var(--sa);box-shadow:0 0 0 2px color-mix(in srgb,var(--sa) 55%,transparent)}
+.tpop .th-btn b{font-size:13px;line-height:1.2;color:var(--si)}
+.tpop .th-btn small{font-size:11px;line-height:1.2;color:color-mix(in srgb,var(--si) 72%,transparent)}
+.tpop .th-btn .tpv{grid-row:1/3;width:26px;height:26px;border-radius:7px;background:color-mix(in srgb,var(--sw) 75%,var(--sa));border:1px solid color-mix(in srgb,var(--sa) 55%,transparent);display:flex;align-items:center;justify-content:center;gap:3px}
+.mk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.tpop .mk-btn{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--glass2);color:var(--fg);font:700 12px/1.2 var(--sans);cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s}
+.tpop .mk-btn:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--glass2))}
+.tpop .mk-btn.on{background:color-mix(in srgb,var(--gold) 24%,var(--glass2));border-color:var(--gold);color:var(--fg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
+.tpop .mk-btn b{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 5. 全局 <details><summary> 折叠箭头严格同行，不单独换行 */
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.5}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";flex:none;display:inline-block;font-size:.92em;line-height:1;color:var(--mut);transition:transform .16s ease}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary h2,details>summary h3,details>summary h4{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;font-size:inherit;line-height:1.45;border:0}
+.toc-site>summary::before{display:none}
+
+/* 6. 右下角浮动快捷导航：精致小巧、半透明、若隐若现 */
+.fab{right:12px;bottom:14px;gap:6px}
+.fabt{width:32px;height:32px;font-size:13px;opacity:.34;background:color-mix(in srgb,var(--bg1) 68%,transparent);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);color:var(--fg2);box-shadow:0 3px 10px rgba(0,0,0,.16);transition:opacity .22s,transform .22s,border-color .2s,color .2s}
+.fabt:hover,.fab.open .fabt{opacity:.9;border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.fab .fb{width:30px;height:30px;font-size:13px;opacity:.86;background:color-mix(in srgb,var(--bg1) 82%,transparent);border:1px solid color-mix(in srgb,var(--fg) 16%,transparent)}
+
+/* 7. 页底标题与版本徽章 + Toast 提示 */
+.foot{margin-top:24px;padding:14px 10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);text-align:center;line-height:1.8}
+.foot b{color:var(--fg2)}
+.foot-vb{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 15%,transparent);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);color:var(--gold);font-weight:700;font-size:11.5px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg1) 94%,transparent);border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--fg);font:700 13px/1.3 var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:120}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 8. 10 套差异化欧陆改革宗语义标记体系 + 纯净无标 (off) — 全文始终完整可见 */
+.mk,main mark{transition:background-color .15s,color .15s,border-color .15s}
+
+/* 8.1 pastel — 清雅荧光 */
+html[data-mks=pastel] .mk-core,html[data-mks=pastel] mark.g,html[data-mks=pastel] mark.mk.core{background:color-mix(in srgb,var(--gold) 24%,transparent);color:var(--fg);font-weight:700;padding:0 .22em;border-radius:5px;border:0}
+html[data-mks=pastel] .mk-cov,html[data-mks=pastel] mark.v,html[data-mks=pastel] mark.mk.ch{background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--fg);padding:0 .2em;border-radius:5px;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--sky) 58%,transparent)}
+html[data-mks=pastel] .mk-logic{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal);font-weight:700;padding:0 .22em;border-radius:5px}
+html[data-mks=pastel] .mk-struct,html[data-mks=pastel] mark.b,html[data-mks=pastel] mark.mk.bg{background:color-mix(in srgb,var(--vio) 18%,transparent);color:var(--vio);font-weight:700;padding:0 .22em;border-radius:5px;border:0}
+html[data-mks=pastel] .mk-warn,html[data-mks=pastel] mark.r,html[data-mks=pastel] mark.mk.hard{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose);padding:0 .2em;border-radius:5px;border:0}
+html[data-mks=pastel] .mk-grat,html[data-mks=pastel] mark.t,html[data-mks=pastel] mark.mk.app{background:color-mix(in srgb,var(--grn) 18%,transparent);color:var(--grn);font-weight:600;padding:0 .2em;border-radius:5px;border:0}
+
+/* 8.2 ink — 神学彩墨 */
+html[data-mks=ink] .mk-core,html[data-mks=ink] mark.g,html[data-mks=ink] mark.mk.core{background:none;color:var(--gold);font-weight:800;font-size:1.03em;border:0;border-bottom:2px solid color-mix(in srgb,var(--gold) 65%,transparent);padding:0 0 1px;border-radius:0}
+html[data-mks=ink] .mk-cov,html[data-mks=ink] mark.v,html[data-mks=ink] mark.mk.ch{background:none;color:var(--sky);font-weight:700;border:0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;padding:0}
+html[data-mks=ink] .mk-logic{background:none;color:var(--teal);font-weight:800}
+html[data-mks=ink] .mk-struct,html[data-mks=ink] mark.b,html[data-mks=ink] mark.mk.bg{background:none;color:var(--vio);font-weight:800;border:0;border-bottom:1.5px dotted var(--vio);padding:0}
+html[data-mks=ink] .mk-warn,html[data-mks=ink] mark.r,html[data-mks=ink] mark.mk.hard{background:none;color:var(--rose);font-weight:700;border:0;text-decoration:underline wavy color-mix(in srgb,var(--rose) 72%,transparent);text-underline-offset:3px;padding:0}
+html[data-mks=ink] .mk-grat,html[data-mks=ink] mark.t,html[data-mks=ink] mark.mk.app{background:none;color:var(--grn);font-weight:700;border:0;padding:0}
+
+/* 8.3 pill — 结构胶囊 */
+html[data-mks=pill] .mk-core,html[data-mks=pill] mark.g,html[data-mks=pill] mark.mk.core{background:color-mix(in srgb,var(--gold) 26%,var(--glass2));color:var(--fg);font-weight:800;font-size:1.02em;padding:.04em .36em;border-radius:6px;border:1px solid color-mix(in srgb,var(--gold) 52%,transparent)}
+html[data-mks=pill] .mk-cov,html[data-mks=pill] mark.v,html[data-mks=pill] mark.mk.ch{background:color-mix(in srgb,var(--sky) 16%,var(--glass2));color:var(--sky);font-weight:700;padding:.04em .38em;border-radius:999px;border:1px solid color-mix(in srgb,var(--sky) 44%,transparent)}
+html[data-mks=pill] .mk-logic{background:color-mix(in srgb,var(--teal) 18%,var(--glass2));color:var(--teal);font-weight:800;font-size:.92em;padding:.05em .44em;border-radius:999px;border:1px solid color-mix(in srgb,var(--teal) 46%,transparent)}
+html[data-mks=pill] .mk-struct,html[data-mks=pill] mark.b,html[data-mks=pill] mark.mk.bg{background:color-mix(in srgb,var(--vio) 18%,var(--glass2));color:var(--vio);font-weight:800;font-size:.92em;padding:.05em .44em;border-radius:999px;border:1px solid color-mix(in srgb,var(--vio) 46%,transparent)}
+html[data-mks=pill] .mk-warn,html[data-mks=pill] mark.r,html[data-mks=pill] mark.mk.hard{background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose);font-weight:700;padding:.04em .32em;border-radius:6px;border:1px dashed color-mix(in srgb,var(--rose) 52%,transparent)}
+html[data-mks=pill] .mk-grat,html[data-mks=pill] mark.t,html[data-mks=pill] mark.mk.app{background:color-mix(in srgb,var(--grn) 16%,var(--glass2));color:var(--grn);font-weight:700;padding:.04em .36em;border-radius:999px;border:1px solid color-mix(in srgb,var(--grn) 42%,transparent)}
+
+/* 8.4 editorial — 双色底纹 */
+html[data-mks=editorial] .mk-core,html[data-mks=editorial] mark.g,html[data-mks=editorial] mark.mk.core{background:color-mix(in srgb,var(--gold) 20%,var(--glass2));color:var(--fg);font-weight:800;padding:.04em .32em;border:0;border-left:3px solid var(--gold);border-radius:0 5px 5px 0}
+html[data-mks=editorial] .mk-cov,html[data-mks=editorial] mark.v,html[data-mks=editorial] mark.mk.ch{background:color-mix(in srgb,var(--sky) 14%,var(--glass2));color:var(--fg);font-weight:600;padding:.04em .3em;border:0;border-left:3px solid var(--sky);border-radius:0 5px 5px 0}
+html[data-mks=editorial] .mk-logic{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);font-weight:700;padding:0 .22em;border-bottom:2px solid color-mix(in srgb,var(--teal) 52%,transparent)}
+html[data-mks=editorial] .mk-struct,html[data-mks=editorial] mark.b,html[data-mks=editorial] mark.mk.bg{background:color-mix(in srgb,var(--vio) 14%,transparent);color:var(--vio);font-weight:800;padding:0 .24em;border:0;border-radius:4px}
+html[data-mks=editorial] .mk-warn,html[data-mks=editorial] mark.r,html[data-mks=editorial] mark.mk.hard{background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose);padding:.02em .26em;border:0;border-left:3px solid var(--rose);border-radius:0 4px 4px 0}
+html[data-mks=editorial] .mk-grat,html[data-mks=editorial] mark.t,html[data-mks=editorial] mark.mk.app{background:color-mix(in srgb,var(--grn) 14%,var(--glass2));color:var(--fg);font-weight:600;padding:.04em .28em;border:0;border-left:3px solid var(--grn);border-radius:0 5px 5px 0}
+
+/* 8.5 pen — 手账划线 */
+html[data-mks=pen] .mk-core,html[data-mks=pen] mark.g,html[data-mks=pen] mark.mk.core{background:none;color:var(--fg);font-weight:800;border:0;padding:0;text-decoration:underline double var(--gold);text-underline-offset:4px;text-decoration-thickness:1.5px}
+html[data-mks=pen] .mk-cov,html[data-mks=pen] mark.v,html[data-mks=pen] mark.mk.ch{background:none;color:var(--fg);font-weight:600;border:0;border-bottom:2px solid var(--sky);padding:0 0 1px;border-radius:0}
+html[data-mks=pen] .mk-logic{background:none;color:var(--teal);font-weight:700;border-bottom:2px dotted var(--teal);padding-bottom:1px}
+html[data-mks=pen] .mk-struct,html[data-mks=pen] mark.b,html[data-mks=pen] mark.mk.bg{background:none;color:var(--vio);font-weight:800;border:0;border-bottom:2px dashed var(--vio);padding:0 0 1px;border-radius:0}
+html[data-mks=pen] .mk-warn,html[data-mks=pen] mark.r,html[data-mks=pen] mark.mk.hard{background:none;color:var(--rose);font-weight:700;border:0;padding:0;text-decoration:underline wavy var(--rose);text-underline-offset:3px}
+html[data-mks=pen] .mk-grat,html[data-mks=pen] mark.t,html[data-mks=pen] mark.mk.app{background:none;color:var(--grn);font-weight:700;border:0;border-bottom:2px solid color-mix(in srgb,var(--grn) 65%,transparent);padding:0 0 1px;border-radius:0}
+
+/* 8.6 typo — 层级缩放 */
+html[data-mks=typo] .mk-core,html[data-mks=typo] mark.g,html[data-mks=typo] mark.mk.core{background:none;color:var(--fg);font-size:1.1em;font-weight:900;letter-spacing:.01em;border:0;border-bottom:2px solid var(--gold);padding:0;border-radius:0}
+html[data-mks=typo] .mk-cov,html[data-mks=typo] mark.v,html[data-mks=typo] mark.mk.ch{background:none;color:var(--sky);font-size:1.05em;font-weight:800;border:0;padding:0}
+html[data-mks=typo] .mk-logic{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);font-size:.88em;font-weight:800;padding:.05em .34em;border-radius:4px;vertical-align:1px}
+html[data-mks=typo] .mk-struct,html[data-mks=typo] mark.b,html[data-mks=typo] mark.mk.bg{background:color-mix(in srgb,var(--vio) 16%,transparent);color:var(--vio);font-size:.9em;font-weight:900;padding:.05em .36em;border:0;border-radius:4px;vertical-align:1px}
+html[data-mks=typo] .mk-warn,html[data-mks=typo] mark.r,html[data-mks=typo] mark.mk.hard{background:none;color:var(--rose);font-size:1.03em;font-weight:800;border:0;padding:0}
+html[data-mks=typo] .mk-grat,html[data-mks=typo] mark.t,html[data-mks=typo] mark.mk.app{background:none;color:var(--grn);font-size:1.05em;font-weight:800;border:0;padding:0}
+
+/* 8.7 morandi — 日系莫兰迪 */
+html[data-mks=morandi] .mk-core,html[data-mks=morandi] mark.g,html[data-mks=morandi] mark.mk.core{background:color-mix(in srgb,var(--gold) 18%,var(--glass2));color:var(--fg);font-weight:700;padding:.04em .28em;border:0;border-radius:6px}
+html[data-mks=morandi] .mk-cov,html[data-mks=morandi] mark.v,html[data-mks=morandi] mark.mk.ch{background:color-mix(in srgb,var(--sky) 14%,var(--glass2));color:var(--fg);padding:.04em .26em;border:0;border-radius:6px}
+html[data-mks=morandi] .mk-logic{background:color-mix(in srgb,var(--teal) 13%,var(--glass2));color:var(--fg2);font-weight:700;padding:.02em .26em;border-radius:6px;border:1px solid var(--line)}
+html[data-mks=morandi] .mk-struct,html[data-mks=morandi] mark.b,html[data-mks=morandi] mark.mk.bg{background:color-mix(in srgb,var(--vio) 14%,var(--glass2));color:var(--fg);font-weight:700;padding:.02em .26em;border:0;border-radius:6px}
+html[data-mks=morandi] .mk-warn,html[data-mks=morandi] mark.r,html[data-mks=morandi] mark.mk.hard{background:color-mix(in srgb,var(--rose) 13%,var(--glass2));color:var(--fg);padding:.02em .26em;border:0;border-radius:6px;border-bottom:1.5px solid color-mix(in srgb,var(--rose) 48%,transparent)}
+html[data-mks=morandi] .mk-grat,html[data-mks=morandi] mark.t,html[data-mks=morandi] mark.mk.app{background:color-mix(in srgb,var(--grn) 14%,var(--glass2));color:var(--fg);padding:.04em .26em;border:0;border-radius:6px}
+
+/* 8.8 flash — 高对比速背 */
+html[data-mks=flash] .mk-core,html[data-mks=flash] mark.g,html[data-mks=flash] mark.mk.core{background:var(--gold);color:var(--mk-ink);font-weight:900;font-size:1.04em;padding:.04em .32em;border:0;border-radius:6px}
+html[data-mks=flash] .mk-cov,html[data-mks=flash] mark.v,html[data-mks=flash] mark.mk.ch{background:color-mix(in srgb,var(--sky) 28%,transparent);color:var(--fg);font-weight:800;padding:.04em .28em;border:0;border-radius:6px;border-bottom:2px solid var(--sky)}
+html[data-mks=flash] .mk-logic{background:var(--teal);color:var(--mk-ink);font-weight:800;font-size:.92em;padding:.04em .34em;border-radius:5px}
+html[data-mks=flash] .mk-struct,html[data-mks=flash] mark.b,html[data-mks=flash] mark.mk.bg{background:var(--vio);color:var(--mk-ink);font-weight:800;font-size:.92em;padding:.04em .34em;border:0;border-radius:5px}
+html[data-mks=flash] .mk-warn,html[data-mks=flash] mark.r,html[data-mks=flash] mark.mk.hard{background:color-mix(in srgb,var(--rose) 26%,transparent);color:var(--rose);font-weight:800;padding:.04em .28em;border:0;border-radius:5px;border-bottom:2px solid var(--rose)}
+html[data-mks=flash] .mk-grat,html[data-mks=flash] mark.t,html[data-mks=flash] mark.mk.app{background:color-mix(in srgb,var(--grn) 26%,transparent);color:var(--grn);font-weight:800;padding:.04em .28em;border:0;border-radius:5px}
+html[data-theme=light][data-mks=flash] .mk-core,html[data-theme=light][data-mks=flash] mark.g,html[data-theme=light][data-mks=flash] .mk-logic,html[data-theme=light][data-mks=flash] .mk-struct,html[data-theme=jade][data-mks=flash] .mk-core,html[data-theme=jade][data-mks=flash] .mk-logic,html[data-theme=jade][data-mks=flash] .mk-struct,html[data-theme=amber][data-mks=flash] .mk-core,html[data-theme=amber][data-mks=flash] .mk-logic,html[data-theme=amber][data-mks=flash] .mk-struct{color:#fff}
+
+/* 8.9 rubric — 古卷朱批 */
+html[data-mks=rubric] .mk-core,html[data-mks=rubric] mark.g,html[data-mks=rubric] mark.mk.core{background:none;color:var(--rose);font-weight:800;font-family:var(--ser);font-size:1.05em;border:0;padding:0}
+html[data-mks=rubric] .mk-cov,html[data-mks=rubric] mark.v,html[data-mks=rubric] mark.mk.ch{background:none;color:var(--sky);font-weight:700;font-family:var(--ser);border:0;border-bottom:1.5px solid color-mix(in srgb,var(--sky) 55%,transparent);padding:0;border-radius:0}
+html[data-mks=rubric] .mk-logic{background:none;color:var(--gold);font-weight:800}
+html[data-mks=rubric] .mk-struct,html[data-mks=rubric] mark.b,html[data-mks=rubric] mark.mk.bg{background:none;color:var(--gold);font-weight:800;border:0;border-bottom:1.5px double var(--gold);padding:0;border-radius:0}
+html[data-mks=rubric] .mk-warn,html[data-mks=rubric] mark.r,html[data-mks=rubric] mark.mk.hard{background:none;color:var(--rose);font-style:italic;border:0;border-bottom:1px dashed var(--rose);padding:0;border-radius:0}
+html[data-mks=rubric] .mk-grat,html[data-mks=rubric] mark.t,html[data-mks=rubric] mark.mk.app{background:none;color:var(--grn);font-weight:700;font-family:var(--ser);border:0;padding:0}
+
+/* 8.10 glow — 极简微光 */
+html[data-mks=glow] .mk-core,html[data-mks=glow] mark.g,html[data-mks=glow] mark.mk.core{background:linear-gradient(180deg,transparent 56%,color-mix(in srgb,var(--gold) 38%,transparent) 56%);color:var(--fg);font-weight:700;padding:0 .12em;border:0;border-radius:0}
+html[data-mks=glow] .mk-cov,html[data-mks=glow] mark.v,html[data-mks=glow] mark.mk.ch{background:linear-gradient(180deg,transparent 65%,color-mix(in srgb,var(--sky) 32%,transparent) 65%);color:var(--fg);padding:0 .1em;border:0;border-radius:0}
+html[data-mks=glow] .mk-logic{background:none;color:var(--teal);font-weight:700}
+html[data-mks=glow] .mk-struct,html[data-mks=glow] mark.b,html[data-mks=glow] mark.mk.bg{background:none;color:var(--vio);font-weight:700;border:0;padding:0}
+html[data-mks=glow] .mk-warn,html[data-mks=glow] mark.r,html[data-mks=glow] mark.mk.hard{background:linear-gradient(180deg,transparent 68%,color-mix(in srgb,var(--rose) 30%,transparent) 68%);color:var(--fg);border:0;padding:0;border-radius:0}
+html[data-mks=glow] .mk-grat,html[data-mks=glow] mark.t,html[data-mks=glow] mark.mk.app{background:linear-gradient(180deg,transparent 65%,color-mix(in srgb,var(--grn) 30%,transparent) 65%);color:var(--fg);border:0;padding:0;border-radius:0}
+
+/* 8.11 off — 纯净无标 */
+html[data-mks=off] .mk,html[data-mks=off] main mark{background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;border:0!important;padding:0!important;text-decoration:none!important;font-style:normal!important;box-shadow:none!important;border-radius:0!important}
+
+/* 9. 矢量图在浅色与深色所有主题下的高对比保障 */
+.svg-wrap svg,figure svg{max-width:100%;height:auto}

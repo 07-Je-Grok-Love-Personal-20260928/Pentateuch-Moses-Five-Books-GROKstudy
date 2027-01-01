@@ -1,3 +1,4 @@
+import semmark
 # -*- coding: utf-8 -*-
 import os,re,json,importlib,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -67,10 +68,11 @@ for fn,mod in MODS.items():
     page_bk={'genesis.html':'GEN','exodus.html':'EXO','leviticus.html':'LEV','numbers.html':'NUM','deuteronomy.html':'DEU'}.get(fn)
     h=tpl.page(fn,m.TITLE,m.DESC,m.HERO,body,bk=page_bk)
     h=vref.wrap(h)
+    h,m_cnt=semmark.annotate(h)
     lint(fn,h)
     _index_page(fn, m.TITLE, h)
     open(f'{OUT}/{fn}','w',encoding='utf-8').write(h)
-    print(fn,len(h))
+    print(fn,len(h),'marks',sum(m_cnt.values()))
 os.makedirs(f'{OUT}/assets/data', exist_ok=True)
 json.dump(SEARCH_IDX, open(f'{OUT}/assets/data/search.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
 print('SEARCH_IDX', len(SEARCH_IDX))
@@ -80,3 +82,27 @@ print('VREF',vref.STATS.get('refs'),'unique',len(vref.REFS))
 st=rcuv.build_json(OUT,'rcuv_stats.json')
 print('RCUV missing',len(st.get('missing') or []))
 for w in warn: print(' ',w)
+
+# v8: Automated build-time template/code-leak & duplicate SVG ID gate across ALL 12 HTML files
+_LEAK_RE = re.compile(r'\{hh\(|\{esc\(|\{callout\(|\{md\(|\bundefined\b|\bNaN\b')
+_leaks = []
+_dup_svg_ids = []
+for _fn in MODS:
+    _raw = open(f'{OUT}/{_fn}', encoding='utf-8').read()
+    # Strip <script> and <style> before checking prose/markup for undefined/NaN leaks
+    _noscr = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', '', _raw)
+    _m = _LEAK_RE.search(_noscr)
+    if _m:
+        _leaks.append((_fn, _m.group(0)))
+    _svg_ids = re.findall(r'<svg[^>]*>.*?</svg>', _raw, re.S)
+    _seen = set()
+    for _sb in _svg_ids:
+        for _id in re.findall(r'\bid="([^"]+)"', _sb):
+            if _id in _seen:
+                _dup_svg_ids.append((_fn, _id))
+            _seen.add(_id)
+if _leaks:
+    raise SystemExit(f'FATAL: template/code leak detected: {_leaks[:5]}')
+if _dup_svg_ids:
+    raise SystemExit(f'FATAL: duplicate SVG ID detected: {_dup_svg_ids[:5]}')
+print('v8 GATE PASS: 0 code leaks, 0 duplicate SVG IDs across', len(MODS), 'HTML files')

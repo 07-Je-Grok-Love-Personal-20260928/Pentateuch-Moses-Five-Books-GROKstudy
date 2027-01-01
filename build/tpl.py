@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import html as _h
 
-VERSION = 'v7.0.0'
-DATE = '2026-12-26'
-TAG = 'v7.0.0-20261226'
-SLUG = 'pentateuch-20261226-v7-grokstudy'
+VERSION = 'v8.0.0'
+DATE = '2027-01-01'
+TAG = 'v8.0.0-20270101'
+SLUG = 'pentateuch-20270101-v8-grokstudy'
 
 PAGES = [
     ('index.html', '📜', '摩西五经'),
@@ -21,8 +21,9 @@ PAGES = [
     ('sources.html', '🔗', '导读与来源'),
 ]
 
+# 顶栏与侧边栏「全站 12 页速跳」同源配置：6 组两字精炼导航
 NAV_GROUPS = [
-    ('①', '📜', '摩西五经', [
+    ('①', '📜', '五经', [
         ('1.1', 'index.html', '📜', '摩西五经', '全景 · 故事线 · 基督预表'),
         ('1.2', 'genesis.html', '🌅', '创世记', '创造 · 堕落 · 应许 · 50章'),
         ('1.3', 'exodus.html', '🔥', '出埃及记', '救赎 · 西奈立约 · 会幕 · 40章'),
@@ -30,26 +31,44 @@ NAV_GROUPS = [
         ('1.5', 'numbers.html', '🏕️', '民数记', '旷野 · 试炼 · 保守 · 36章'),
         ('1.6', 'deuteronomy.html', '⚖️', '申命记', '圣约更新 · 示玛 · 34章'),
     ]),
-    ('②', '🤝', '圣约与认信', [
+    ('②', '🤝', '圣约', [
         ('2.1', 'covenant.html', '🤝', '圣约神学', '三约 · 律法三重区分 · 神的名字'),
-        ('2.2', 'creeds.html', '✝️', '三大信经', '使徒 · 尼西亚 · 亚他那修'),
-        ('2.3', 'confessions.html', '📚', '信条与五经', '三项联合信条 · 十诫感恩对照'),
     ]),
-    ('③', '🗺️', '地理与记忆', [
-        ('3.1', 'atlas.html', '🗺️', '地图·时间线', '多源底图 · 情景图 · 总年表'),
-        ('3.2', 'memory.html', '🧠', '记忆中心', '五指法 · 记忆卡 · 综合测验'),
+    ('③', '✝️', '相信', [
+        ('3.1', 'creeds.html', '✝️', '三大信经', '使徒 · 尼西亚 · 亚他那修'),
+        ('3.2', 'confessions.html', '📚', '信条与五经', '三项联合信条 · 十诫感恩对照'),
     ]),
-    ('④', '🔗', '导读与来源', [
-        ('4.1', 'sources.html', '🔗', '导读与来源', '阅读指南 · 术语表 · 原文核对'),
+    ('④', '🗺️', '背景', [
+        ('4.1', 'atlas.html', '🗺️', '地图·时间线', '多源底图 · 情景图 · 近东文化'),
+    ]),
+    ('⑤', '🧠', '记忆', [
+        ('5.1', 'memory.html', '🧠', '记忆中心', '五指法 · 记忆卡 · 综合测验'),
+    ]),
+    ('⑥', '🔗', '资料', [
+        ('6.1', 'sources.html', '🔗', '导读与来源', '术语表 · 阅读指南 · 原文核对'),
     ]),
 ]
 
 THEMES = [
-    ('dark', '🌌', '星空深蓝', '经典夜读', '#070b1a', '#f5c451', '#e8ecf8'),
-    ('light', '🌅', '晨曦米白', '明亮柔和', '#f6f3ec', '#9a6200', '#1a1f36'),
-    ('jade', '🍃', '翡翠清新', '清爽护眼', '#edf8f2', '#047650', '#0d2a21'),
-    ('amber', '☀️', '暖阳琥珀', '温暖纸感', '#fbf3e4', '#a15800', '#2a1c0c'),
+    ('dark', '🌌', '星空深蓝', '经典夜读', '#0d1430', '#f5c451', '#e8ecf8'),
+    ('light', '🌅', '晨曦米白', '明亮柔和', '#f6f3ec', '#855200', '#181d30'),
+    ('jade', '🍃', '翡翠清新', '清爽护眼', '#e4f5ec', '#047650', '#0d2a21'),
+    ('amber', '☀️', '暖阳琥珀', '温暖纸感', '#f8ecd6', '#965200', '#2a1c0c'),
     ('contrast', '🔆', '高对比护眼', '最大对比度', '#090908', '#ffd400', '#fffaf0'),
+]
+
+MARK_STYLES = [
+    ('pastel', '🌸', '清雅荧光'),
+    ('ink', '🖋️', '神学彩墨'),
+    ('pill', '💊', '结构胶囊'),
+    ('editorial', '📰', '双色底纹'),
+    ('pen', '✏️', '手账划线'),
+    ('typo', '🔠', '层级缩放'),
+    ('morandi', '🎨', '日系莫兰迪'),
+    ('flash', '⚡', '高对比速背'),
+    ('rubric', '📜', '古卷朱批'),
+    ('glow', '✨', '极简微光'),
+    ('off', '🧽', '纯净无标'),
 ]
 
 def _find_meta(fn):
@@ -57,11 +76,10 @@ def _find_meta(fn):
         for pn, f, pi, pt, ps in items:
             if f == fn:
                 return gn, gi, gt, pn, pi, pt
-    return '①', '📜', '摩西五经', '1.1', '📜', '摩西五经'
+    return '①', '📜', '五经', '1.1', '📜', '摩西五经'
 
 def page(fn, title, desc, hero, body, bk=None):
     gn, gi, gt, pn, pi, pt = _find_meta(fn)
-    # Top grouped dropdown nav
     nav_parts = []
     site_links = []
     for gnum, gico, gtitle, items in NAV_GROUPS:
@@ -87,10 +105,15 @@ def page(fn, title, desc, hero, body, bk=None):
     site_switcher = ''.join(site_links)
 
     theme_btns = ''.join(
-        f'<button type="button" data-theme="{tid}" style="--sw:{bg};--sa:{ac};--si:{fg}" aria-label="{name}">'
+        f'<button type="button" class="th-btn" data-theme="{tid}" style="--sw:{bg};--sa:{ac};--si:{fg}" aria-label="{name}">'
         f'<span class="tpv" aria-hidden="true"><i></i><em></em></span>'
         f'<b>{ico} {name}</b><small>{sub}</small></button>'
         for tid, ico, name, sub, bg, ac, fg in THEMES
+    )
+    mark_btns = ''.join(
+        f'<button type="button" class="mk-btn" data-mks="{mid}" aria-label="标记风格：{mname}">'
+        f'<span>{mico}</span><b>{mname}</b></button>'
+        for mid, mico, mname in MARK_STYLES
     )
 
     idx = [p[0] for p in PAGES].index(fn)
@@ -124,23 +147,19 @@ def page(fn, title, desc, hero, body, bk=None):
     )
 
     page_title = '摩西五经 · 欧陆改革宗研读 · GROKstudy' if fn == 'index.html' else f'{_h.escape(title)} · 摩西五经 GROKstudy'
-    return f'''<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
+    return f'''<!doctype html><html lang="zh-CN" data-theme="dark" data-mks="pastel"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{page_title}</title><meta name="description" content="{_h.escape(desc)}">
 <meta name="theme-color" content="#0d1430"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
 <link rel="stylesheet" href="assets/site.css?v={VERSION}"><link rel="stylesheet" href="assets/mmap.css?v={VERSION}"><meta name="view-transition" content="same-origin">
-<script>try{{var t=localStorage.getItem('p5-theme');if(t)document.documentElement.dataset.theme=t;var w=localStorage.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)document.documentElement.style.setProperty('--toc',n+'px')}}if(localStorage.getItem('p5-top')==='off')document.documentElement.classList.add('top-off')}}catch(e){{}}</script></head>
-<body><a class="skip-link" href="#main">跳到正文</a><div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="top" id="topbar">
-<button type="button" class="tb" data-a="toc" aria-label="显示/隐藏目录" title="目录（快捷键 T）">☰</button>
-<a class="brand" href="index.html">📜 <b>摩西五经</b><span class="bt">· 欧陆改革宗</span><small>v7</small></a>
+<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('p5-theme');if(t)d.dataset.theme=t;var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}if(L.getItem('p5-top')==='off')d.classList.add('top-off')}}catch(e){{}}</script></head><body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><button type="button" class="tb" data-a="toc" title="显示/隐藏左侧目录（快捷键 T）" aria-label="显示或隐藏目录">☰</button>
 <nav class="nav" aria-label="全站导航">{nav_html}</nav>
 <div class="ttools">
 <button type="button" class="tb" data-a="search" title="全站搜索（快捷键 /）" aria-label="全站搜索">🔍</button>
-<button type="button" class="tb" data-a="focus" title="只看重点/难点/基督卡片" aria-label="只看重点">🎯</button>
-<button type="button" class="tb" data-a="fs" data-v="-1" title="缩小字号" aria-label="缩小字号">A-</button>
-<button type="button" class="tb" data-a="fs" data-v="1" title="放大字号" aria-label="放大字号">A+</button>
-<div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="切换配色主题" aria-label="切换配色主题">🎨</button><div class="tpop" id="tpop" role="menu">{theme_btns}</div></div>
+<div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="主题与语义标记（快捷键 M 切换标记）" aria-label="主题与语义标记">🎨</button><div class="tpop" id="tpop" role="menu"><div class="tp-sec"><div class="tp-hd">🎨 配色主题</div><div class="th-list">{theme_btns}</div></div><div class="tp-sec"><div class="tp-hd">🖍️ 语义标记（10套+纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div></div></div>
 <button type="button" class="tb" data-a="topbar" title="隐藏顶栏，扩大阅读空间" aria-label="隐藏顶栏">▴</button>
 </div></header>
 <button type="button" class="top-restore" id="topRestore" data-a="topbar" aria-label="显示顶栏" title="显示顶栏">▾ 顶栏</button>
@@ -148,13 +167,14 @@ def page(fn, title, desc, hero, body, bk=None):
 <aside class="toc" id="toc" aria-label="本页目录">
 <div class="toc-hd"><h4>📑 本页目录</h4><button type="button" class="tb" data-a="toc" style="width:30px;height:30px;font-size:14px" aria-label="隐藏目录" title="隐藏目录">✕</button></div>
 <div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" aria-pressed="false">1级</button><button type="button" data-lv="2" aria-pressed="false">2级</button><button type="button" data-lv="3" aria-pressed="false">3级</button><button type="button" data-lv="9" id="tocAll" aria-pressed="false">全部</button></div>
-<input id="tocq" type="search" placeholder="🔍 筛选本页目录…" aria-label="筛选本页目录">
+<div class="toc-q"><input id="tocq" type="search" placeholder="筛选本页标题…" aria-label="筛选本页目录"></div>
 <nav class="tocnav"><ol id="tocl"></ol></nav>
 <details class="toc-site"><summary>🗂️ 全站 12 页速跳</summary><div class="toc-site-list">{site_switcher}</div></details>
-<div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="拖动以调整目录宽度" tabindex="0"></div></aside>
+<div class="toc-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0" title="拖动调整目录宽度"></div>
+</aside>
 <div class="scrim"></div>
-<main id="main" tabindex="-1"{(f' data-bk="{bk}"' if bk else '')}>{crumb}<div class="hero">{hero}</div>{body}{pager}
-<footer>📜 摩西五经 · 欧陆改革宗深度研读 · <span class="ver">{SLUG}</span> · {VERSION}（{DATE}，北京时间 UTC+8） · <a href="sources.html">导读与来源</a> · 快捷键 T 目录 / 搜索</footer></main>
+<main id="main" tabindex="-1"{(f' data-bk="{bk}"' if bk else '')}>{crumb}<header class="phead">{hero}</header>{body}{pager}
+<footer class="foot"><b>📜 摩西五经 GROKstudy</b> · <span class="foot-vb">{VERSION} · {DATE}</span> · <span class="ver">{SLUG}</span> · <a href="sources.html">导读与来源</a> · 快捷键 <code>T</code> 目录 · <code>/</code> 搜索 · <code>M</code> 切换标记</footer></main>
 {fab}
 <div id="svg-lb" class="svg-lb" role="dialog" aria-modal="true" aria-label="示意图放大查看" hidden>
   <div class="svg-lb-bar"><b id="svg-lb-title">示意图</b>
@@ -176,4 +196,5 @@ def page(fn, title, desc, hero, body, bk=None):
     <div class="srch-res" id="srch-res" role="listbox"></div>
   </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/site.js?v={VERSION}" defer></script><script src="assets/verse.js?v={VERSION}" defer></script><script src="assets/mmap.js?v={VERSION}" defer></script></body></html>'''

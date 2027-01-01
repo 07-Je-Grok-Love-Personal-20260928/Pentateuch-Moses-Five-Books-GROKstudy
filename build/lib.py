@@ -112,7 +112,7 @@ def fold(t,body,open_=False): return f'<details class="fold"{" open" if open_ el
 def chips(*cs): return '<div class="legend">'+''.join(f'<span class="chip {c}">{t}</span>' for t,c in cs)+'</div>'
 LEGEND=chips(('⭐ 重点','g'),('🧩 难点','r'),('✝️ 指向基督','v'),('🤝 圣约','t'),('🏺 真实背景','s'),('🌍 近东文化','o'),('🌱 应用','n'),('📜 信条原文（CCI 逐字）',''))
 def hero(kick,title,lead,fl=('📜','🔥','🐑'),extra=''):
-    return f'<div class="kick">{kick}</div><h1>{title}</h1><p class="lead">{lead}</p>{extra}<div class="floaters">{"".join(f"<span>{x}</span>" for x in fl)}</div>'
+    return f'<div class="ph-top"><h1>{title}</h1><span class="ph-kick">{kick}</span></div><p class="lead">{lead}</p>{extra}'
 def tldr(items):
     """参考网站式本页三要点条：items=[(color_css, title, desc), ...]"""
     return '<div class="tldr" role="list" aria-label="本页要点">'+''.join(
@@ -148,14 +148,13 @@ def un(t,k='core',wavy=False):
     return f'<span class="un {k}{" wavy" if wavy else ""}">{t}</span>'
 def call(k,title,body):
     return f'<aside class="call {k}"><div class="chd">{title}</div><div class="cbd">{body}</div></aside>'
-MARKLEGEND=('<div class="nleg" role="note"><h4>笔记标记图例</h4><ul>'
-    '<li><mark class="mk core">核心教义</mark> 红底 · 红实线</li>'
-    '<li><mark class="mk verse">钥节金句</mark> 金底 · 金实线</li>'
-    '<li><mark class="mk bg">历史背景</mark> 蓝底 · 蓝实线</li>'
-    '<li><mark class="mk ch">基督 / 圣约</mark> 紫底 · 紫实线</li>'
-    '<li><mark class="mk app">生活应用</mark> 绿底 · 绿实线</li>'
-    '<li><mark class="mk hard">难点疑义</mark> 玫红底 · 虚线</li>'
-    '<li><span class="un core wavy">波浪线</span> 特别提醒 / 易混点</li>'
+MARKLEGEND=('<div class="nleg" role="note"><h4>欧陆改革宗语义标记图例（右上角 🎨 内可一键切换 10 套风格或关闭 · 快捷键 M）</h4><ul>'
+    '<li><span class="mk mk-core">本质核心</span> 神的属性、中心论题与基督成全</li>'
+    '<li><span class="mk mk-cov">圣约救赎</span> 恩典之约、女人的后裔、逾越节、代赎与会幕</li>'
+    '<li><span class="mk mk-logic">逻辑连接词</span> 因为、所以、然而、乃、以致、虽然…却</li>'
+    '<li><span class="mk mk-struct">结构层次词</span> 十个后代、五祭、两块法版、三重区分与功用</li>'
+    '<li><span class="mk mk-warn">对照警诫</span> 堕落、悖逆、拜偶像、倒毙旷野与近东异教对照</li>'
+    '<li><span class="mk mk-grat">感恩回应</span> 敬拜、顺服、爱神爱人、圣洁生活与传给后代</li>'
     '</ul></div>')
 BOTTOM_LEGEND=chips(('⭐ 重点','g'),('🧩 难点','r'),('✝️ 指向基督','v'),('🤝 圣约','t'),('🏺 真实背景','s'),('🌍 近东文化','o'),('🌱 应用','n'),('📜 信条原文（CCI 逐字）',''))+MARKLEGEND
 LEGEND=''

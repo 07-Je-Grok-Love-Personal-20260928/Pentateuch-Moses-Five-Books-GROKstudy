@@ -21,6 +21,15 @@ d.querySelectorAll('.ng > .ngb').forEach(btn=>{
     closeMenus(g);
     g.classList.toggle('open',on);
     btn.setAttribute('aria-expanded',on?'true':'false');
+    if(on){
+      const dd=g.querySelector('.ndd');
+      if(dd){
+        const r=btn.getBoundingClientRect();
+        const w=Math.min(310,innerWidth-20);
+        const x=Math.max(10,Math.min(r.left,innerWidth-w-10));
+        dd.style.setProperty('--ddx',Math.round(x)+'px');
+      }
+    }
   });
 });
 const themeBtn=d.getElementById('themeBtn');
@@ -41,13 +50,50 @@ themeBtn&&themeBtn.addEventListener('click',e=>{
   w.classList.toggle('open',on);
   themeBtn.setAttribute('aria-expanded',on?'true':'false');
 });
+const MK_LIST=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','off'];
+const MK_NAME={pastel:'🌸 清雅荧光',ink:'🖋️ 神学彩墨',pill:'💊 结构胶囊',editorial:'📰 双色底纹',pen:'✏️ 手账划线',typo:'🔠 层级缩放',morandi:'🎨 日系莫兰迪',flash:'⚡ 高对比速背',rubric:'📜 古卷朱批',glow:'✨ 极简微光',off:'🧽 纯净无标'};
+let toastTimer=0;
+function showToast(msg){
+  const el=d.getElementById('toast');if(!el)return;
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),1700);
+}
+function syncMksUI(){
+  const cur=MK_LIST.includes(H.dataset.mks)?H.dataset.mks:'pastel';
+  H.dataset.mks=cur;
+  tpop&&tpop.querySelectorAll('button[data-mks]').forEach(btn=>btn.classList.toggle('on',btn.dataset.mks===cur));
+}
+function setMks(m,say){
+  if(!MK_LIST.includes(m))m='pastel';
+  H.dataset.mks=m;
+  try{LS.setItem('p5-mks',m)}catch(_){}
+  syncMksUI();
+  if(say)showToast('🖍️ 语义标记：'+MK_NAME[m]);
+}
+syncMksUI();
 tpop&&tpop.addEventListener('click',e=>{
-  const btn=e.target.closest('button[data-theme]');
-  if(!btn)return;
-  H.dataset.theme=btn.dataset.theme;
-  try{LS.setItem('p5-theme',btn.dataset.theme)}catch(_){}
-  syncThemeUI();
-  closeMenus();
+  const thBtn=e.target.closest('button[data-theme]');
+  if(thBtn){
+    H.dataset.theme=thBtn.dataset.theme;
+    try{LS.setItem('p5-theme',thBtn.dataset.theme)}catch(_){}
+    syncThemeUI();
+    closeMenus();
+    return;
+  }
+  const mkBtn=e.target.closest('button[data-mks]');
+  if(mkBtn){
+    setMks(mkBtn.dataset.mks,true);
+    closeMenus();
+  }
+});
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='m'||e.key==='M'){
+    e.preventDefault();
+    const cur=MK_LIST.indexOf(H.dataset.mks);
+    setMks(MK_LIST[(cur+1)%MK_LIST.length],true);
+  }
 });
 d.addEventListener('click',()=>closeMenus());
 
@@ -157,14 +203,16 @@ if(ol){
 
 /* 展开到 1级 / 2级 / 3级 / 全部 */
 const lvBtns=[...d.querySelectorAll('.toclv button[data-lv]')];
-function applyLevel(lv){
+let tocManualLv=0;
+function applyLevel(lv,manual){
   if(!ol)return;
+  if(manual)tocManualLv=lv;
   ol.querySelectorAll('li.l1').forEach(li=>setOpen(li,lv>=2));
   ol.querySelectorAll('li.l2').forEach(li=>setOpen(li,lv>=3));
   lvBtns.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.lv===lv)));
 }
-lvBtns.forEach(btn=>btn.addEventListener('click',()=>applyLevel(+btn.dataset.lv)));
-applyLevel(2);
+lvBtns.forEach(btn=>btn.addEventListener('click',()=>applyLevel(+btn.dataset.lv,true)));
+applyLevel(2,false);
 
 /* 目录筛选 */
 const links=ol?[...ol.querySelectorAll('a')]:[];
@@ -214,7 +262,7 @@ const expandBranch=a=>{
   if(!a||!ol)return;
   const l1=a.closest('li.l1');
   const l2=a.closest('li.l2');
-  if(l1&&l1!==lastL1){
+  if(l1&&l1!==lastL1&&tocManualLv<3){
     lastL1=l1;
     ol.querySelectorAll(':scope > li.l1').forEach(li=>setOpen(li,li===l1));
   }
