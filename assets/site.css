@@ -840,3 +840,34 @@ html[data-mks=off] .mk,html[data-mks=off] main mark{background:none!important;co
 
 /* 9. 矢量图在浅色与深色所有主题下的高对比保障 */
 .svg-wrap svg,figure svg{max-width:100%;height:auto}
+
+/* ===== v8.1.0: Body-Portal 顶栏下拉与外观面板（根除 Safari/iOS 裁切）+ 8套主题 + HB v15 质感对齐 ===== */
+html[data-theme=grape]{--bg0:#140c22;--bg1:#1e1434;--fg:#f3edfc;--fg2:#d2c5ea;--mut:#a392c4;--line:rgba(216,180,254,.18);--glass:rgba(34,23,58,.72);--glass2:rgba(44,30,74,.62);
+--gold:#fbbf24;--rose:#fb7185;--vio:#d8b4fe;--teal:#5eead4;--grn:#6ee7b7;--sky:#93c5fd;--amb:#fcd34d;--ora:#fdba74;--pink:#f9a8d4;--red:#fca5a5}
+html[data-theme=ocean]{--bg0:#eaf4fa;--bg1:#dcecf6;--fg:#0e2436;--fg2:#23435c;--mut:#4a6b84;--line:rgba(4,97,168,.16);--glass:rgba(255,255,255,.86);--glass2:rgba(240,248,253,.8);
+--gold:#9a5800;--rose:#be185d;--vio:#6d28d9;--teal:#0e7490;--grn:#15803d;--sky:#0461a8;--amb:#a15c07;--ora:#c2410c;--pink:#a21caf;--red:#b91c1c}
+html[data-theme=sumi]{--bg0:#f4f2ec;--bg1:#eae6dc;--fg:#1c1b19;--fg2:#3b3832;--mut:#625d54;--line:rgba(28,27,25,.14);--glass:rgba(252,251,247,.88);--glass2:rgba(247,244,237,.82);
+--gold:#8c5400;--rose:#b91c1c;--vio:#5b21b6;--teal:#0f766e;--grn:#166534;--sky:#1d4ed8;--amb:#92400e;--ora:#b45309;--pink:#9d174d;--red:#b91c1c}
+html[data-theme=ocean] body:before,html[data-theme=sumi] body:before{opacity:.42}
+html[data-theme=ocean][data-mks=flash] .mk-core,html[data-theme=ocean][data-mks=flash] .mk-logic,html[data-theme=ocean][data-mks=flash] .mk-struct,
+html[data-theme=sumi][data-mks=flash] .mk-core,html[data-theme=sumi][data-mks=flash] .mk-logic,html[data-theme=sumi][data-mks=flash] .mk-struct{color:#fff}
+
+/* Body-Portal 挂载的顶栏下拉菜单：完全脱离 .top 的 backdrop-filter 与 .nav 的 overflow-x:auto，100% 永不裁切 */
+.ndd{display:none;position:fixed!important;top:var(--ddy,58px)!important;left:var(--ddx,10px)!important;right:auto!important;z-index:110!important;min-width:255px;max-width:min(320px,calc(100vw - 16px));max-height:min(74vh,calc(100dvh - 70px));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--bg1) 97%,transparent)!important;border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));box-shadow:0 18px 48px rgba(0,0,0,.46);flex-direction:column;gap:3px}
+.ndd.open{display:flex!important;animation:nddin .14s ease both}
+@keyframes nddin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ndd .pt small{white-space:normal;line-height:1.35}
+
+/* Body-Portal 挂载的主题 + 10套标记面板 */
+#tpop{position:fixed!important;top:var(--tpy,58px)!important;right:var(--tpr,10px)!important;left:auto!important;z-index:112!important;width:min(340px,calc(100vw - 16px));max-height:min(80vh,calc(100dvh - 70px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:11px;border-radius:16px;background:color-mix(in srgb,var(--bg1) 97%,transparent)!important;border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));box-shadow:0 18px 48px rgba(0,0,0,.46);display:none;flex-direction:column;gap:10px}
+#tpop.open{display:flex!important;animation:nddin .14s ease both}
+.th-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.tpop .th-btn{padding:6px 8px;column-gap:6px;grid-template-columns:22px 1fr}
+.tpop .th-btn .tpv{width:22px;height:22px;border-radius:6px}
+.tpop .th-btn b{font-size:12.5px}
+.tpop .th-btn small{font-size:10.5px}
+.tpop .mk-btn{align-items:flex-start;gap:6px;padding:6px 8px}
+.tpop .mk-btn .mki{font-size:14px;line-height:1.2;flex:none}
+.tpop .mk-btn .mkt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tpop .mk-btn b{font-size:12px;line-height:1.25}
+.tpop .mk-btn small{font-size:10.5px;line-height:1.25;color:var(--mut);font-weight:500;white-space:normal}
