@@ -1,19 +1,19 @@
-# 摩西五经 Pentateuch-20270101-v8.0.0-GROKstudy
+# 摩西五经 Pentateuch-20270101-v8.1.0-GROKstudy
 
 **欧陆改革宗正统视角的摩西五经（创世记 · 出埃及记 · 利未记 · 民数记 · 申命记）研读网站**：全本圣经视野 → 逐卷深读；时间线、故事线、地理地图、真实历史背景、古代近东文化、圣经神学与圣约神学；三项联合信条（海德堡要理问答、比利时信条、多特信经）与三大公教会信经原文逐字引自 [ccifellowship.org](https://ccifellowship.org)。
 
-当前版本：**v8.0.0**（2027-01-01 04:32，北京时间 UTC+8）。
+当前版本：**v8.1.0**（2027-01-01 05:18，北京时间 UTC+8）。
 
-## 🌐 在线访问（v8.0.0）
+## 🌐 在线访问（v8.1.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/ |
-| Surge | https://pentateuch-20270101-v8-grokstudy.surge.sh |
-| Netlify | https://pentateuch-20270101-v8-grokstudy.netlify.app |
+| Surge | https://pentateuch-20270101-v81-grokstudy.surge.sh |
+| Netlify | https://pentateuch-20270101-v81-grokstudy.netlify.app |
 
 - 仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy
-- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v8.0.0-20270101
+- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v8.1.0-20270101
 
 ## 📚 页面（12 页）
 
@@ -53,6 +53,7 @@ python3 verify.py              # 实时核对信条引文 → verify.json，再�
 
 | 版本 | 日期（北京时间 UTC+8） | 说明 | 部署 |
 |---|---|---|---|
+| v8.1.0（v8.1.0-20270101） | 2027-01-01 | 彻底修复顶部导航在真机 Safari / iOS 等浏览器下因 `.top` 的 `backdrop-filter` 与 `.nav` 的 `overflow-x:auto` 导致下拉菜单被裁切无反应的问题（全部 `.ndd` 下拉与 `#tpop` 外观面板改为 Body-Portal 独立挂载并精准定位，支持 Esc 与外部点击关闭）；参照海德堡 v15 深度升级：6 组两字顶栏菜单全部扩充为多条目编号直达菜单（含圣约/律法/神的名字/基督预表/时间线/近东文化/术语表/核对报告等），配色主题扩展至 8 套（新增葡萄紫金、海洋蔚蓝、水墨朱砂，每套按钮直接使用自身配色作底纹），10+1 语义标记按钮增补风格说明；6 组顶栏在 360–1440 六种宽度下 36/36 全通过点击展开与跳转验收，4 倍降速模拟手机 62fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v8.1](https://pentateuch-20270101-v81-grokstudy.surge.sh) · [Netlify v8.1](https://pentateuch-20270101-v81-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v8.1.0-20270101) |
 | v8.0.0（v8.0.0-20270101） | 2027-01-01 | 全面吸收海德堡要理问答站近期优化并专为摩西五经定制升级：新增欧陆改革宗 6 类语义标记引擎（本质核心/圣约救赎/逻辑连接词/结构层次词/对照警诫/感恩回应，全站 3,075 处标记，全文始终完整可见）与 10 套差异化视觉风格 + 纯净无标开关（清雅荧光、神学彩墨、结构胶囊、双色底纹、手账划线、层级缩放、日系莫兰迪、高对比速背、古卷朱批、极简微光、纯净无标，快捷键 M 一键切换）；顶栏与手机端导航重构（6 组两字精炼导航：五经/圣约/相信/背景/记忆/资料，手机端直达不溢出，移除左上角品牌标题与 A+/A-/遮盖背诵等干扰控件，标题与版本号移至页底）；主题按钮直接以各主题自身配色作底纹；全站 100% 横向铺满并去除硕大顶部横幅，所有折叠箭头同行，右下角快捷导航按钮改为小巧半透明若隐若现；新增构建期零源码泄露与零重复 SVG ID 门禁；166/166 信条原文在线核对通过，9 宽度两轮 Playwright 多设备 QA 与 4 倍降速手机 61fps 验收通过。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v8](https://pentateuch-20270101-v8-grokstudy.surge.sh) · [Netlify v8](https://pentateuch-20270101-v8-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v8.0.0-20270101) |
 | v7.0.0（v7.0.0-20261226） | 2026-12-26 | 参照全本圣经参考站全面重构导航（顶部四组下拉导航、可一键隐藏/恢复顶栏、与正文 一、/1.1/1.1.1 100% 同步的三级图标目录、1/2/3/全部层级展开、浮动快捷导航 FAB、面包屑、三要点条与 5 套高对比主题）；首页更名为「摩西五经」直入核心研读并将使用指南移至「导读与来源」末尾；全站清理影响阅读的冗余括号注释；新增《五经中的基督预表全景》（12 可点击节点）、《摩西律法的三重区分与三重功用》流程图、《十诫两块法版与海德堡感恩对照》矢量图，升级思维导图分支连线；全站 2,669 处经文弹窗与 4 倍降速模拟手机 61–62fps 顺滑体验通过两轮多设备 QA。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v7](https://pentateuch-20261226-v7-grokstudy.surge.sh) · [Netlify v7](https://pentateuch-20261226-v7-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v7.0.0-20261226) |
 | v6.0.0（v6.0.0-20261225） | 2026-12-25 | 新增五卷共 187 章逐章导读与精准章级锚点跳转（#ch-N）、每卷罪—救赎—感恩讨论题与参考要点、24 词希伯来关键词与神学术语表、全站搜索（473 条索引）、神的名字专题、创世记上古与十二支派可点击家谱图、利未记礼仪年历环形图、三项联合信条 × 五经主题总矩阵；新增 3 幅专用离线情景示意图（族长时代的迦南、出埃及主路线、毗斯迦山顶眺望）与页内可缩放/拖动示意图灯箱；信经 36 图块精准跳至对应条文；修复关键词谱两位数章号拆行、统一目录与正文编号（含十一/十二、去重资料说明）、图例全移至页底、浅色模式 WCAG AAA 对比度、打印白底展开与桌面经文弹窗避让目录栏。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v6](https://pentateuch-20261225-v6-grokstudy.surge.sh) · [Netlify v6](https://pentateuch-20261225-v6-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v6.0.0-20261225) |

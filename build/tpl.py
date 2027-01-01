@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import html as _h
 
-VERSION = 'v8.0.0'
+VERSION = 'v8.1.0'
 DATE = '2027-01-01'
-TAG = 'v8.0.0-20270101'
-SLUG = 'pentateuch-20270101-v8-grokstudy'
+TAG = 'v8.1.0-20270101'
+SLUG = 'pentateuch-20270101-v81-grokstudy'
 
 PAGES = [
     ('index.html', '📜', '摩西五经'),
@@ -21,7 +21,7 @@ PAGES = [
     ('sources.html', '🔗', '导读与来源'),
 ]
 
-# 顶栏与侧边栏「全站 12 页速跳」同源配置：6 组两字精炼导航
+# 顶栏与侧边栏同源配置：6 组两字精炼导航，每组含多条实用直达项
 NAV_GROUPS = [
     ('①', '📜', '五经', [
         ('1.1', 'index.html', '📜', '摩西五经', '全景 · 故事线 · 基督预表'),
@@ -32,49 +32,67 @@ NAV_GROUPS = [
         ('1.6', 'deuteronomy.html', '⚖️', '申命记', '圣约更新 · 示玛 · 34章'),
     ]),
     ('②', '🤝', '圣约', [
-        ('2.1', 'covenant.html', '🤝', '圣约神学', '三约 · 律法三重区分 · 神的名字'),
+        ('2.1', 'covenant.html', '🤝', '圣约神学总览', '救赎 · 工作 · 恩典三约'),
+        ('2.2', 'covenant.html#law', '⚖️', '律法三重区分与功用', '道德/礼仪/民事与第三功用'),
+        ('2.3', 'covenant.html#divine-names', '✨', '神的名字与渐进启示', '耶和华 · 全能的神 · 立约启示'),
+        ('2.4', 'index.html#typology', '✝️', '五经中的基督预表', '12 大预表直达对应卷章'),
     ]),
     ('③', '✝️', '相信', [
-        ('3.1', 'creeds.html', '✝️', '三大信经', '使徒 · 尼西亚 · 亚他那修'),
-        ('3.2', 'confessions.html', '📚', '信条与五经', '三项联合信条 · 十诫感恩对照'),
+        ('3.1', 'creeds.html', '✝️', '三大信经', '使徒 · 尼西亚 · 亚他那修原文'),
+        ('3.2', 'confessions.html', '📚', '信条与五经', '三项联合信条 × 五经主题总览'),
+        ('3.3', 'confessions.html#decal', '🔟', '十诫与海德堡感恩', '两块法版与主日 34–44 对照'),
     ]),
     ('④', '🗺️', '背景', [
-        ('4.1', 'atlas.html', '🗺️', '地图·时间线', '多源底图 · 情景图 · 近东文化'),
+        ('4.1', 'atlas.html', '🗺️', '地理舞台与多源地图', '情景图 · 底图 · 9 源实时图'),
+        ('4.2', 'atlas.html#master', '⏳', '五经总时间线', '从创造列祖到摩押平原'),
+        ('4.3', 'genesis.html#ane', '🌍', '古代近东文化对照', '相似背景与神学根本分野'),
+        ('4.4', 'genesis.html#genealogy', '🌳', '人物谱系与应许后裔', '创5/10/11/36 与十二支派图'),
     ]),
     ('⑤', '🧠', '记忆', [
-        ('5.1', 'memory.html', '🧠', '记忆中心', '五指法 · 记忆卡 · 综合测验'),
+        ('5.1', 'memory.html', '🧠', '记忆中心与五指法', '五指速记 · 数字记忆法'),
+        ('5.2', 'memory.html#cards', '🃏', '综合翻转记忆卡', '核心神学与五经要点自测'),
+        ('5.3', 'memory.html#quiz', '✅', '综合测验', '即时批改与错题解析'),
     ]),
     ('⑥', '🔗', '资料', [
-        ('6.1', 'sources.html', '🔗', '导读与来源', '术语表 · 阅读指南 · 原文核对'),
+        ('6.1', 'sources.html', '🔗', '导读与来源', '阅读路线 · 参考资源 · 版本'),
+        ('6.2', 'sources.html#glossary', '📖', '希伯来关键词术语表', '24 个核心希伯来与改革宗术语'),
+        ('6.3', 'sources.html#verify', '✅', '信条原文核对报告', '166 处 CCI 原文逐条核对记录'),
     ]),
 ]
 
+# 8 套高对比主题（参照海德堡 v15 质感，每个主题标签直接使用该主题自身配色作底纹）
 THEMES = [
     ('dark', '🌌', '星空深蓝', '经典夜读', '#0d1430', '#f5c451', '#e8ecf8'),
     ('light', '🌅', '晨曦米白', '明亮柔和', '#f6f3ec', '#855200', '#181d30'),
-    ('jade', '🍃', '翡翠清新', '清爽护眼', '#e4f5ec', '#047650', '#0d2a21'),
+    ('jade', '🌲', '翡翠森林', '清爽护眼', '#e4f5ec', '#047650', '#0d2a21'),
     ('amber', '☀️', '暖阳琥珀', '温暖纸感', '#f8ecd6', '#965200', '#2a1c0c'),
+    ('grape', '🍇', '葡萄紫金', '典雅夜读', '#170f28', '#d8b4fe', '#f3edfc'),
+    ('ocean', '🌊', '海洋蔚蓝', '清澈通透', '#eaf4fa', '#0461a8', '#0e2436'),
+    ('sumi', '🖋️', '水墨朱砂', '古籍书卷', '#f4f2ec', '#b91c1c', '#1c1b19'),
     ('contrast', '🔆', '高对比护眼', '最大对比度', '#090908', '#ffd400', '#fffaf0'),
 ]
 
 MARK_STYLES = [
-    ('pastel', '🌸', '清雅荧光'),
-    ('ink', '🖋️', '神学彩墨'),
-    ('pill', '💊', '结构胶囊'),
-    ('editorial', '📰', '双色底纹'),
-    ('pen', '✏️', '手账划线'),
-    ('typo', '🔠', '层级缩放'),
-    ('morandi', '🎨', '日系莫兰迪'),
-    ('flash', '⚡', '高对比速背'),
-    ('rubric', '📜', '古卷朱批'),
-    ('glow', '✨', '极简微光'),
-    ('off', '🧽', '纯净无标'),
+    ('pastel', '🌸', '清雅荧光', '柔和水彩底色 + 清爽彩字'),
+    ('ink', '🖋️', '神学彩墨', '宝石彩字 + 精细下划线'),
+    ('pill', '💊', '结构胶囊', '逻辑结构胶囊 + 核心暖底'),
+    ('editorial', '📰', '双色底纹', '杂志双色色带 + 左侧色条'),
+    ('pen', '✏️', '手账划线', '双线/波浪/虚线手账笔触'),
+    ('typo', '🔠', '层级缩放', '核心放大加粗 + 连接词微标'),
+    ('morandi', '🎨', '日系莫兰迪', '低饱和莫兰迪柔雅色系'),
+    ('flash', '⚡', '高对比速背', '强视觉区分 · 快读速背'),
+    ('rubric', '📜', '古卷朱批', '改教古卷朱红/靛青批注'),
+    ('glow', '✨', '极简微光', '核心半底荧光 + 轻柔着色'),
+    ('off', '🧽', '纯净无标', '关闭全部标记 · 纯净阅读'),
 ]
+
+def _base_file(href):
+    return href.split('#', 1)[0]
 
 def _find_meta(fn):
     for gn, gi, gt, items in NAV_GROUPS:
         for pn, f, pi, pt, ps in items:
-            if f == fn:
+            if _base_file(f) == fn and '#' not in f:
                 return gn, gi, gt, pn, pi, pt
     return '①', '📜', '五经', '1.1', '📜', '摩西五经'
 
@@ -82,25 +100,29 @@ def page(fn, title, desc, hero, body, bk=None):
     gn, gi, gt, pn, pi, pt = _find_meta(fn)
     nav_parts = []
     site_links = []
-    for gnum, gico, gtitle, items in NAV_GROUPS:
-        is_g_on = any(f == fn for _, f, _, _, _ in items)
+    for gidx, (gnum, gico, gtitle, items) in enumerate(NAV_GROUPS):
+        is_g_on = any(_base_file(f) == fn and '#' not in f for _, f, _, _, _ in items)
         links = ''.join(
-            f'<a href="{f}" class="{"on" if f == fn else ""}">'
+            f'<a href="{f}" class="{"on" if (f == fn) else ""}">'
             f'<span class="pn">{pnum}</span><span class="pi">{pico}</span>'
             f'<span class="pt"><b>{ptitle}</b><small>{psub}</small></span></a>'
             for pnum, f, pico, ptitle, psub in items
         )
+        dd_id = f'ndd-{gidx}'
         nav_parts.append(
-            f'<div class="ng{" on" if is_g_on else ""}">'
-            f'<button type="button" class="ngb" aria-haspopup="true" aria-expanded="false">'
+            f'<div class="ng{" on" if is_g_on else ""}" data-dd="{dd_id}">'
+            f'<button type="button" class="ngb" aria-haspopup="true" aria-expanded="false" aria-controls="{dd_id}">'
             f'<span class="gn">{gnum}</span><span class="gi">{gico}</span><span>{gtitle}</span><i>▾</i></button>'
-            f'<div class="ndd" role="menu"><b class="ndh">{gnum} {gico} {gtitle}</b>{links}</div></div>'
+            f'<div class="ndd" id="{dd_id}" role="menu"><b class="ndh">{gnum} {gico} {gtitle}</b>{links}</div></div>'
         )
-        site_links.append(
-            f'<div class="tsg"><b>{gnum} {gico} {gtitle}</b>' +
-            ''.join(f'<a href="{f}" class="{"on" if f == fn else ""}"><span>{pnum}</span>{pico} {ptitle}</a>'
-                    for pnum, f, pico, ptitle, _ in items) + '</div>'
-        )
+        # 侧边栏「全站 12 页速跳」只列出各主页面，保持简洁清晰
+        page_items = [(pnum, f, pico, ptitle) for pnum, f, pico, ptitle, _ in items if '#' not in f]
+        if page_items:
+            site_links.append(
+                f'<div class="tsg"><b>{gnum} {gico} {gtitle}</b>' +
+                ''.join(f'<a href="{f}" class="{"on" if f == fn else ""}"><span>{pnum}</span>{pico} {ptitle}</a>'
+                        for pnum, f, pico, ptitle in page_items) + '</div>'
+            )
     nav_html = ''.join(nav_parts)
     site_switcher = ''.join(site_links)
 
@@ -112,8 +134,8 @@ def page(fn, title, desc, hero, body, bk=None):
     )
     mark_btns = ''.join(
         f'<button type="button" class="mk-btn" data-mks="{mid}" aria-label="标记风格：{mname}">'
-        f'<span>{mico}</span><b>{mname}</b></button>'
-        for mid, mico, mname in MARK_STYLES
+        f'<span class="mki">{mico}</span><span class="mkt"><b>{mname}</b><small>{mdesc}</small></span></button>'
+        for mid, mico, mname, mdesc in MARK_STYLES
     )
 
     idx = [p[0] for p in PAGES].index(fn)
@@ -152,14 +174,14 @@ def page(fn, title, desc, hero, body, bk=None):
 <title>{page_title}</title><meta name="description" content="{_h.escape(desc)}">
 <meta name="theme-color" content="#0d1430"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
 <link rel="stylesheet" href="assets/site.css?v={VERSION}"><link rel="stylesheet" href="assets/mmap.css?v={VERSION}"><meta name="view-transition" content="same-origin">
-<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('p5-theme');if(t)d.dataset.theme=t;var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}if(L.getItem('p5-top')==='off')d.classList.add('top-off')}}catch(e){{}}</script></head><body>
+<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('p5-theme');if(/^(dark|light|jade|amber|grape|ocean|sumi|contrast)$/.test(t||''))d.dataset.theme=t;var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}if(L.getItem('p5-top')==='off')d.classList.add('top-off')}}catch(e){{}}</script></head><body>
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><button type="button" class="tb" data-a="toc" title="显示/隐藏左侧目录（快捷键 T）" aria-label="显示或隐藏目录">☰</button>
 <nav class="nav" aria-label="全站导航">{nav_html}</nav>
 <div class="ttools">
 <button type="button" class="tb" data-a="search" title="全站搜索（快捷键 /）" aria-label="全站搜索">🔍</button>
-<div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="主题与语义标记（快捷键 M 切换标记）" aria-label="主题与语义标记">🎨</button><div class="tpop" id="tpop" role="menu"><div class="tp-sec"><div class="tp-hd">🎨 配色主题</div><div class="th-list">{theme_btns}</div></div><div class="tp-sec"><div class="tp-hd">🖍️ 语义标记（10套+纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div></div></div>
+<div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tpop" title="主题与语义标记（快捷键 M 切换标记）" aria-label="主题与语义标记">🎨</button><div class="tpop" id="tpop" role="menu"><div class="tp-sec"><div class="tp-hd">🎨 配色主题（8 套 · 自动保存）</div><div class="th-list">{theme_btns}</div></div><div class="tp-sec"><div class="tp-hd">🖍️ 语义标记（10套+纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div></div></div>
 <button type="button" class="tb" data-a="topbar" title="隐藏顶栏，扩大阅读空间" aria-label="隐藏顶栏">▴</button>
 </div></header>
 <button type="button" class="top-restore" id="topRestore" data-a="topbar" aria-label="显示顶栏" title="显示顶栏">▾ 顶栏</button>
