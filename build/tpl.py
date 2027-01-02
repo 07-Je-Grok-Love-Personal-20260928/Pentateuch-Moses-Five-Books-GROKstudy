@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import html as _h
 
-VERSION = 'v10.0.0'
-DATE = '2027-01-01'
-TAG = 'v10.0.0-20270101'
-SLUG = 'pentateuch-20270101-v10-grokstudy'
+VERSION = 'v11.0.0'
+DATE = '2027-01-02'
+TAG = 'v11.0.0-20270102'
+SLUG = 'pentateuch-20270102-v11-grokstudy'
 
 PAGES = [
     ('index.html', '📜', '摩西五经'),
@@ -227,7 +227,7 @@ def page(fn, title, desc, hero, body, bk=None):
 <title>{page_title}</title><meta name="description" content="{_h.escape(desc)}">
 <meta name="theme-color" content="#f5ecd8"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
 <link rel="stylesheet" href="assets/site.css?v={VERSION}"><link rel="stylesheet" href="assets/mmap.css?v={VERSION}"><meta name="view-transition" content="same-origin">
-<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('pt_theme');if(/^({th_rx})$/.test(t||''))d.dataset.theme=t;else d.dataset.theme='parchment';var m=L.getItem('p5-mks');if(/^({mk_rx})$/.test(m||''))d.dataset.mks=m;var mp=L.getItem('p5-mpal');if(/^({mp_rx})$/.test(mp||''))d.dataset.mpal=mp;var fsc=L.getItem('p5-fscale');if(/^(92|100|110|120)$/.test(fsc||''))d.style.setProperty('--fs',(17*(+fsc)/100).toFixed(2)+'px');var lh=L.getItem('p5-lh');if(/^(1\\.65|1\\.85|2\\.08)$/.test(lh||''))d.style.setProperty('--lh',lh);var wm=L.getItem('p5-warm');if(/^(0|1|2)$/.test(wm||''))d.dataset.warm=wm;if(L.getItem('p5-focus')==='1')d.dataset.focus='on';var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}}}catch(e){{}}</script></head><body>
+<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('pt_theme');if(/^({th_rx})$/.test(t||''))d.dataset.theme=t;else d.dataset.theme='parchment';var m=L.getItem('p5-mks');if(/^({mk_rx})$/.test(m||''))d.dataset.mks=m;var mp=L.getItem('p5-mpal');if(/^({mp_rx})$/.test(mp||''))d.dataset.mpal=mp;var fsc=L.getItem('p5-fscale');if(/^(92|100|110|120)$/.test(fsc||''))d.style.setProperty('--fs',(17*(+fsc)/100).toFixed(2)+'px');var lh=L.getItem('p5-lh');if(/^(1\\.65|1\\.85|2\\.08)$/.test(lh||''))d.style.setProperty('--lh',lh);var wm=L.getItem('p5-warm');if(/^(0|1|2)$/.test(wm||''))d.dataset.warm=wm;if(L.getItem('p5-focus')==='1')d.dataset.focus='on';if(L.getItem('p5-measure')==='focus')d.dataset.measure='focus';var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}}}catch(e){{}}</script></head><body>
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="warm-veil" aria-hidden="true"></div>
@@ -236,29 +236,48 @@ def page(fn, title, desc, hero, body, bk=None):
 <div class="ttools">
 <div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tpop" title="控制中心：搜索 · 顶栏 · 阅读辅助 · 6圣经源 · 16主题 · 12×12标记" aria-label="主题与阅读设置中心">🎨</button><div class="tpop" id="tpop" role="menu">
   <div class="tp-top"><b>🎨 阅读与外观设置中心</b><button type="button" class="tp-x" data-tpop-close aria-label="关闭设置面板">✕</button></div>
-  <div class="tp-sec"><div class="tp-hd">⚡ 快捷工具</div><div class="tp-act">
+  <div class="tp-pin"><div class="tp-act">
     <button type="button" class="tp-qbtn" data-a="search"><span class="qi">🔍</span><span class="qt"><b>全站搜索</b><small>快捷键 /</small></span></button>
     <button type="button" class="tp-qbtn on" id="autoHideBtn" role="switch" aria-checked="true"><span class="qi">🧭</span><span class="qt"><b>顶部导航</b><small id="autoHideState">自动隐藏</small></span></button>
+  </div>
+  <div class="tp-tabs" role="tablist" aria-label="设置分类">
+    <button type="button" class="tp-tab on" role="tab" aria-selected="true" data-tptab="theme">🎨 主题</button>
+    <button type="button" class="tp-tab" role="tab" aria-selected="false" data-tptab="mark">🖍️ 标记</button>
+    <button type="button" class="tp-tab" role="tab" aria-selected="false" data-tptab="bible">📖 圣经</button>
+    <button type="button" class="tp-tab" role="tab" aria-selected="false" data-tptab="aids">👁️ 辅助</button>
   </div></div>
-  <div class="tp-sec"><div class="tp-hd">👁️ 阅读辅助</div><div class="ra-box">
-    <div class="ra-row"><span>字号</span><div class="ra-seg" role="group" aria-label="字号选择">
-      <button type="button" data-fscale="92">小</button><button type="button" data-fscale="100" class="on">标准</button><button type="button" data-fscale="110">舒适</button><button type="button" data-fscale="120">大</button>
-    </div></div>
-    <div class="ra-row"><span>行距</span><div class="ra-seg" role="group" aria-label="行距选择">
-      <button type="button" data-lh="1.65">紧凑</button><button type="button" data-lh="1.85" class="on">舒适</button><button type="button" data-lh="2.08">宽松</button>
-    </div></div>
-    <div class="ra-row"><span>护眼暖光</span><div class="ra-seg" role="group" aria-label="护眼暖光">
-      <button type="button" data-warm="0" class="on">关闭</button><button type="button" data-warm="1">轻暖</button><button type="button" data-warm="2">深度</button>
-    </div></div>
-    <div class="ra-row"><span>专注聚焦</span><div class="ra-seg" role="group" aria-label="专注聚焦模式">
-      <button type="button" data-focus="0" class="on">关闭</button><button type="button" data-focus="1">开启</button>
-    </div></div>
-    <div class="ra-foot"><button type="button" class="ra-rst" id="resetAllBtn">↺ 恢复默认设置（羊皮纸）</button></div>
-  </div></div>
-  <div class="tp-sec"><div class="tp-hd">📖 圣经经文来源（6 源 · 自动回退本地兜底）</div><div class="bs-list">{bsrc_btns}</div></div>
-  <div class="tp-sec"><div class="tp-hd">🎨 配色主题（16 套 · 默认羊皮纸）</div><div class="th-list">{theme_btns}</div></div>
-  <div class="tp-sec"><div class="tp-hd">🖍️ 标记系统（12 套 + 纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div>
-  <div class="tp-sec"><div class="tp-hd">🌈 标记配色（12 套独立配色 · 144 种组合）</div><div class="mp-grid">{mpal_btns}</div></div>
+  <div class="tp-body">
+    <div class="tp-pane on" data-tppane="theme" role="tabpanel">
+      <div class="tp-sec"><div class="tp-hd">🎨 配色主题（16 套 · 默认羊皮纸）</div><div class="th-list">{theme_btns}</div></div>
+    </div>
+    <div class="tp-pane" data-tppane="mark" role="tabpanel">
+      <div class="tp-sec"><div class="tp-hd">🖍️ 标记系统（12 套 + 纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div>
+      <div class="tp-sec"><div class="tp-hd">🌈 标记配色（12 套独立配色 · 144 种组合）</div><div class="mp-grid">{mpal_btns}</div></div>
+    </div>
+    <div class="tp-pane" data-tppane="bible" role="tabpanel">
+      <div class="tp-sec"><div class="tp-hd">📖 圣经经文来源（6 源 · 自动回退本地兜底）</div><div class="bs-list">{bsrc_btns}</div></div>
+    </div>
+    <div class="tp-pane" data-tppane="aids" role="tabpanel">
+      <div class="tp-sec"><div class="tp-hd">👁️ 阅读辅助</div><div class="ra-box">
+        <div class="ra-row"><span>字号</span><div class="ra-seg" role="group" aria-label="字号选择">
+          <button type="button" data-fscale="92">小</button><button type="button" data-fscale="100" class="on">标准</button><button type="button" data-fscale="110">舒适</button><button type="button" data-fscale="120">大</button>
+        </div></div>
+        <div class="ra-row"><span>行距</span><div class="ra-seg" role="group" aria-label="行距选择">
+          <button type="button" data-lh="1.65">紧凑</button><button type="button" data-lh="1.85" class="on">舒适</button><button type="button" data-lh="2.08">宽松</button>
+        </div></div>
+        <div class="ra-row"><span>阅读版宽</span><div class="ra-seg" role="group" aria-label="阅读版宽">
+          <button type="button" data-measure="wide" class="on">100% 全宽</button><button type="button" data-measure="focus">适中聚拢</button>
+        </div></div>
+        <div class="ra-row"><span>护眼暖光</span><div class="ra-seg" role="group" aria-label="护眼暖光">
+          <button type="button" data-warm="0" class="on">关闭</button><button type="button" data-warm="1">轻暖</button><button type="button" data-warm="2">深度</button>
+        </div></div>
+        <div class="ra-row"><span>专注聚焦</span><div class="ra-seg" role="group" aria-label="专注聚焦模式">
+          <button type="button" data-focus="0" class="on">关闭</button><button type="button" data-focus="1">开启</button>
+        </div></div>
+        <div class="ra-foot"><button type="button" class="ra-rst" id="resetAllBtn">↺ 恢复默认设置（羊皮纸）</button></div>
+      </div></div>
+    </div>
+  </div>
 </div></div>
 </div></header>
 <div class="prog"></div>

@@ -1,6 +1,6 @@
 /* 摩西五经 · GROKstudy — 自写样式，无外部依赖 */
 :root{--bg0:#070b1a;--bg1:#0d1430;--fg:#e8ecf8;--fg2:#b8c1dc;--mut:#8b95b5;--line:rgba(255,255,255,.12);--glass:rgba(22,30,60,.55);--glass2:rgba(30,40,80,.42);--blur:8px;--rad:18px;--toc:304px;--top:58px;--topv:var(--top);
---gold:#f5c451;--rose:#ff6b8b;--vio:#a78bfa;--teal:#2dd4bf;--grn:#4ade80;--sky:#60a5fa;--amb:#fbbf24;--ora:#fb923c;--pink:#f472b6;--red:#f87171;
+--gold:#f5c451;--rose:#ff6b8b;--vio:#a78bfa;--teal:#2dd4bf;--grn:#4ade80;--sky:#7cc0ff;--amb:#fbbf24;--ora:#fb923c;--pink:#f472b6;--red:#f87171;
 --fs:17px;--ser:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;--sans:"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif}
 html[data-theme=light]{--bg0:#f6f3ec;--bg1:#ece6da;--fg:#181d30;--fg2:#2e3752;--mut:#4a536b;--line:rgba(20,30,60,.14);--glass:rgba(255,255,255,.82);--glass2:rgba(252,250,245,.74);
 --gold:#855200;--rose:#b82056;--vio:#5b34cc;--teal:#076574;--grn:#1a6a30;--sky:#0f5a9c;--amb:#8a5600;--ora:#b53907;--pink:#a31c4c;--red:#b02020}
@@ -933,13 +933,13 @@ html.top-hidden .top{transform:translateY(-105%);pointer-events:none}
 .vpn p:last-child{margin-bottom:0}
 .vpft{padding:8px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg0) 45%,transparent);flex:none}
 .vpl{font:700 12px/1 var(--sans);color:var(--sky);white-space:nowrap}
-.vr.on{background:color-mix(in srgb,var(--gold) 24%,transparent);color:var(--gold);border-bottom-color:var(--gold)}
+.vr.on{background:var(--gold);color:var(--bg0);border-bottom-color:var(--gold);padding:0 3px;box-shadow:0 1px 6px color-mix(in srgb,var(--gold) 35%,transparent)}
 
 /* ===== v9.1.0: 12 套精致主题（默认羊皮纸 parchment · 6 套日间纸感 + 6 套夜读深色 · 全组件高对比精调） ===== */
 :root,html[data-theme=parchment]{
   --bg0:#f5ecd8;--bg1:#ebe0c6;--fg:#2b2015;--fg2:#463524;--mut:#6b563e;
   --line:rgba(122,86,38,.20);--glass:rgba(251,246,234,.90);--glass2:rgba(246,238,219,.82);
-  --gold:#9a5a14;--rose:#a82848;--vio:#5e36a8;--teal:#0b6b63;--grn:#216833;--sky:#16598f;--amb:#9a5a14;--ora:#b34912;--pink:#9c2b63;--red:#a82424;
+  --gold:#7f4608;--rose:#a82848;--vio:#5e36a8;--teal:#0b6b63;--grn:#216833;--sky:#145285;--amb:#7f4608;--ora:#b34912;--pink:#9c2b63;--red:#a82424;
 }
 html[data-theme=light]{
   --bg0:#f6f3ec;--bg1:#ece6da;--fg:#181d30;--fg2:#2e3752;--mut:#4a536b;
@@ -969,7 +969,7 @@ html[data-theme=blossom]{
 html[data-theme=dark]{
   --bg0:#070b1a;--bg1:#0d1430;--fg:#e8ecf8;--fg2:#b8c1dc;--mut:#8b95b5;
   --line:rgba(255,255,255,.12);--glass:rgba(22,30,60,.58);--glass2:rgba(30,40,80,.46);
-  --gold:#f5c451;--rose:#ff6b8b;--vio:#a78bfa;--teal:#2dd4bf;--grn:#4ade80;--sky:#60a5fa;--amb:#fbbf24;--ora:#fb923c;--pink:#f472b6;--red:#f87171;
+  --gold:#f5c451;--rose:#ff6b8b;--vio:#a78bfa;--teal:#2dd4bf;--grn:#4ade80;--sky:#80c4ff;--amb:#fbbf24;--ora:#fb923c;--pink:#f472b6;--red:#f87171;
 }
 html[data-theme=grape]{
   --bg0:#140c22;--bg1:#1e1434;--fg:#f3edfc;--fg2:#d2c5ea;--mut:#a392c4;
@@ -1238,3 +1238,50 @@ html[data-mks=glow] .mk-grat,html[data-mks=glow] mark.t,html[data-mks=glow] mark
 
 /* 5.13 off — 纯净无标 */
 html[data-mks=off] .mk,html[data-mks=off] main mark{background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;border:0!important;padding:0!important;text-decoration:none!important;font-style:normal!important;box-shadow:none!important;border-radius:0!important;font-family:inherit!important;letter-spacing:inherit!important}
+
+
+/* ===== v11.0.0: 深度细节打磨（四标签页控制中心 · 浅色主题博物馆画框 · 阅读版宽 · 零冲突高对比精调） ===== */
+.tpop{display:flex;flex-direction:column;overflow:hidden!important;max-height:min(84vh,640px)}
+.tpop:not(.open){display:none}
+.tp-top{flex:none}
+.tp-pin{flex:none;padding:8px 10px 6px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg0) 35%,transparent)}
+.tp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:7px}
+.tpop .tp-tab{padding:6px 4px;border-radius:9px;border:1px solid var(--line);background:var(--glass2);color:var(--fg);font:700 12px/1.2 var(--sans);cursor:pointer;text-align:center;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.tpop .tp-tab:hover{border-color:var(--gold);color:var(--fg)}
+.tpop .tp-tab.on{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--bg0)!important;box-shadow:0 2px 8px color-mix(in srgb,var(--gold) 30%,transparent)}
+.tp-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 10px}
+.tp-pane{display:none}
+.tp-pane.on{display:block}
+.tp-pane .tp-sec{padding:2px 0 8px;border-bottom:none}
+.tp-pane .tp-sec + .tp-sec{padding-top:10px;border-top:1px solid var(--line)}
+
+/* 阅读版宽辅助（默认 wide = 100% 全宽；focus = 适中聚拢便于长文深读） */
+html[data-measure=focus] main{max-width:980px;margin-left:auto;margin-right:auto}
+@media (min-width:1100px){
+  html[data-measure=focus] body:not(.toc-off) main{max-width:min(980px,calc(100vw - var(--toc) - 36px))}
+}
+
+/* 8 套纸感浅色主题下的矢量示意图 / 路线图 / 谱系图：博物馆烫金画框精装效果 */
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .scene svg,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .vis-svg svg,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .map svg,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) figure svg,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .svg-wrap svg{
+  border-radius:14px;
+  border:2px solid color-mix(in srgb,var(--gold) 42%,var(--line));
+  box-shadow:0 8px 24px rgba(43,32,21,.13),0 1px 0 rgba(255,255,255,.65) inset;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .scene svg:hover,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .vis-svg svg:hover{
+  box-shadow:0 12px 30px rgba(43,32,21,.18),0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent);
+}
+
+/* 徽章与章节编号在全部 16 套主题下确保 >= 4.5:1 对比度 */
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .cq .h .tag{
+  background:color-mix(in srgb,var(--gold) 15%,var(--bg0));
+  color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);
+}
+
+html[data-theme=dark] .vr{--rfc:#80c4ff}

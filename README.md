@@ -1,19 +1,19 @@
-# 摩西五经 Pentateuch-20270101-v10.0.0-GROKstudy
+# 摩西五经 Pentateuch-20270102-v11.0.0-GROKstudy
 
 **欧陆改革宗正统视角的摩西五经（创世记 · 出埃及记 · 利未记 · 民数记 · 申命记）研读网站**：全本圣经视野 → 逐卷深读；时间线、故事线、地理地图、真实历史背景、古代近东文化、圣经神学与圣约神学；三项联合信条（海德堡要理问答、比利时信条、多特信经）与三大公教会信经原文逐字引自 [ccifellowship.org](https://ccifellowship.org)。
 
-当前版本：**v10.0.0**（2027-01-01 20:03 PST (UTC-8)）。
+当前版本：**v11.0.0**（2027-01-02 08:21 PST (UTC-8)）。
 
-## 🌐 在线访问（v10.0.0）
+## 🌐 在线访问（v11.0.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/ |
-| Surge | https://pentateuch-20270101-v10-grokstudy.surge.sh |
-| Netlify | https://pentateuch-20270101-v10-grokstudy.netlify.app |
+| Surge | https://pentateuch-20270102-v11-grokstudy.surge.sh |
+| Netlify | https://pentateuch-20270102-v11-grokstudy.netlify.app |
 
 - 仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy
-- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v10.0.0-20270101
+- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v11.0.0-20270102
 
 ## 📚 页面（12 页）
 
@@ -36,7 +36,7 @@
 
 ## ✅ 引文与经文
 
-- 信条/信经引文共 166 处，2027-01-01 20:03 PST (UTC-8) 对 ccifellowship.org 56 个实时页面逐字核对：**166/166 通过**；全站共 **3,364 处**可点击经文引用（含单节、单章、多章范围与多章列表，离线打包 49 卷 463 章 13,739 节和合本修订版 2010，0 缺失，支持 6 源切换与自动回退本地）。
+- 信条/信经引文共 166 处，2027-01-02 08:21 PST (UTC-8) 对 ccifellowship.org 56 个实时页面逐字核对：**166/166 通过**；全站共 **3,364 处**可点击经文引用（含单节、单章、多章范围与多章列表，离线打包 49 卷 463 章 13,739 节和合本修订版 2010，0 缺失，支持 6 源切换与自动回退本地）。
 - 经文出处共链接 **3340** 处（1626 个不重复引用，涵盖单节/节段、单章如「创3」、多章范围如「创6–8」及多章列表如「创5、10、11、36」）；离线完整打包 **463** 章 **13,739** 节和合本修订版 2010（49 卷，含全部摩西五经 187 章，0 缺失，100% 可弹出；林后13:14 优雅展示第13节并附合节说明），并支持 4 个圣经来源切换与断网自动回退本地零失败兜底。
 - 西敏斯特标准仅以「要旨」形式概述，不作逐字引用。
 
@@ -53,6 +53,7 @@ python3 verify.py              # 实时核对信条引文 → verify.json，再�
 
 | 版本 | 日期（北京时间 UTC+8） | 说明 | 部署 |
 |---|---|---|---|
+| v11.0.0（v11.0.0-20270102） | 2027-01-02 | 深度细节排查与零冲突精修：① 修复 `index.html` 基督预表全景图中 12 处章节跳转失效锚点（`#ch-gen-3` → `#ch-3` 等），全站 0 断链；② 修复 2 处离线情景示意图 SVG 文字重叠（《出埃及主路线》与《族长时代的迦南》），全站 33 幅大型矢量图 0 重叠 0 裁切，并为 8 套浅色纸感主题下的深底矢量图增配博物馆烫金画框；③ 右上角唯一设置图标 `#tpop` 升级为四标签页控制中心（🎨 主题 / 🖍️ 标记 / 📖 圣经 / 👁️ 辅助）+ 顶部常驻搜索与顶栏自动隐藏开关，面板高度由 1,745px 压缩至 606px，一键直达免长滚，并在「辅助」中新增阅读版宽切换（100% 全宽 / 适中聚拢）；④ 全量排查 16 套主题 UI 及 16×12×12（2,304 组）标记系统×配色对比度，修复羊皮纸徽章、星空深蓝经文链接与点击激活态 `.vr.on` 对比度，实现全站 0 色彩冲突（均 ≥ 4.5:1）；⑤ 166/166 CCI 原文核对通过、3,364 处经文 0 缺失、9 宽度×12 页零溢出、36/36 顶栏下拉正常、4 倍降速模拟手机 60 fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v11](https://pentateuch-20270102-v11-grokstudy.surge.sh) · [Netlify v11](https://pentateuch-20270102-v11-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v11.0.0-20270102) |
 | v10.0.0（v10.0.0-20270101） | 2027-01-01 | 吸收海德堡与全本圣经站近期优化并 100% 定制于摩西五经：① 右上角唯一设置图标收纳全站搜索、顶栏自动隐藏开关、阅读辅助（字号/行距/护眼暖光/专注聚焦/一键重置）、6 个简体中文圣经来源切换与本地零失败兜底；② 扩充至 16 套高对比精致配色主题（8 浅色纸感 + 8 深色夜读，默认「羊皮纸」，最小对比度 12.76）；③ 升级 12 套差异化标记系统（+纯净无标）× 12 套独立标记配色（144 种组合），全量 `box-decoration-break: clone` 防折行撕裂，加入严格词边界守卫（杜绝「审判中保存→中保」「大约/约主前/约瑟→约」误标）；④ 补齐 callout 框内经文弹窗（全站 3,364 处 100% 可点）；⑤ 166/166 CCI 原文核对通过、9 宽度×12 页零溢出、4 倍降速模拟手机 61 fps。 | [Surge v10](https://pentateuch-20270101-v10-grokstudy.surge.sh) · [Netlify v10](https://pentateuch-20270101-v10-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v10.0.0-20270101) |
 | v9.1.0（v9.1.0-20270102） | 2027-01-02 | 主题系统升级至 **12 套精致高对比主题**（6 套纸感日间：羊皮纸、晨曦米白、翡翠森林、水墨朱砂、青瓷天青、素笺淡霞 + 6 套护眼夜读：星空深蓝、葡萄紫金、海洋蔚蓝、松烟墨夜、胡桃书房、高对比护眼），并将**羊皮纸（parchment）设为全站默认打开主题**（零闪屏直出古卷暖底，12 套正文对比度均达 12.76–19.15:1 超 WCAG AAA 标准），每套按钮继续使用自身配色作底纹；完整保留 v9 右上角单主题图标、顶栏自动隐藏、3,340 处全站经文弹出（含单章/多章标签页）与 4 圣经来源自动回退；166/166 信条原文核对通过，9 宽度 × 12 页零溢出、4 倍降速手机 61fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v9.1](https://pentateuch-20270102-v91-grokstudy.surge.sh) · [Netlify v9.1](https://pentateuch-20270102-v91-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v9.1.0-20270102) |
 | v9.0.0（v9.0.0-20270102） | 2027-01-02 | 右上角精简为仅保留单主题图标 `🎨`，将全站搜索、顶部导航自动隐藏开关、4 个圣经来源切换（本地 RCUV 2010 离线兜底 / 信望爱 RCUV / 信望爱和合本 CUV / Bolls 全球节点）、8 套配色主题与 10+1 套语义标记全部统一收纳进 Body-Portal 控制中心面板；新增 GPU 丝滑顶部导航自动隐藏（向下滚动自动收起、向上滚动/回到顶部/桌面顶边悬停顺滑呼出，菜单或搜索打开时智能暂停，可在面板内切换常驻固定）；全面升级全站 12 页经文引用识别至 3,340 处（涵盖单章如 `创3`、多章范围如 `创6–8`/`出19–24`、多章列表如 `创5、10、11、36`/`利18、20`），完整离线打包 463 章 13,739 节和合本修订版 2010（0 缺失、100% 可解析），多章弹窗支持顶部章节标签页切换，在线源失败自动回退本地并显示来源徽标；166/166 信条原文在线核对通过，9 宽度 × 12 页零溢出、36/36 顶栏下拉正常、4 倍降速手机 61fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v9](https://pentateuch-20270102-v9-grokstudy.surge.sh) · [Netlify v9](https://pentateuch-20270102-v9-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v9.0.0-20270102) |

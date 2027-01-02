@@ -363,7 +363,7 @@ def canaan_patriarchs():
 <ellipse cx="635" cy="128" rx="22" ry="28" fill="#2563eb" opacity=".82"/>
 <text x="695" y="132" fill="#93c5fd" font-size="12.5">基尼烈湖</text>
 <path d="M635,156 C630,210 640,255 632,295" fill="none" stroke="#60a5fa" stroke-width="5"/>
-<text x="668" y="232" fill="#93c5fd" font-size="13">约旦河谷</text>
+<text x="656" y="270" fill="#93c5fd" font-size="13">约旦河谷</text>
 <ellipse cx="632" cy="355" rx="26" ry="56" fill="#1d4ed8" opacity=".88"/>
 <text x="632" y="359" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="700">盐海</text>
 <text x="725" y="380" fill="#fca5a5" font-size="12.5">所多玛·蛾摩拉平原（创13、19）</text>
@@ -379,7 +379,7 @@ def canaan_patriarchs():
   <circle cx="418" cy="325" r="9" fill="#fb923c"/><text x="436" y="328" fill="#fed7aa">希伯仑 / 幔利（创13、18、23 麦比拉洞）</text>
   <circle cx="370" cy="388" r="8"/><text x="388" y="393" fill="#fff">别是巴（创21、26 盟誓之井）</text>
   <circle cx="278" cy="362" r="6" fill="#fb923c"/><text x="200" y="356" fill="#fdba74" font-size="13">基拉耳</text>
-  <circle cx="605" cy="220" r="6" fill="#a78bfa"/><text x="618" y="218" fill="#ddd6fe" font-size="13">雅博渡口（创32）</text>
+  <circle cx="605" cy="220" r="6" fill="#a78bfa"/><text x="618" y="210" fill="#ddd6fe" font-size="13">雅博渡口（创32）</text>
 </g>
 <!-- Info Card -->
 <rect x="775" y="95" width="275" height="225" rx="14" fill="rgba(15,23,42,.72)" stroke="rgba(245,196,81,.45)"/>
@@ -411,8 +411,8 @@ def exodus_main():
 <path d="M110,130 L215,140 L315,175 L405,215 L475,260 L545,305 L640,245" fill="none" stroke="#f5c451" stroke-width="5" stroke-dasharray="10 6" class="rt"/>
 <!-- Stations -->
 <g font-size="13.5" font-weight="800">
-  <circle cx="110" cy="130" r="9" fill="#f87171"/><text x="110" y="108" text-anchor="middle" fill="#fecaca">① 兰塞 / 歌珊</text><text x="110" y="160" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="400">逾越节起行（出12）</text>
-  <circle cx="215" cy="140" r="8" fill="#fb923c"/><text x="215" y="118" text-anchor="middle" fill="#fed7aa">② 疏割·以倘</text><text x="215" y="170" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="400">云柱火柱（出13:21）</text>
+  <circle cx="110" cy="130" r="9" fill="#f87171"/><text x="108" y="106" text-anchor="middle" fill="#fecaca">① 兰塞 / 歌珊</text><text x="102" y="156" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="400">逾越节起行（出12）</text>
+  <circle cx="215" cy="140" r="8" fill="#fb923c"/><text x="220" y="116" text-anchor="middle" fill="#fed7aa">② 疏割·以倘</text><text x="234" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="400">云柱火柱（出13:21）</text>
   <circle cx="315" cy="175" r="9" fill="#38bdf8"/><text x="345" y="158" fill="#bae6fd">③ 过红海（出14–15）</text>
   <circle cx="405" cy="215" r="8" fill="#2dd4bf"/><text x="425" y="206" fill="#99f6e4">④ 玛拉（出15 苦水变甜）</text>
   <circle cx="475" cy="260" r="8" fill="#4ade80"/><text x="495" y="254" fill="#bbf7d0">⑤ 以琳 → 汛的旷野（出16 吗哪）</text>

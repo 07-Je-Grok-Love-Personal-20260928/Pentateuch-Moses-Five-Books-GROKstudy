@@ -142,17 +142,21 @@ function syncReadAidsUI(){
   const lh=(()=>{try{const v=LS.getItem('p5-lh');return /^(1\.65|1\.85|2\.08)$/.test(v||'')?v:'1.85';}catch(_){return '1.85';}})();
   const wm=(()=>{try{const v=LS.getItem('p5-warm');return /^(0|1|2)$/.test(v||'')?v:'0';}catch(_){return '0';}})();
   const fc=(()=>{try{return LS.getItem('p5-focus')==='1'?'1':'0';}catch(_){return '0';}})();
+  const ms=(()=>{try{return LS.getItem('p5-measure')==='focus'?'focus':'wide';}catch(_){return 'wide';}})();
   H.style.setProperty('--fs',(17*(+fsc)/100).toFixed(2)+'px');
   H.style.setProperty('--lh',lh);
-  H.dataset.warm=wm;
+  if(wm==='0')delete H.dataset.warm;else H.dataset.warm=wm;
   if(fc==='1')H.dataset.focus='on';else delete H.dataset.focus;
+  if(ms==='focus')H.dataset.measure='focus';else delete H.dataset.measure;
   if(!tpop)return;
   tpop.querySelectorAll('button[data-fscale]').forEach(b=>b.classList.toggle('on',b.dataset.fscale===fsc));
   tpop.querySelectorAll('button[data-lh]').forEach(b=>b.classList.toggle('on',b.dataset.lh===lh));
   tpop.querySelectorAll('button[data-warm]').forEach(b=>b.classList.toggle('on',b.dataset.warm===wm));
   tpop.querySelectorAll('button[data-focus]').forEach(b=>b.classList.toggle('on',b.dataset.focus===fc));
+  tpop.querySelectorAll('button[data-measure]').forEach(b=>b.classList.toggle('on',b.dataset.measure===ms));
 }
 syncReadAidsUI();
+(function(){if(!tpop)return;try{const tn=LS.getItem('p5-tptab');if(/^(theme|mark|bible|aids)$/.test(tn||'')){tpop.querySelectorAll('button[data-tptab]').forEach(b=>{const on=b.dataset.tptab===tn;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});tpop.querySelectorAll('.tp-pane').forEach(p=>p.classList.toggle('on',p.dataset.tppane===tn));}}catch(_){}})();
 d.addEventListener('click',e=>{
   if(H.dataset.focus!=='on')return;
   const blk=e.target.closest('main p, main li, main .ch-card, main .card, main .cq, main blockquote');
@@ -269,10 +273,20 @@ tpop&&tpop.addEventListener('click',e=>{
   if(lhBtn){try{LS.setItem('p5-lh',lhBtn.dataset.lh)}catch(_){}syncReadAidsUI();showToast('↕️ 行距已调整');return;}
   const wmBtn=e.target.closest('button[data-warm]');
   if(wmBtn){try{LS.setItem('p5-warm',wmBtn.dataset.warm)}catch(_){}syncReadAidsUI();showToast('🕯️ 护眼暖光：'+wmBtn.textContent);return;}
+  const tabBtn=e.target.closest('button[data-tptab]');
+  if(tabBtn&&tpop){
+    const tn=tabBtn.dataset.tptab;
+    tpop.querySelectorAll('button[data-tptab]').forEach(b=>{const on=b.dataset.tptab===tn;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+    tpop.querySelectorAll('.tp-pane').forEach(p=>p.classList.toggle('on',p.dataset.tppane===tn));
+    try{LS.setItem('p5-tptab',tn);}catch(_){}
+    return;
+  }
+  const msBtn=e.target.closest('button[data-measure]');
+  if(msBtn){try{LS.setItem('p5-measure',msBtn.dataset.measure)}catch(_){}syncReadAidsUI();showToast(msBtn.dataset.measure==='focus'?'📐 阅读版宽：适中聚拢':'📐 阅读版宽：100% 全宽');return;}
   const fcBtn=e.target.closest('button[data-focus]');
   if(fcBtn){try{LS.setItem('p5-focus',fcBtn.dataset.focus)}catch(_){}syncReadAidsUI();showToast(fcBtn.dataset.focus==='1'?'🎯 已开启专注聚焦模式':'🎯 已关闭专注聚焦');return;}
   if(e.target.closest('#resetAllBtn')){
-    try{['pt_theme','p5-mks','p5-mpal','p5-fscale','p5-lh','p5-warm','p5-focus','pt_bible_src','pt_autohide','p5-fs'].forEach(k=>LS.removeItem(k));}catch(_){}
+    try{['pt_theme','p5-mks','p5-mpal','p5-fscale','p5-lh','p5-warm','p5-focus','p5-measure','p5-tptab','pt_bible_src','pt_autohide','p5-fs'].forEach(k=>LS.removeItem(k));}catch(_){}
     H.dataset.theme='parchment';H.dataset.mks='pastel';H.dataset.mpal='reformed';
     autoHide=true;
     if(window.__verse&&window.__verse.setSource)window.__verse.setSource('rcuv-local');
