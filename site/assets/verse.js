@@ -23,10 +23,16 @@ var SOURCES={
   'rcuv-local':{id:'rcuv-local',label:'和合本修订版 2010 · 本地',short:'RCUV 2010 · 本地'},
   'fhl-rcuv':{id:'fhl-rcuv',label:'和合本修订版 2010 · 信望爱',short:'RCUV 2010 · 信望爱'},
   'fhl-cuv':{id:'fhl-cuv',label:'和合本 CUV · 信望爱',short:'和合本 · 信望爱'},
-  'bolls-cuv':{id:'bolls-cuv',label:'和合本 CUV · Bolls',short:'和合本 · Bolls'}
+  'bolls-cunps':{id:'bolls-cunps',label:'新标点和合本 CUNP · Bolls',short:'CUNP · Bolls'},
+  'fhl-ncv':{id:'fhl-ncv',label:'圣经新译本 NCV · 信望爱',short:'新译本 · 信望爱'},
+  'fhl-csb':{id:'fhl-csb',label:'中文标准译本 CSB · 信望爱',short:'标准译本 · 信望爱'}
 };
 function getSource(){
-  try{var s=localStorage.getItem('pt_bible_src');if(s&&SOURCES[s])return s}catch(e){}
+  try{
+    var s=localStorage.getItem('pt_bible_src');
+    if(s==='bolls-cuv')s='bolls-cunps';
+    if(s&&SOURCES[s])return s;
+  }catch(e){}
   return 'rcuv-local';
 }
 function setSource(id){
@@ -64,8 +70,9 @@ function loadRemoteChap(src,b,c){
   var key=src+':'+b+'.'+c;
   if(remoteCache[key])return remoteCache[key];
   var p;
-  if(src==='fhl-rcuv'||src==='fhl-cuv'){
-    var vcode=src==='fhl-rcuv'?'rcuv':'unv';
+  if(src==='fhl-rcuv'||src==='fhl-cuv'||src==='fhl-ncv'||src==='fhl-csb'){
+    var vmap={'fhl-rcuv':'rcuv','fhl-cuv':'unv','fhl-ncv':'ncv','fhl-csb':'csb'};
+    var vcode=vmap[src];
     var u='https://bible.fhl.net/json/qb.php?chineses='+encodeURIComponent(FHL[b]||b)+'&chap='+c+'&version='+vcode+'&gb=1';
     p=fetchTimeout(u,4500).then(function(j){
       if(!j||!j.record||!j.record.length)throw new Error('empty');
@@ -73,10 +80,10 @@ function loadRemoteChap(src,b,c){
       j.record.forEach(function(r){var s=String(r.sec);v[s]=cleanRemoteText(r.bible_text)});
       return{v:v,h:[],n:{},m:Object.keys(v).length,src:src};
     });
-  }else if(src==='bolls-cuv'){
+  }else if(src==='bolls-cunps'){
     var bid=BNUM[b];
     if(!bid)return Promise.reject(new Error('nobook'));
-    var u2='https://bolls.life/get-chapter/CUVS/'+bid+'/'+c+'/';
+    var u2='https://bolls.life/get-chapter/CUNPS/'+bid+'/'+c+'/';
     p=fetchTimeout(u2,4500).then(function(arr){
       if(!Array.isArray(arr)||!arr.length)throw new Error('empty');
       var v={};
@@ -104,7 +111,7 @@ function loadChap(b,c){
       return{ch:ch,used:'rcuv-local',fallback:false};
     });
   }
-  var chain=want==='fhl-cuv'?['fhl-cuv','bolls-cuv']:[want];
+  var chain=want==='fhl-cuv'?['fhl-cuv','bolls-cunps']:[want];
   function tryAt(i){
     if(i>=chain.length){
       return loadLocalBook(b).then(function(d){

@@ -259,7 +259,7 @@ def wrap_text(t, ctx):
 
 TAGRE = re.compile(r'(<!--.*?-->|<[^>]+>)', re.S)
 VOID = {'br','img','input','meta','link','hr','wbr','source','col','area'}
-SKIPT = {'a','svg','script','style','textarea','button','code','pre','title','sup','select','option','label','input','head','nav','aside','header','footer'}
+SKIPT = {'a','svg','script','style','textarea','button','code','pre','title','sup','select','option','label','input','head','nav','header','footer'}
 SKIPC = re.compile(r'class="[^"]*\b(mersvg|mer|vv|toc|crumb|pnx|fab|tpanel|chips|navtab|vr|leg|legend-em|nleg|livebox|yt|creed|tilesel)\b')
 
 def wrap(h):

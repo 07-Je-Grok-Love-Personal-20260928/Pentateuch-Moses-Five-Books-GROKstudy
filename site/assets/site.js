@@ -1,5 +1,5 @@
 (()=>{const d=document,b=d.body,H=d.documentElement,LS=localStorage;
-const VALID_TH=/^(parchment|light|forest|sumi|celadon|blossom|dark|grape|ocean|pine|walnut|hc)$/;const th=LS.getItem('pt_theme');H.dataset.theme=VALID_TH.test(th||'')?th:'parchment';
+const VALID_TH=/^(parchment|light|ivory|forest|sumi|celadon|blossom|linen|dark|grape|ocean|pine|walnut|slate|obsidian|hc)$/;const th=LS.getItem('pt_theme');H.dataset.theme=VALID_TH.test(th||'')?th:'parchment';
 const fs=LS.getItem('p5-fs');if(fs)H.style.setProperty('--fs',fs+'px');
 const wide=()=>innerWidth>1024;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,7 +76,7 @@ ngs.forEach(g=>{
   });
 });
 
-const THEME_BG={parchment:'#f5ecd8',light:'#f6f3ec',forest:'#e9f5ee',sumi:'#f3f1eb',celadon:'#edf4f5',blossom:'#faf1f3',dark:'#070b1a',grape:'#140c22',ocean:'#071926',pine:'#0b1915',walnut:'#1a130e',hc:'#090908'};
+const THEME_BG={parchment:'#f5ecd8',light:'#f6f3ec',ivory:'#fbf8f1',forest:'#e9f5ee',sumi:'#f3f1eb',celadon:'#edf4f5',blossom:'#faf1f3',linen:'#f0eee9',dark:'#070b1a',grape:'#140c22',ocean:'#071926',pine:'#0b1915',walnut:'#1a130e',slate:'#121822',obsidian:'#0e0d0b',hc:'#090908'};
 function syncThemeUI(){
   const cur=H.dataset.theme||'parchment';
   tpop&&tpop.querySelectorAll('button[data-theme]').forEach(btn=>btn.classList.toggle('on',btn.dataset.theme===cur));
@@ -98,8 +98,10 @@ themeBtn&&themeBtn.addEventListener('click',e=>{
   }
 });
 
-const MK_LIST=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','off'];
-const MK_NAME={pastel:'🌸 清雅荧光',ink:'🖋️ 神学彩墨',pill:'💊 结构胶囊',editorial:'📰 双色底纹',pen:'✏️ 手账划线',typo:'🔠 层级缩放',morandi:'🎨 日系莫兰迪',flash:'⚡ 高对比速背',rubric:'📜 古卷朱批',glow:'✨ 极简微光',off:'🧽 纯净无标'};
+const MK_LIST=['pastel','ink','pill','editorial','pen','typo','flash','rubric','pulpit','card','line','glow','off'];
+const MK_NAME={pastel:'🌸 清雅水彩',ink:'🖋️ 彩色钢笔',pill:'💊 结构胶囊',editorial:'📰 双色底纹',pen:'✏️ 手账划线',typo:'🔠 层级缩放',flash:'⚡ 闪记层次',rubric:'📜 古典朱批',pulpit:'🏛️ 讲台大纲',card:'🏷️ 彩虹标签',line:'📏 线条秩序',glow:'✨ 柔雾微光',off:'🧽 纯净无标'};
+const MPAL_LIST=['reformed','forest','warm','jewel','morandi','celadon','ocean','blossom','autumn','royal','inkmono','vivid'];
+const MPAL_NAME={reformed:'📜 经典书卷',forest:'🌿 清新森系',warm:'☀️ 暖阳琥珀',jewel:'💎 宝石典雅',morandi:'🎨 莫兰迪雅色',celadon:'🏺 宋瓷青釉',ocean:'🌊 深海蔚蓝',blossom:'🌸 晚霞樱红',autumn:'🍁 秋叶枫金',royal:'👑 皇室紫金',inkmono:'🖋️ 极简雅墨',vivid:'⚡ 鲜明速背'};
 let toastTimer=0;
 function showToast(msg){
   const el=d.getElementById('toast');if(!el)return;
@@ -120,10 +122,49 @@ function setMks(m,say){
   if(say)showToast('🖍️ 语义标记：'+MK_NAME[m]);
 }
 syncMksUI();
+/* ===== v10: 12 套独立标记配色 + 阅读辅助（字号/行距/护眼暖光/专注聚焦/恢复默认） ===== */
+function syncMpalUI(){
+  const cur=MPAL_LIST.includes(H.dataset.mpal)?H.dataset.mpal:'reformed';
+  H.dataset.mpal=cur;
+  tpop&&tpop.querySelectorAll('button[data-mpal]').forEach(btn=>btn.classList.toggle('on',btn.dataset.mpal===cur));
+}
+function setMpal(p,say){
+  if(!MPAL_LIST.includes(p))p='reformed';
+  H.dataset.mpal=p;
+  try{LS.setItem('p5-mpal',p)}catch(_){}
+  syncMpalUI();
+  if(say)showToast('🌈 标记配色：'+MPAL_NAME[p]);
+}
+syncMpalUI();
+
+function syncReadAidsUI(){
+  const fsc=(()=>{try{const v=LS.getItem('p5-fscale');return /^(92|100|110|120)$/.test(v||'')?v:'100';}catch(_){return '100';}})();
+  const lh=(()=>{try{const v=LS.getItem('p5-lh');return /^(1\.65|1\.85|2\.08)$/.test(v||'')?v:'1.85';}catch(_){return '1.85';}})();
+  const wm=(()=>{try{const v=LS.getItem('p5-warm');return /^(0|1|2)$/.test(v||'')?v:'0';}catch(_){return '0';}})();
+  const fc=(()=>{try{return LS.getItem('p5-focus')==='1'?'1':'0';}catch(_){return '0';}})();
+  H.style.setProperty('--fs',(17*(+fsc)/100).toFixed(2)+'px');
+  H.style.setProperty('--lh',lh);
+  H.dataset.warm=wm;
+  if(fc==='1')H.dataset.focus='on';else delete H.dataset.focus;
+  if(!tpop)return;
+  tpop.querySelectorAll('button[data-fscale]').forEach(b=>b.classList.toggle('on',b.dataset.fscale===fsc));
+  tpop.querySelectorAll('button[data-lh]').forEach(b=>b.classList.toggle('on',b.dataset.lh===lh));
+  tpop.querySelectorAll('button[data-warm]').forEach(b=>b.classList.toggle('on',b.dataset.warm===wm));
+  tpop.querySelectorAll('button[data-focus]').forEach(b=>b.classList.toggle('on',b.dataset.focus===fc));
+}
+syncReadAidsUI();
+d.addEventListener('click',e=>{
+  if(H.dataset.focus!=='on')return;
+  const blk=e.target.closest('main p, main li, main .ch-card, main .card, main .cq, main blockquote');
+  if(!blk)return;
+  d.querySelectorAll('.focus-hit').forEach(el=>el.classList.remove('focus-hit'));
+  blk.classList.add('focus-hit');
+});
+
 /* ===== v9: 圣经来源切换 + 顶部导航自动隐藏 + 快捷功能统一收纳进 #tpop ===== */
-const BSRC_NAME={'rcuv-local':'和合本修订版 2010 · 本地','fhl-rcuv':'和合本修订版 2010 · 信望爱','fhl-cuv':'和合本 CUV · 信望爱','bolls-cuv':'和合本 CUV · Bolls'};
+const BSRC_NAME={'rcuv-local':'和合本修订版 2010 · 本地','fhl-rcuv':'和合本修订版 2010 · 信望爱','fhl-cuv':'和合本 CUV · 信望爱','bolls-cunps':'新标点和合本 CUNP · Bolls','fhl-ncv':'圣经新译本 NCV · 信望爱','fhl-csb':'中文标准译本 CSB · 信望爱'};
 function getBibleSrc(){
-  try{const s=LS.getItem('pt_bible_src');if(s&&BSRC_NAME[s])return s;}catch(_){}
+  try{let s=LS.getItem('pt_bible_src');if(s==='bolls-cuv')s='bolls-cunps';if(s&&BSRC_NAME[s])return s;}catch(_){}
   return 'rcuv-local';
 }
 function syncBibleSrcUI(){
@@ -218,13 +259,33 @@ tpop&&tpop.addEventListener('click',e=>{
     H.dataset.theme=thBtn.dataset.theme;
     try{LS.setItem('pt_theme',thBtn.dataset.theme)}catch(_){}
     syncThemeUI();
-    closeMenus();
+    showToast('🎨 主题：'+thBtn.getAttribute('aria-label'));
     return;
   }
+  if(e.target.closest('[data-tpop-close]')){closeMenus();return;}
+  const fscBtn=e.target.closest('button[data-fscale]');
+  if(fscBtn){try{LS.setItem('p5-fscale',fscBtn.dataset.fscale)}catch(_){}syncReadAidsUI();showToast('🔤 字号已调整');return;}
+  const lhBtn=e.target.closest('button[data-lh]');
+  if(lhBtn){try{LS.setItem('p5-lh',lhBtn.dataset.lh)}catch(_){}syncReadAidsUI();showToast('↕️ 行距已调整');return;}
+  const wmBtn=e.target.closest('button[data-warm]');
+  if(wmBtn){try{LS.setItem('p5-warm',wmBtn.dataset.warm)}catch(_){}syncReadAidsUI();showToast('🕯️ 护眼暖光：'+wmBtn.textContent);return;}
+  const fcBtn=e.target.closest('button[data-focus]');
+  if(fcBtn){try{LS.setItem('p5-focus',fcBtn.dataset.focus)}catch(_){}syncReadAidsUI();showToast(fcBtn.dataset.focus==='1'?'🎯 已开启专注聚焦模式':'🎯 已关闭专注聚焦');return;}
+  if(e.target.closest('#resetAllBtn')){
+    try{['pt_theme','p5-mks','p5-mpal','p5-fscale','p5-lh','p5-warm','p5-focus','pt_bible_src','pt_autohide','p5-fs'].forEach(k=>LS.removeItem(k));}catch(_){}
+    H.dataset.theme='parchment';H.dataset.mks='pastel';H.dataset.mpal='reformed';
+    autoHide=true;
+    if(window.__verse&&window.__verse.setSource)window.__verse.setSource('rcuv-local');
+    syncThemeUI();syncMksUI();syncMpalUI();syncBibleSrcUI();syncAutoHideUI();syncReadAidsUI();
+    showToast('↺ 已恢复默认设置（羊皮纸）');
+    return;
+  }
+  const mpBtn=e.target.closest('button[data-mpal]');
+  if(mpBtn){setMpal(mpBtn.dataset.mpal,true);return;}
   const mkBtn=e.target.closest('button[data-mks]');
   if(mkBtn){
     setMks(mkBtn.dataset.mks,true);
-    closeMenus();
+    return;
   }
 });
 d.addEventListener('click',()=>closeMenus());

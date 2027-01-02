@@ -17,7 +17,7 @@ html{scroll-padding-top:calc(var(--topv) + 14px)}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 14px);-webkit-text-size-adjust:100%}
-body{margin:0;font:400 var(--fs)/1.85 var(--sans);color:var(--fg);background:var(--bg0);overflow-x:clip;min-height:100vh}
+body{margin:0;font:400 var(--fs)/var(--lh,1.85) var(--sans);color:var(--fg);background:var(--bg0);overflow-x:clip;min-height:100vh}
 body:before{content:"";position:fixed;inset:-20vmax;z-index:-2;background:
 radial-gradient(40vmax 30vmax at 15% 10%,rgba(124,58,237,.35),transparent 60%),
 radial-gradient(35vmax 30vmax at 85% 15%,rgba(14,165,233,.28),transparent 60%),
@@ -1027,3 +1027,214 @@ html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-them
 html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) #tpop,
 html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .ndd{box-shadow:0 16px 40px rgba(45,32,16,.20)}
 html:is([data-theme=hc],[data-theme=pine],[data-theme=walnut]) body:before{opacity:.22}
+
+
+/* =====================================================================
+   v10.0.0: 16 套精致主题 + 12 套标记系统 × 12 套独立标记配色（144 组合）
+            + 阅读辅助（字号/行距/护眼暖光/专注聚焦/重置）+ 零折行撕裂
+   ===================================================================== */
+
+/* 1. 新增 4 套主题（共 16 套：8 浅色纸感 + 8 深色夜读） */
+html[data-theme=ivory]{--bg0:#fbf8f1;--bg1:#f2ece0;--fg:#251e16;--fg2:#44392c;--mut:#675a4a;--line:rgba(95,70,38,.15);--glass:rgba(255,253,248,.88);--glass2:rgba(250,246,238,.82);
+--gold:#7c5329;--rose:#a82a4c;--vio:#5b3ba8;--teal:#0d6a70;--grn:#1d6b3c;--sky:#135c91;--amb:#8f5812;--ora:#b04512;--pink:#9c2c60;--red:#ad2424}
+html[data-theme=linen]{--bg0:#f0eee9;--bg1:#e5e1d8;--fg:#23201b;--fg2:#3f3a32;--mut:#5e574c;--line:rgba(68,60,48,.16);--glass:rgba(249,248,244,.86);--glass2:rgba(242,239,232,.80);
+--gold:#6e5233;--rose:#a32e4f;--vio:#56409c;--teal:#13666c;--grn:#25663e;--sky:#1a5a8a;--amb:#825318;--ora:#a44618;--pink:#913262;--red:#a32828}
+html[data-theme=slate]{--bg0:#121822;--bg1:#1a2332;--fg:#e6edf7;--fg2:#c2d0e4;--mut:#8fa2be;--line:rgba(148,184,230,.18);--glass:rgba(26,35,50,.76);--glass2:rgba(34,46,66,.66);
+--gold:#f0c259;--rose:#fb7185;--vio:#b8a1ff;--teal:#38d9c8;--grn:#5ee08e;--sky:#7dd3fc;--amb:#fbbf24;--ora:#fb923c;--pink:#f472b6;--red:#f87171}
+html[data-theme=obsidian]{--bg0:#0e0d0b;--bg1:#181612;--fg:#f3ece0;--fg2:#d4c8b4;--mut:#a69882;--line:rgba(230,184,92,.20);--glass:rgba(25,22,18,.82);--glass2:rgba(34,30,24,.72);
+--gold:#e6b85c;--rose:#f47286;--vio:#c4a8ff;--teal:#4ad6c4;--grn:#66d98a;--sky:#7cc0fa;--amb:#f0be59;--ora:#f09654;--pink:#eb84b8;--red:#f07070}
+
+/* 8 套浅色纸感主题统一高对比与阴影配平 */
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) body:before{opacity:.36}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .clouds{opacity:.32}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .top{background:color-mix(in srgb,var(--bg0) 92%,transparent);border-bottom-color:var(--line)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .toc{background:color-mix(in srgb,var(--bg0) 95%,transparent)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .vpop,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) #tpop,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=ivory],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom],[data-theme=linen]) .ndd{box-shadow:0 16px 40px rgba(45,32,16,.20)}
+html:is([data-theme=slate],[data-theme=obsidian]) body:before{opacity:.26}
+
+/* 2. #tpop 面板升级：顶部标题栏 + 阅读辅助 + 12 套标记配色 */
+#tpop{width:min(368px,calc(100vw - 16px));max-height:min(84vh,calc(100dvh - 64px))}
+.tp-top{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.tp-top b{font-size:13.5px;color:var(--fg);letter-spacing:.02em}
+.tp-x{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg2);cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.tp-x:hover{border-color:var(--gold);color:var(--gold)}
+
+.ra-box{display:flex;flex-direction:column;gap:6px}
+.ra-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--fg2)}
+.ra-row>span{font-weight:700;white-space:nowrap}
+.ra-seg{display:inline-flex;gap:3px;background:color-mix(in srgb,var(--fg) 6%,transparent);padding:2px;border-radius:9px;border:1px solid var(--line)}
+.ra-seg button{border:0;background:transparent;color:var(--fg2);font:600 11.5px var(--sans);padding:4px 8px;border-radius:7px;cursor:pointer;transition:background-color .14s,color .14s;white-space:nowrap}
+.ra-seg button:hover{color:var(--fg)}
+.ra-seg button.on{background:var(--gold);color:#fff;font-weight:800}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc]) .ra-seg button.on{color:#111}
+.ra-foot{display:flex;justify-content:flex-end;padding-top:2px}
+#tpop .ra-rst{width:auto;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;white-space:nowrap;border:1px solid var(--line);background:color-mix(in srgb,var(--glass2) 86%,transparent);color:var(--fg2);font:600 11.5px var(--sans);padding:5px 12px;border-radius:8px;cursor:pointer;transition:border-color .14s,color .14s}
+#tpop .tp-x{width:28px;min-width:28px;height:28px;padding:0;display:inline-flex;flex-direction:row;align-items:center;justify-content:center}
+#tpop .ra-seg button{width:auto;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;white-space:nowrap}
+.ra-rst:hover{border-color:var(--gold);color:var(--gold)}
+
+/* 护眼暖光无遮挡滤镜层 */
+.warm-veil{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:0;transition:opacity .25s ease;background:rgba(255,176,66,.16);mix-blend-mode:multiply}
+html[data-warm="1"] .warm-veil{opacity:.55}
+html[data-warm="2"] .warm-veil{opacity:1;background:rgba(245,158,42,.24)}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc]) .warm-veil{mix-blend-mode:screen;background:rgba(255,180,70,.08)}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-warm="2"] .warm-veil{background:rgba(255,165,55,.14)}
+
+/* 专注聚焦模式 */
+html[data-focus=on] main p,
+html[data-focus=on] main li,
+html[data-focus=on] main .ch-card,
+html[data-focus=on] main .card,
+html[data-focus=on] main .cq{opacity:.42;transition:opacity .18s ease,box-shadow .18s ease}
+html[data-focus=on] main p:hover,
+html[data-focus=on] main li:hover,
+html[data-focus=on] main .ch-card:hover,
+html[data-focus=on] main .card:hover,
+html[data-focus=on] main .cq:hover,
+html[data-focus=on] main .focus-hit,
+html[data-focus=on] main .focus-hit p,
+html[data-focus=on] main .focus-hit li{opacity:1}
+html[data-focus=on] main .focus-hit{box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent);border-radius:10px}
+
+/* 12 套标记配色按钮网格 */
+.mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.mp-btn{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--glass2) 86%,transparent);color:var(--fg);font:600 11.5px var(--sans);cursor:pointer;text-align:left;transition:border-color .14s,transform .14s}
+.mp-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.mp-btn.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--glass2))}
+.mp-btn b{font-weight:700;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-dots{display:inline-flex;gap:2px;flex-shrink:0}
+.mp-dots i{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* 3. 12 套独立标记配色（--mk-core / --mk-cov / --mk-logic / --mk-struct / --mk-warn / --mk-grat） */
+/* 浅色主题默认高对比深度色 */
+html[data-mpal=reformed]{--mk-core:#9a5508;--mk-cov:#15599e;--mk-logic:#0b6e78;--mk-struct:#5f35b5;--mk-warn:#b32048;--mk-grat:#176b37;--mk-on:#fff}
+html[data-mpal=forest]{--mk-core:#156e3d;--mk-cov:#0b6e66;--mk-logic:#3d6112;--mk-struct:#0c5f8f;--mk-warn:#a8332a;--mk-grat:#1f7a52;--mk-on:#fff}
+html[data-mpal=warm]{--mk-core:#a84906;--mk-cov:#b5380c;--mk-logic:#8c5a06;--mk-struct:#9e1f56;--mk-warn:#b51f1f;--mk-grat:#5c6b10;--mk-on:#fff}
+html[data-mpal=jewel]{--mk-core:#6f1eb8;--mk-cov:#1a47b8;--mk-logic:#0c6e68;--mk-struct:#a81c4c;--mk-warn:#b51b1b;--mk-grat:#146e48;--mk-on:#fff}
+html[data-mpal=morandi]{--mk-core:#7a5e3d;--mk-cov:#466278;--mk-logic:#48695f;--mk-struct:#6a5678;--mk-warn:#8f4a54;--mk-grat:#526e4a;--mk-on:#fff}
+html[data-mpal=celadon]{--mk-core:#15626e;--mk-cov:#245a8a;--mk-logic:#2e6b4f;--mk-struct:#784c32;--mk-warn:#9e3844;--mk-grat:#1f6e5c;--mk-on:#fff}
+html[data-mpal=ocean]{--mk-core:#065a8f;--mk-cov:#0a7068;--mk-logic:#3830a8;--mk-struct:#046c9e;--mk-warn:#a62c52;--mk-grat:#146e5a;--mk-on:#fff}
+html[data-mpal=blossom]{--mk-core:#a81552;--mk-cov:#7c28bd;--mk-logic:#b03a0c;--mk-struct:#0b6b64;--mk-warn:#b81d2c;--mk-grat:#2b6e3c;--mk-on:#fff}
+html[data-mpal=autumn]{--mk-core:#a81d1d;--mk-cov:#9e4908;--mk-logic:#446b0c;--mk-struct:#7a380c;--mk-warn:#991b3b;--mk-grat:#2d6636;--mk-on:#fff}
+html[data-mpal=royal]{--mk-core:#5e22bd;--mk-cov:#8c5806;--mk-logic:#1b3a9c;--mk-struct:#8f1546;--mk-warn:#ad1c2c;--mk-grat:#16664b;--mk-on:#fff}
+html[data-mpal=inkmono]{--mk-core:#1e293b;--mk-cov:#334155;--mk-logic:#475569;--mk-struct:#27272a;--mk-warn:#7f1d1d;--mk-grat:#365314;--mk-on:#fff}
+html[data-mpal=vivid]{--mk-core:#c25900;--mk-cov:#1d4ed8;--mk-logic:#047857;--mk-struct:#7c3aed;--mk-warn:#dc2626;--mk-grat:#0d9488;--mk-on:#fff}
+
+/* 8 套深色夜读主题自动提亮 12 套标记配色，确保 WCAG AA/AAA 对比度 */
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=reformed]{--mk-core:#f5c451;--mk-cov:#60a5fa;--mk-logic:#2dd4bf;--mk-struct:#b794ff;--mk-warn:#ff7597;--mk-grat:#4ade80;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=forest]{--mk-core:#5ce096;--mk-cov:#38dec8;--mk-logic:#a3e635;--mk-struct:#67c8ff;--mk-warn:#fb8c7a;--mk-grat:#6ee7b7;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=warm]{--mk-core:#fbbf24;--mk-cov:#fb923c;--mk-logic:#fde047;--mk-struct:#f472b6;--mk-warn:#f87171;--mk-grat:#bef264;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=jewel]{--mk-core:#d8b4fe;--mk-cov:#7ab4ff;--mk-logic:#5eead4;--mk-struct:#fb7196;--mk-warn:#ff7a7a;--mk-grat:#6ee7b7;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=morandi]{--mk-core:#e0c3a0;--mk-cov:#a3c4dc;--mk-logic:#9cc9ba;--mk-struct:#c5b3d6;--mk-warn:#e0a3ac;--mk-grat:#b0cf9f;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=celadon]{--mk-core:#67d8e6;--mk-cov:#7cb8f0;--mk-logic:#78d9a8;--mk-struct:#e0b08a;--mk-warn:#f0909c;--mk-grat:#63dbb8;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=ocean]{--mk-core:#5cc8ff;--mk-cov:#2dd4bf;--mk-logic:#a5b4fc;--mk-struct:#7dd3fc;--mk-warn:#fb7185;--mk-grat:#5eead4;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=blossom]{--mk-core:#ff85b3;--mk-cov:#d8b4fe;--mk-logic:#fdba74;--mk-struct:#5eead4;--mk-warn:#ff7a8a;--mk-grat:#86efac;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=autumn]{--mk-core:#f87171;--mk-cov:#fbbf24;--mk-logic:#a3e635;--mk-struct:#fb923c;--mk-warn:#fb7185;--mk-grat:#86efac;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=royal]{--mk-core:#c4b5fd;--mk-cov:#fcd34d;--mk-logic:#93c5fd;--mk-struct:#f9a8d4;--mk-warn:#fca5a5;--mk-grat:#6ee7b7;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=inkmono]{--mk-core:#f1f5f9;--mk-cov:#cbd5e1;--mk-logic:#94a3b8;--mk-struct:#e2e8f0;--mk-warn:#fca5a5;--mk-grat:#bef264;--mk-on:#111}
+html:is([data-theme=dark],[data-theme=grape],[data-theme=ocean],[data-theme=pine],[data-theme=walnut],[data-theme=slate],[data-theme=obsidian],[data-theme=hc])[data-mpal=vivid]{--mk-core:#ffc107;--mk-cov:#60a5fa;--mk-logic:#34d399;--mk-struct:#c084fc;--mk-warn:#ff6b6b;--mk-grat:#2dd4bf;--mk-on:#111}
+
+/* 4. 全部内联标记防折行撕裂（box-decoration-break: clone） */
+.mk,main mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* 5. 12 套差异化标记系统 × 12 套独立配色（全部消费 --mk-* 变量） */
+/* 5.1 pastel — 清雅水彩 */
+html[data-mks=pastel] .mk-core,html[data-mks=pastel] mark.g,html[data-mks=pastel] mark.mk.core{background:color-mix(in srgb,var(--mk-core) 16%,transparent);color:var(--mk-core);font-weight:700;padding:.04em .30em;border-radius:6px;border:0}
+html[data-mks=pastel] .mk-cov,html[data-mks=pastel] mark.v,html[data-mks=pastel] mark.mk.ch{background:color-mix(in srgb,var(--mk-cov) 14%,transparent);color:var(--mk-cov);font-weight:600;padding:.03em .26em;border-radius:6px;border:0}
+html[data-mks=pastel] .mk-logic{background:color-mix(in srgb,var(--mk-logic) 12%,transparent);color:var(--mk-logic);font-weight:600;padding:.02em .22em;border-radius:5px}
+html[data-mks=pastel] .mk-struct,html[data-mks=pastel] mark.b,html[data-mks=pastel] mark.mk.bg{background:color-mix(in srgb,var(--mk-struct) 13%,transparent);color:var(--mk-struct);font-weight:600;padding:.03em .26em;border-radius:6px;border:0}
+html[data-mks=pastel] .mk-warn,html[data-mks=pastel] mark.r,html[data-mks=pastel] mark.mk.hard{background:color-mix(in srgb,var(--mk-warn) 14%,transparent);color:var(--mk-warn);font-weight:600;padding:.03em .26em;border-radius:6px;border:0}
+html[data-mks=pastel] .mk-grat,html[data-mks=pastel] mark.t,html[data-mks=pastel] mark.mk.app{background:color-mix(in srgb,var(--mk-grat) 14%,transparent);color:var(--mk-grat);font-weight:600;padding:.03em .26em;border-radius:6px;border:0}
+
+/* 5.2 ink — 彩色钢笔 */
+html[data-mks=ink] .mk-core,html[data-mks=ink] mark.g,html[data-mks=ink] mark.mk.core{background:none;color:var(--mk-core);font-weight:800;border:0;border-bottom:2px solid var(--mk-core);padding:0 .06em;border-radius:0}
+html[data-mks=ink] .mk-cov,html[data-mks=ink] mark.v,html[data-mks=ink] mark.mk.ch{background:none;color:var(--mk-cov);font-weight:700;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--mk-cov) 70%,transparent);padding:0 .04em;border-radius:0}
+html[data-mks=ink] .mk-logic{background:none;color:var(--mk-logic);font-weight:700;border-bottom:1px dotted var(--mk-logic)}
+html[data-mks=ink] .mk-struct,html[data-mks=ink] mark.b,html[data-mks=ink] mark.mk.bg{background:none;color:var(--mk-struct);font-weight:700;border:0;border-bottom:1.5px dashed var(--mk-struct);padding:0 .04em;border-radius:0}
+html[data-mks=ink] .mk-warn,html[data-mks=ink] mark.r,html[data-mks=ink] mark.mk.hard{background:none;color:var(--mk-warn);font-weight:700;border:0;border-bottom:1.5px solid var(--mk-warn);padding:0 .04em;border-radius:0}
+html[data-mks=ink] .mk-grat,html[data-mks=ink] mark.t,html[data-mks=ink] mark.mk.app{background:none;color:var(--mk-grat);font-weight:700;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--mk-grat) 70%,transparent);padding:0 .04em;border-radius:0}
+
+/* 5.3 pill — 结构胶囊 */
+html[data-mks=pill] .mk-core,html[data-mks=pill] mark.g,html[data-mks=pill] mark.mk.core{background:color-mix(in srgb,var(--mk-core) 18%,transparent);color:var(--mk-core);font-weight:800;padding:.05em .42em;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-core) 45%,transparent)}
+html[data-mks=pill] .mk-cov,html[data-mks=pill] mark.v,html[data-mks=pill] mark.mk.ch{background:color-mix(in srgb,var(--mk-cov) 15%,transparent);color:var(--mk-cov);font-weight:700;padding:.04em .38em;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-cov) 38%,transparent)}
+html[data-mks=pill] .mk-logic{background:color-mix(in srgb,var(--mk-logic) 16%,transparent);color:var(--mk-logic);font-weight:700;font-size:.92em;padding:.03em .36em;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-logic) 36%,transparent)}
+html[data-mks=pill] .mk-struct,html[data-mks=pill] mark.b,html[data-mks=pill] mark.mk.bg{background:color-mix(in srgb,var(--mk-struct) 15%,transparent);color:var(--mk-struct);font-weight:700;font-size:.94em;padding:.03em .36em;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-struct) 38%,transparent)}
+html[data-mks=pill] .mk-warn,html[data-mks=pill] mark.r,html[data-mks=pill] mark.mk.hard{background:color-mix(in srgb,var(--mk-warn) 15%,transparent);color:var(--mk-warn);font-weight:700;padding:.04em .36em;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-warn) 40%,transparent)}
+html[data-mks=pill] .mk-grat,html[data-mks=pill] mark.t,html[data-mks=pill] mark.mk.app{background:color-mix(in srgb,var(--mk-grat) 15%,transparent);color:var(--mk-grat);font-weight:700;padding:.04em .36em;border-radius:999px;border:1px solid color-mix(in srgb,var(--mk-grat) 38%,transparent)}
+
+/* 5.4 editorial — 双色底纹 */
+html[data-mks=editorial] .mk-core,html[data-mks=editorial] mark.g,html[data-mks=editorial] mark.mk.core{background:color-mix(in srgb,var(--mk-core) 16%,transparent);color:var(--fg);font-weight:800;padding:.05em .34em;border:0;border-left:3px solid var(--mk-core);border-radius:3px}
+html[data-mks=editorial] .mk-cov,html[data-mks=editorial] mark.v,html[data-mks=editorial] mark.mk.ch{background:color-mix(in srgb,var(--mk-cov) 14%,transparent);color:var(--fg);font-weight:700;padding:.04em .30em;border:0;border-left:3px solid var(--mk-cov);border-radius:3px}
+html[data-mks=editorial] .mk-logic{background:color-mix(in srgb,var(--mk-logic) 12%,transparent);color:var(--mk-logic);font-weight:700;padding:.02em .22em;border-radius:3px}
+html[data-mks=editorial] .mk-struct,html[data-mks=editorial] mark.b,html[data-mks=editorial] mark.mk.bg{background:color-mix(in srgb,var(--mk-struct) 13%,transparent);color:var(--mk-struct);font-weight:700;padding:.04em .28em;border:0;border-left:2.5px solid var(--mk-struct);border-radius:3px}
+html[data-mks=editorial] .mk-warn,html[data-mks=editorial] mark.r,html[data-mks=editorial] mark.mk.hard{background:color-mix(in srgb,var(--mk-warn) 14%,transparent);color:var(--mk-warn);font-weight:700;padding:.04em .28em;border:0;border-left:2.5px solid var(--mk-warn);border-radius:3px}
+html[data-mks=editorial] .mk-grat,html[data-mks=editorial] mark.t,html[data-mks=editorial] mark.mk.app{background:color-mix(in srgb,var(--mk-grat) 14%,transparent);color:var(--mk-grat);font-weight:700;padding:.04em .28em;border:0;border-left:2.5px solid var(--mk-grat);border-radius:3px}
+
+/* 5.5 pen — 手账划线 */
+html[data-mks=pen] .mk-core,html[data-mks=pen] mark.g,html[data-mks=pen] mark.mk.core{background:none;color:var(--fg);font-weight:800;border:0;padding:0;text-decoration:underline double var(--mk-core) 2px;text-underline-offset:4px}
+html[data-mks=pen] .mk-cov,html[data-mks=pen] mark.v,html[data-mks=pen] mark.mk.ch{background:none;color:var(--mk-cov);font-weight:700;border:0;padding:0;text-decoration:underline solid var(--mk-cov) 2px;text-underline-offset:4px}
+html[data-mks=pen] .mk-logic{background:none;color:var(--mk-logic);font-weight:700;text-decoration:underline dashed var(--mk-logic) 1.5px;text-underline-offset:4px}
+html[data-mks=pen] .mk-struct,html[data-mks=pen] mark.b,html[data-mks=pen] mark.mk.bg{background:none;color:var(--mk-struct);font-weight:700;border:0;padding:0;text-decoration:underline dotted var(--mk-struct) 2px;text-underline-offset:4px}
+html[data-mks=pen] .mk-warn,html[data-mks=pen] mark.r,html[data-mks=pen] mark.mk.hard{background:none;color:var(--mk-warn);font-weight:700;border:0;padding:0;text-decoration:underline wavy var(--mk-warn) 1.5px;text-underline-offset:4px}
+html[data-mks=pen] .mk-grat,html[data-mks=pen] mark.t,html[data-mks=pen] mark.mk.app{background:none;color:var(--mk-grat);font-weight:700;border:0;padding:0;text-decoration:underline solid var(--mk-grat) 1.5px;text-underline-offset:4px}
+
+/* 5.6 typo — 层级缩放 */
+html[data-mks=typo] .mk-core,html[data-mks=typo] mark.g,html[data-mks=typo] mark.mk.core{background:none;color:var(--mk-core);font-weight:900;font-size:1.09em;letter-spacing:.02em;border:0;padding:0}
+html[data-mks=typo] .mk-cov,html[data-mks=typo] mark.v,html[data-mks=typo] mark.mk.ch{background:none;color:var(--mk-cov);font-weight:800;font-size:1.04em;border:0;padding:0}
+html[data-mks=typo] .mk-logic{background:none;color:var(--mk-logic);font-weight:700;font-size:.93em}
+html[data-mks=typo] .mk-struct,html[data-mks=typo] mark.b,html[data-mks=typo] mark.mk.bg{background:none;color:var(--mk-struct);font-weight:800;font-size:1.02em;border:0;padding:0}
+html[data-mks=typo] .mk-warn,html[data-mks=typo] mark.r,html[data-mks=typo] mark.mk.hard{background:none;color:var(--mk-warn);font-weight:800;font-size:1.03em;border:0;padding:0}
+html[data-mks=typo] .mk-grat,html[data-mks=typo] mark.t,html[data-mks=typo] mark.mk.app{background:none;color:var(--mk-grat);font-weight:700;font-size:1.02em;border:0;padding:0}
+
+/* 5.7 flash — 闪记层次 */
+html[data-mks=flash] .mk-core,html[data-mks=flash] mark.g,html[data-mks=flash] mark.mk.core{background:var(--mk-core);color:var(--mk-on);font-weight:900;font-size:1.03em;padding:.04em .32em;border:0;border-radius:6px}
+html[data-mks=flash] .mk-cov,html[data-mks=flash] mark.v,html[data-mks=flash] mark.mk.ch{background:color-mix(in srgb,var(--mk-cov) 24%,transparent);color:var(--fg);font-weight:800;padding:.04em .28em;border:0;border-radius:6px;border-bottom:2px solid var(--mk-cov)}
+html[data-mks=flash] .mk-logic{background:var(--mk-logic);color:var(--mk-on);font-weight:800;font-size:.92em;padding:.04em .32em;border-radius:5px}
+html[data-mks=flash] .mk-struct,html[data-mks=flash] mark.b,html[data-mks=flash] mark.mk.bg{background:var(--mk-struct);color:var(--mk-on);font-weight:800;font-size:.92em;padding:.04em .32em;border:0;border-radius:5px}
+html[data-mks=flash] .mk-warn,html[data-mks=flash] mark.r,html[data-mks=flash] mark.mk.hard{background:color-mix(in srgb,var(--mk-warn) 22%,transparent);color:var(--mk-warn);font-weight:800;padding:.04em .28em;border:0;border-radius:5px;border-bottom:2px solid var(--mk-warn)}
+html[data-mks=flash] .mk-grat,html[data-mks=flash] mark.t,html[data-mks=flash] mark.mk.app{background:color-mix(in srgb,var(--mk-grat) 22%,transparent);color:var(--mk-grat);font-weight:800;padding:.04em .28em;border:0;border-radius:5px}
+
+/* 5.8 rubric — 古典朱批 */
+html[data-mks=rubric] .mk-core,html[data-mks=rubric] mark.g,html[data-mks=rubric] mark.mk.core{background:none;color:var(--mk-warn);font-weight:800;font-family:var(--ser);font-size:1.05em;border:0;padding:0}
+html[data-mks=rubric] .mk-cov,html[data-mks=rubric] mark.v,html[data-mks=rubric] mark.mk.ch{background:none;color:var(--mk-cov);font-weight:700;font-family:var(--ser);border:0;border-bottom:1.5px solid color-mix(in srgb,var(--mk-cov) 65%,transparent);padding:0;border-radius:0}
+html[data-mks=rubric] .mk-logic{background:none;color:var(--mk-core);font-weight:800;font-family:var(--ser)}
+html[data-mks=rubric] .mk-struct,html[data-mks=rubric] mark.b,html[data-mks=rubric] mark.mk.bg{background:none;color:var(--mk-core);font-weight:800;border:0;border-bottom:1.5px double var(--mk-core);padding:0;border-radius:0}
+html[data-mks=rubric] .mk-warn,html[data-mks=rubric] mark.r,html[data-mks=rubric] mark.mk.hard{background:none;color:var(--mk-warn);font-style:italic;border:0;border-bottom:1px dashed var(--mk-warn);padding:0;border-radius:0}
+html[data-mks=rubric] .mk-grat,html[data-mks=rubric] mark.t,html[data-mks=rubric] mark.mk.app{background:none;color:var(--mk-grat);font-weight:700;font-family:var(--ser);border:0;padding:0}
+
+/* 5.9 pulpit — 讲台大纲 */
+html[data-mks=pulpit] .mk-core,html[data-mks=pulpit] mark.g,html[data-mks=pulpit] mark.mk.core{background:color-mix(in srgb,var(--mk-core) 14%,transparent);color:var(--mk-core);font-weight:900;padding:.05em .34em;border:0;border-left:3.5px solid var(--mk-core);border-bottom:1.5px solid color-mix(in srgb,var(--mk-core) 45%,transparent);border-radius:2px}
+html[data-mks=pulpit] .mk-cov,html[data-mks=pulpit] mark.v,html[data-mks=pulpit] mark.mk.ch{background:none;color:var(--mk-cov);font-weight:800;padding:.02em .22em;border:0;border-left:2.5px solid var(--mk-cov);border-radius:0}
+html[data-mks=pulpit] .mk-logic{background:color-mix(in srgb,var(--mk-logic) 14%,transparent);color:var(--mk-logic);font-weight:800;font-size:.93em;padding:.02em .28em;border-radius:4px}
+html[data-mks=pulpit] .mk-struct,html[data-mks=pulpit] mark.b,html[data-mks=pulpit] mark.mk.bg{background:color-mix(in srgb,var(--mk-struct) 16%,transparent);color:var(--mk-struct);font-weight:800;padding:.03em .30em;border:0;border-left:3px solid var(--mk-struct);border-radius:2px}
+html[data-mks=pulpit] .mk-warn,html[data-mks=pulpit] mark.r,html[data-mks=pulpit] mark.mk.hard{background:color-mix(in srgb,var(--mk-warn) 12%,transparent);color:var(--mk-warn);font-weight:800;padding:.02em .26em;border:0;border-bottom:1.5px dashed var(--mk-warn);border-radius:2px}
+html[data-mks=pulpit] .mk-grat,html[data-mks=pulpit] mark.t,html[data-mks=pulpit] mark.mk.app{background:color-mix(in srgb,var(--mk-grat) 12%,transparent);color:var(--mk-grat);font-weight:700;padding:.02em .26em;border:0;border-left:2.5px solid var(--mk-grat);border-radius:2px}
+
+/* 5.10 card — 彩虹标签 */
+html[data-mks=card] .mk-core,html[data-mks=card] mark.g,html[data-mks=card] mark.mk.core{background:color-mix(in srgb,var(--mk-core) 14%,var(--glass2));color:var(--mk-core);font-weight:800;padding:.04em .32em;border-radius:6px;border:1px solid color-mix(in srgb,var(--mk-core) 45%,transparent)}
+html[data-mks=card] .mk-cov,html[data-mks=card] mark.v,html[data-mks=card] mark.mk.ch{background:color-mix(in srgb,var(--mk-cov) 13%,var(--glass2));color:var(--mk-cov);font-weight:700;padding:.03em .28em;border-radius:6px;border:1px solid color-mix(in srgb,var(--mk-cov) 40%,transparent)}
+html[data-mks=card] .mk-logic{background:color-mix(in srgb,var(--mk-logic) 12%,var(--glass2));color:var(--mk-logic);font-weight:700;padding:.02em .24em;border-radius:5px;border:1px solid color-mix(in srgb,var(--mk-logic) 36%,transparent)}
+html[data-mks=card] .mk-struct,html[data-mks=card] mark.b,html[data-mks=card] mark.mk.bg{background:color-mix(in srgb,var(--mk-struct) 13%,var(--glass2));color:var(--mk-struct);font-weight:700;padding:.03em .28em;border-radius:6px;border:1px solid color-mix(in srgb,var(--mk-struct) 40%,transparent)}
+html[data-mks=card] .mk-warn,html[data-mks=card] mark.r,html[data-mks=card] mark.mk.hard{background:color-mix(in srgb,var(--mk-warn) 13%,var(--glass2));color:var(--mk-warn);font-weight:700;padding:.03em .28em;border-radius:6px;border:1px solid color-mix(in srgb,var(--mk-warn) 42%,transparent)}
+html[data-mks=card] .mk-grat,html[data-mks=card] mark.t,html[data-mks=card] mark.mk.app{background:color-mix(in srgb,var(--mk-grat) 13%,var(--glass2));color:var(--mk-grat);font-weight:700;padding:.03em .28em;border-radius:6px;border:1px solid color-mix(in srgb,var(--mk-grat) 40%,transparent)}
+
+/* 5.11 line — 线条秩序（纯底线，零底色，阅读最清爽） */
+html[data-mks=line] .mk-core,html[data-mks=line] mark.g,html[data-mks=line] mark.mk.core{background:none;color:var(--fg);font-weight:800;border:0;border-bottom:2.5px solid var(--mk-core);padding:0 .04em;border-radius:0}
+html[data-mks=line] .mk-cov,html[data-mks=line] mark.v,html[data-mks=line] mark.mk.ch{background:none;color:var(--fg);font-weight:700;border:0;border-bottom:2px solid var(--mk-cov);padding:0 .04em;border-radius:0}
+html[data-mks=line] .mk-logic{background:none;color:var(--mk-logic);font-weight:700;border-bottom:1.5px dashed var(--mk-logic);padding:0 .02em}
+html[data-mks=line] .mk-struct,html[data-mks=line] mark.b,html[data-mks=line] mark.mk.bg{background:none;color:var(--fg);font-weight:700;border:0;border-bottom:2px double var(--mk-struct);padding:0 .04em;border-radius:0}
+html[data-mks=line] .mk-warn,html[data-mks=line] mark.r,html[data-mks=line] mark.mk.hard{background:none;color:var(--mk-warn);font-weight:700;border:0;border-bottom:1.5px dashed var(--mk-warn);padding:0 .04em;border-radius:0}
+html[data-mks=line] .mk-grat,html[data-mks=line] mark.t,html[data-mks=line] mark.mk.app{background:none;color:var(--fg);font-weight:600;border:0;border-bottom:2px solid var(--mk-grat);padding:0 .04em;border-radius:0}
+
+/* 5.12 glow — 柔雾微光 */
+html[data-mks=glow] .mk-core,html[data-mks=glow] mark.g,html[data-mks=glow] mark.mk.core{background:linear-gradient(180deg,transparent 56%,color-mix(in srgb,var(--mk-core) 34%,transparent) 56%);color:var(--fg);font-weight:700;padding:0 .12em;border:0;border-radius:0}
+html[data-mks=glow] .mk-cov,html[data-mks=glow] mark.v,html[data-mks=glow] mark.mk.ch{background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--mk-cov) 30%,transparent) 62%);color:var(--fg);padding:0 .1em;border:0;border-radius:0}
+html[data-mks=glow] .mk-logic{background:none;color:var(--mk-logic);font-weight:700}
+html[data-mks=glow] .mk-struct,html[data-mks=glow] mark.b,html[data-mks=glow] mark.mk.bg{background:linear-gradient(180deg,transparent 65%,color-mix(in srgb,var(--mk-struct) 28%,transparent) 65%);color:var(--fg);font-weight:700;border:0;padding:0 .08em;border-radius:0}
+html[data-mks=glow] .mk-warn,html[data-mks=glow] mark.r,html[data-mks=glow] mark.mk.hard{background:linear-gradient(180deg,transparent 65%,color-mix(in srgb,var(--mk-warn) 28%,transparent) 65%);color:var(--fg);border:0;padding:0 .08em;border-radius:0}
+html[data-mks=glow] .mk-grat,html[data-mks=glow] mark.t,html[data-mks=glow] mark.mk.app{background:linear-gradient(180deg,transparent 64%,color-mix(in srgb,var(--mk-grat) 28%,transparent) 64%);color:var(--fg);border:0;padding:0 .08em;border-radius:0}
+
+/* 5.13 off — 纯净无标 */
+html[data-mks=off] .mk,html[data-mks=off] main mark{background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;border:0!important;padding:0!important;text-decoration:none!important;font-style:normal!important;box-shadow:none!important;border-radius:0!important;font-family:inherit!important;letter-spacing:inherit!important}
