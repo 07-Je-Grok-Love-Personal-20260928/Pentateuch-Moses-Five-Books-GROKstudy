@@ -934,3 +934,96 @@ html.top-hidden .top{transform:translateY(-105%);pointer-events:none}
 .vpft{padding:8px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg0) 45%,transparent);flex:none}
 .vpl{font:700 12px/1 var(--sans);color:var(--sky);white-space:nowrap}
 .vr.on{background:color-mix(in srgb,var(--gold) 24%,transparent);color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ===== v9.1.0: 12 套精致主题（默认羊皮纸 parchment · 6 套日间纸感 + 6 套夜读深色 · 全组件高对比精调） ===== */
+:root,html[data-theme=parchment]{
+  --bg0:#f5ecd8;--bg1:#ebe0c6;--fg:#2b2015;--fg2:#463524;--mut:#6b563e;
+  --line:rgba(122,86,38,.20);--glass:rgba(251,246,234,.90);--glass2:rgba(246,238,219,.82);
+  --gold:#9a5a14;--rose:#a82848;--vio:#5e36a8;--teal:#0b6b63;--grn:#216833;--sky:#16598f;--amb:#9a5a14;--ora:#b34912;--pink:#9c2b63;--red:#a82424;
+}
+html[data-theme=light]{
+  --bg0:#f6f3ec;--bg1:#ece6da;--fg:#181d30;--fg2:#2e3752;--mut:#4a536b;
+  --line:rgba(20,30,60,.14);--glass:rgba(255,255,255,.86);--glass2:rgba(252,250,245,.78);
+  --gold:#855200;--rose:#b82056;--vio:#5b34cc;--teal:#076574;--grn:#1a6a30;--sky:#0f5a9c;--amb:#8a5600;--ora:#b53907;--pink:#a31c4c;--red:#b02020;
+}
+html[data-theme=forest]{
+  --bg0:#e9f5ee;--bg1:#d8ece0;--fg:#0d2a21;--fg2:#1f4438;--mut:#3c5d51;
+  --line:rgba(6,90,64,.16);--glass:rgba(252,255,253,.88);--glass2:rgba(240,250,244,.80);
+  --gold:#855400;--rose:#b0285c;--vio:#5a33b5;--teal:#03736b;--grn:#047650;--sky:#075a8f;--amb:#8f5300;--ora:#ad4906;--pink:#9c2778;--red:#b82222;
+}
+html[data-theme=sumi]{
+  --bg0:#f3f1eb;--bg1:#e8e4da;--fg:#1c1b19;--fg2:#3b3832;--mut:#5e5950;
+  --line:rgba(28,27,25,.15);--glass:rgba(252,251,247,.90);--glass2:rgba(247,244,237,.82);
+  --gold:#8c5400;--rose:#b91c1c;--vio:#5b21b6;--teal:#0f766e;--grn:#166534;--sky:#1d4ed8;--amb:#92400e;--ora:#b45309;--pink:#9d174d;--red:#b91c1c;
+}
+html[data-theme=celadon]{
+  --bg0:#edf4f5;--bg1:#dce9ec;--fg:#162e36;--fg2:#284752;--mut:#476670;
+  --line:rgba(25,109,124,.18);--glass:rgba(250,253,254,.90);--glass2:rgba(238,247,249,.82);
+  --gold:#8a5608;--rose:#a82854;--vio:#5438a8;--teal:#196d7c;--grn:#1a6d4b;--sky:#145e8e;--amb:#8a5608;--ora:#b04a14;--pink:#962b6a;--red:#b02828;
+}
+html[data-theme=blossom]{
+  --bg0:#faf1f3;--bg1:#f2e1e6;--fg:#331c24;--fg2:#52303c;--mut:#754e5c;
+  --line:rgba(166,58,90,.18);--glass:rgba(255,250,251,.90);--glass2:rgba(252,240,244,.82);
+  --gold:#8f4f0e;--rose:#a63a5a;--vio:#6833a8;--teal:#0e6b6b;--grn:#216b3b;--sky:#1d5794;--amb:#8f4f0e;--ora:#b54518;--pink:#a63a5a;--red:#b02432;
+}
+html[data-theme=dark]{
+  --bg0:#070b1a;--bg1:#0d1430;--fg:#e8ecf8;--fg2:#b8c1dc;--mut:#8b95b5;
+  --line:rgba(255,255,255,.12);--glass:rgba(22,30,60,.58);--glass2:rgba(30,40,80,.46);
+  --gold:#f5c451;--rose:#ff6b8b;--vio:#a78bfa;--teal:#2dd4bf;--grn:#4ade80;--sky:#60a5fa;--amb:#fbbf24;--ora:#fb923c;--pink:#f472b6;--red:#f87171;
+}
+html[data-theme=grape]{
+  --bg0:#140c22;--bg1:#1e1434;--fg:#f3edfc;--fg2:#d2c5ea;--mut:#a392c4;
+  --line:rgba(216,180,254,.18);--glass:rgba(34,23,58,.74);--glass2:rgba(44,30,74,.64);
+  --gold:#fbbf24;--rose:#fb7185;--vio:#d8b4fe;--teal:#5eead4;--grn:#6ee7b7;--sky:#93c5fd;--amb:#fcd34d;--ora:#fdba74;--pink:#f9a8d4;--red:#fca5a5;
+}
+html[data-theme=ocean]{
+  --bg0:#071926;--bg1:#0d2538;--fg:#e4f3fc;--fg2:#b6d6ea;--mut:#7ea8c4;
+  --line:rgba(56,189,248,.18);--glass:rgba(13,37,56,.78);--glass2:rgba(18,48,72,.68);
+  --gold:#fbbf24;--rose:#fb7185;--vio:#c4b5fd;--teal:#2dd4bf;--grn:#4ade80;--sky:#38bdf8;--amb:#fcd34d;--ora:#fdba74;--pink:#f472b6;--red:#fca5a5;
+}
+html[data-theme=pine]{
+  --bg0:#0b1915;--bg1:#122620;--fg:#e4f2eb;--fg2:#b7d4c6;--mut:#83a897;
+  --line:rgba(82,183,136,.20);--glass:rgba(17,38,32,.78);--glass2:rgba(23,49,41,.68);
+  --gold:#e9c46a;--rose:#f28482;--vio:#c4b5fd;--teal:#52b788;--grn:#74c69d;--sky:#74b9ff;--amb:#f4d35e;--ora:#f4a261;--pink:#f4978e;--red:#ff8585;
+}
+html[data-theme=walnut]{
+  --bg0:#1a130e;--bg1:#261c15;--fg:#f5eadc;--fg2:#d8c3ab;--mut:#a89076;
+  --line:rgba(212,155,84,.22);--glass:rgba(38,28,21,.80);--glass2:rgba(48,36,27,.70);
+  --gold:#d49b54;--rose:#f08080;--vio:#c9b6e4;--teal:#5ec2b7;--grn:#81c784;--sky:#82b1ff;--amb:#e6b566;--ora:#e89958;--pink:#e899b5;--red:#f28b82;
+}
+html[data-theme=hc]{
+  --bg0:#090908;--bg1:#12110e;--fg:#fffaf0;--fg2:#f0e8d8;--mut:#c8bea8;
+  --line:rgba(255,212,0,.30);--glass:rgba(22,20,16,.90);--glass2:rgba(30,27,20,.84);
+  --gold:#ffd400;--rose:#ff7aa2;--vio:#cfb0ff;--teal:#4ef2e8;--grn:#7dff9e;--sky:#66d9ff;--amb:#ffd400;--ora:#ffad5c;--pink:#ff99e0;--red:#ff7373;
+}
+
+/* 6 套纸感日间主题统一精调：柔和纸底、高对比文字、浅色浮层与卡片阴影 */
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) body:before{opacity:.32}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .clouds{opacity:.28}
+html[data-theme=parchment] body:before{background:radial-gradient(45vmax 35vmax at 12% 8%,rgba(196,144,68,.18),transparent 62%),radial-gradient(40vmax 30vmax at 88% 14%,rgba(168,116,48,.14),transparent 60%),linear-gradient(160deg,#f5ecd8,#ede0c4);opacity:.9}
+html[data-theme=parchment] .clouds{opacity:.18}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .hero h1{background:linear-gradient(90deg,var(--fg),var(--gold) 44%,var(--ora) 74%,var(--rose));-webkit-background-clip:text;background-clip:text}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) th{background:color-mix(in srgb,var(--gold) 14%,var(--glass2))}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .fc .fa{background:color-mix(in srgb,var(--sky) 12%,var(--glass))}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .fc .fb{background:color-mix(in srgb,var(--gold) 18%,var(--glass))}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .top,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .toc{background:color-mix(in srgb,var(--bg0) 90%,transparent)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) section.sec,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .maptabs,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) footer,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .pager a{box-shadow:0 4px 18px rgba(45,32,16,.07)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .chip.g{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border-color:color-mix(in srgb,var(--gold) 36%,transparent)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .kv dt,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .src-k{color:var(--gold)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) mark.g{color:var(--gold)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) mark.r{color:var(--rose)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) mark.v{color:var(--vio)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) mark.t{color:var(--teal)}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom])[data-mks=flash] .mk-core,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom])[data-mks=flash] mark.g,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom])[data-mks=flash] .mk-logic,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom])[data-mks=flash] .mk-struct{color:#fff}
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .vpop,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) #tpop,
+html:is([data-theme=parchment],[data-theme=light],[data-theme=forest],[data-theme=sumi],[data-theme=celadon],[data-theme=blossom]) .ndd{box-shadow:0 16px 40px rgba(45,32,16,.20)}
+html:is([data-theme=hc],[data-theme=pine],[data-theme=walnut]) body:before{opacity:.22}

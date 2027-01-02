@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import html as _h
 
-VERSION = 'v9.0.0'
+VERSION = 'v9.1.0'
 DATE = '2027-01-02'
-TAG = 'v9.0.0-20270102'
-SLUG = 'pentateuch-20270102-v9-grokstudy'
+TAG = 'v9.1.0-20270102'
+SLUG = 'pentateuch-20270102-v91-grokstudy'
 
 PAGES = [
     ('index.html', '📜', '摩西五经'),
@@ -60,16 +60,20 @@ NAV_GROUPS = [
     ]),
 ]
 
-# 8 套高对比主题（每个主题标签直接使用该主题自身配色作底纹）
+# 12 套精致高对比主题（6 套纸感日间 + 6 套护眼夜读，默认「羊皮纸」，每个标签直接使用该主题自身配色作底纹）
 THEMES = [
-    ('dark', '🌌', '星空深蓝', '经典夜读', '#0d1430', '#f5c451', '#e8ecf8'),
+    ('parchment', '📜', '羊皮纸', '默认 · 古卷温润', '#f5ecd8', '#9a5a14', '#2b2015'),
     ('light', '🌅', '晨曦米白', '明亮柔和', '#f6f3ec', '#855200', '#181d30'),
-    ('jade', '🌲', '翡翠森林', '清爽护眼', '#e4f5ec', '#047650', '#0d2a21'),
-    ('amber', '📜', '暖阳琥珀', '纸感温润', '#fbf3e4', '#a85a00', '#2b1d0c'),
-    ('grape', '🍇', '葡萄紫金', '典雅深紫', '#1a1030', '#d8b4fe', '#f3edfc'),
-    ('ocean', '🌊', '海洋蔚蓝', '清澈通透', '#eaf4fa', '#0461a8', '#0e2436'),
-    ('sumi', '🖋️', '水墨朱砂', '古籍书卷', '#f4f2ec', '#b91c1c', '#1c1b19'),
-    ('contrast', '🔆', '高对比护眼', '最大对比度', '#090908', '#ffd400', '#fffaf0'),
+    ('forest', '🌲', '翡翠森林', '清润护眼', '#e9f5ee', '#047650', '#0d2a21'),
+    ('sumi', '🖋️', '水墨朱砂', '古籍宣纸', '#f3f1eb', '#b91c1c', '#1c1b19'),
+    ('celadon', '🏺', '青瓷天青', '宋瓷青釉', '#edf4f5', '#196d7c', '#162e36'),
+    ('blossom', '🌸', '素笺淡霞', '雅致绛梅', '#faf1f3', '#a63a5a', '#331c24'),
+    ('dark', '🌌', '星空深蓝', '经典夜读', '#0d1430', '#f5c451', '#e8ecf8'),
+    ('grape', '🍇', '葡萄紫金', '皇室深紫', '#1a1030', '#d8b4fe', '#f3edfc'),
+    ('ocean', '🌊', '海洋蔚蓝', '深海青碧', '#0d2538', '#2dd4bf', '#e4f3fc'),
+    ('pine', '🌲', '松烟墨夜', '冷杉墨绿', '#0b1915', '#52b788', '#e4f2eb'),
+    ('walnut', '🪵', '胡桃书房', '复古深棕', '#1a130e', '#d49b54', '#f5eadc'),
+    ('hc', '🔆', '高对比护眼', '最大对比度', '#090908', '#ffd400', '#fffaf0'),
 ]
 
 MARK_STYLES = [
@@ -179,12 +183,12 @@ def page(fn, title, desc, hero, body, bk=None):
     )
 
     page_title = '摩西五经 · 欧陆改革宗研读 · GROKstudy' if fn == 'index.html' else f'{_h.escape(title)} · 摩西五经 GROKstudy'
-    return f'''<!doctype html><html lang="zh-CN" data-theme="dark" data-mks="pastel"><head><meta charset="utf-8">
+    return f'''<!doctype html><html lang="zh-CN" data-theme="parchment" data-mks="pastel"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{page_title}</title><meta name="description" content="{_h.escape(desc)}">
-<meta name="theme-color" content="#0d1430"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
+<meta name="theme-color" content="#f5ecd8"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
 <link rel="stylesheet" href="assets/site.css?v={VERSION}"><link rel="stylesheet" href="assets/mmap.css?v={VERSION}"><meta name="view-transition" content="same-origin">
-<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('p5-theme');if(/^(dark|light|jade|amber|grape|ocean|sumi|contrast)$/.test(t||''))d.dataset.theme=t;var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}}}catch(e){{}}</script></head><body>
+<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('pt_theme');if(/^(parchment|light|forest|sumi|celadon|blossom|dark|grape|ocean|pine|walnut|hc)$/.test(t||''))d.dataset.theme=t;else d.dataset.theme='parchment';var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}}}catch(e){{}}</script></head><body>
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><button type="button" class="tb" data-a="toc" title="显示/隐藏左侧目录（快捷键 T）" aria-label="显示或隐藏目录">☰</button>
@@ -196,7 +200,7 @@ def page(fn, title, desc, hero, body, bk=None):
     <button type="button" class="tp-qbtn on" id="autoHideBtn" role="switch" aria-checked="true"><span class="qi">🧭</span><span class="qt"><b>顶部导航</b><small id="autoHideState">自动隐藏</small></span></button>
   </div></div>
   <div class="tp-sec"><div class="tp-hd">📖 圣经经文来源（自动回退兜底）</div><div class="bs-list">{bsrc_btns}</div></div>
-  <div class="tp-sec"><div class="tp-hd">🎨 配色主题（8 套 · 自动保存）</div><div class="th-list">{theme_btns}</div></div>
+  <div class="tp-sec"><div class="tp-hd">🎨 配色主题（12 套 · 默认羊皮纸）</div><div class="th-list">{theme_btns}</div></div>
   <div class="tp-sec"><div class="tp-hd">🖍️ 语义标记（10套+纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div>
 </div></div>
 </div></header>

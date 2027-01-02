@@ -1,19 +1,19 @@
-# 摩西五经 Pentateuch-20270102-v9.0.0-GROKstudy
+# 摩西五经 Pentateuch-20270102-v9.1.0-GROKstudy
 
 **欧陆改革宗正统视角的摩西五经（创世记 · 出埃及记 · 利未记 · 民数记 · 申命记）研读网站**：全本圣经视野 → 逐卷深读；时间线、故事线、地理地图、真实历史背景、古代近东文化、圣经神学与圣约神学；三项联合信条（海德堡要理问答、比利时信条、多特信经）与三大公教会信经原文逐字引自 [ccifellowship.org](https://ccifellowship.org)。
 
-当前版本：**v9.0.0**（2027-01-02 10:44，北京时间 UTC+8）。
+当前版本：**v9.1.0**（2027-01-02 11:05，北京时间 UTC+8）。
 
-## 🌐 在线访问（v9.0.0）
+## 🌐 在线访问（v9.1.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/ |
-| Surge | https://pentateuch-20270102-v9-grokstudy.surge.sh |
-| Netlify | https://pentateuch-20270102-v9-grokstudy.netlify.app |
+| Surge | https://pentateuch-20270102-v91-grokstudy.surge.sh |
+| Netlify | https://pentateuch-20270102-v91-grokstudy.netlify.app |
 
 - 仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy
-- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v9.0.0-20270102
+- 本版发布：https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v9.1.0-20270102
 
 ## 📚 页面（12 页）
 
@@ -53,6 +53,7 @@ python3 verify.py              # 实时核对信条引文 → verify.json，再�
 
 | 版本 | 日期（北京时间 UTC+8） | 说明 | 部署 |
 |---|---|---|---|
+| v9.1.0（v9.1.0-20270102） | 2027-01-02 | 主题系统升级至 **12 套精致高对比主题**（6 套纸感日间：羊皮纸、晨曦米白、翡翠森林、水墨朱砂、青瓷天青、素笺淡霞 + 6 套护眼夜读：星空深蓝、葡萄紫金、海洋蔚蓝、松烟墨夜、胡桃书房、高对比护眼），并将**羊皮纸（parchment）设为全站默认打开主题**（零闪屏直出古卷暖底，12 套正文对比度均达 12.76–19.15:1 超 WCAG AAA 标准），每套按钮继续使用自身配色作底纹；完整保留 v9 右上角单主题图标、顶栏自动隐藏、3,340 处全站经文弹出（含单章/多章标签页）与 4 圣经来源自动回退；166/166 信条原文核对通过，9 宽度 × 12 页零溢出、4 倍降速手机 61fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v9.1](https://pentateuch-20270102-v91-grokstudy.surge.sh) · [Netlify v9.1](https://pentateuch-20270102-v91-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v9.1.0-20270102) |
 | v9.0.0（v9.0.0-20270102） | 2027-01-02 | 右上角精简为仅保留单主题图标 `🎨`，将全站搜索、顶部导航自动隐藏开关、4 个圣经来源切换（本地 RCUV 2010 离线兜底 / 信望爱 RCUV / 信望爱和合本 CUV / Bolls 全球节点）、8 套配色主题与 10+1 套语义标记全部统一收纳进 Body-Portal 控制中心面板；新增 GPU 丝滑顶部导航自动隐藏（向下滚动自动收起、向上滚动/回到顶部/桌面顶边悬停顺滑呼出，菜单或搜索打开时智能暂停，可在面板内切换常驻固定）；全面升级全站 12 页经文引用识别至 3,340 处（涵盖单章如 `创3`、多章范围如 `创6–8`/`出19–24`、多章列表如 `创5、10、11、36`/`利18、20`），完整离线打包 463 章 13,739 节和合本修订版 2010（0 缺失、100% 可解析），多章弹窗支持顶部章节标签页切换，在线源失败自动回退本地并显示来源徽标；166/166 信条原文在线核对通过，9 宽度 × 12 页零溢出、36/36 顶栏下拉正常、4 倍降速手机 61fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v9](https://pentateuch-20270102-v9-grokstudy.surge.sh) · [Netlify v9](https://pentateuch-20270102-v9-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v9.0.0-20270102) |
 | v8.1.0（v8.1.0-20270101） | 2027-01-01 | 彻底修复顶部导航在真机 Safari / iOS 等浏览器下因 `.top` 的 `backdrop-filter` 与 `.nav` 的 `overflow-x:auto` 导致下拉菜单被裁切无反应的问题（全部 `.ndd` 下拉与 `#tpop` 外观面板改为 Body-Portal 独立挂载并精准定位，支持 Esc 与外部点击关闭）；参照海德堡 v15 深度升级：6 组两字顶栏菜单全部扩充为多条目编号直达菜单（含圣约/律法/神的名字/基督预表/时间线/近东文化/术语表/核对报告等），配色主题扩展至 8 套（新增葡萄紫金、海洋蔚蓝、水墨朱砂，每套按钮直接使用自身配色作底纹），10+1 语义标记按钮增补风格说明；6 组顶栏在 360–1440 六种宽度下 36/36 全通过点击展开与跳转验收，4 倍降速模拟手机 62fps。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v8.1](https://pentateuch-20270101-v81-grokstudy.surge.sh) · [Netlify v8.1](https://pentateuch-20270101-v81-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v8.1.0-20270101) |
 | v8.0.0（v8.0.0-20270101） | 2027-01-01 | 全面吸收海德堡要理问答站近期优化并专为摩西五经定制升级：新增欧陆改革宗 6 类语义标记引擎（本质核心/圣约救赎/逻辑连接词/结构层次词/对照警诫/感恩回应，全站 3,075 处标记，全文始终完整可见）与 10 套差异化视觉风格 + 纯净无标开关（清雅荧光、神学彩墨、结构胶囊、双色底纹、手账划线、层级缩放、日系莫兰迪、高对比速背、古卷朱批、极简微光、纯净无标，快捷键 M 一键切换）；顶栏与手机端导航重构（6 组两字精炼导航：五经/圣约/相信/背景/记忆/资料，手机端直达不溢出，移除左上角品牌标题与 A+/A-/遮盖背诵等干扰控件，标题与版本号移至页底）；主题按钮直接以各主题自身配色作底纹；全站 100% 横向铺满并去除硕大顶部横幅，所有折叠箭头同行，右下角快捷导航按钮改为小巧半透明若隐若现；新增构建期零源码泄露与零重复 SVG ID 门禁；166/166 信条原文在线核对通过，9 宽度两轮 Playwright 多设备 QA 与 4 倍降速手机 61fps 验收通过。 | [Pages](https://07-je-grok-love-personal-20260928.github.io/Pentateuch-Moses-Five-Books-GROKstudy/) · [Surge v8](https://pentateuch-20270101-v8-grokstudy.surge.sh) · [Netlify v8](https://pentateuch-20270101-v8-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/Pentateuch-Moses-Five-Books-GROKstudy/releases/tag/v8.0.0-20270101) |

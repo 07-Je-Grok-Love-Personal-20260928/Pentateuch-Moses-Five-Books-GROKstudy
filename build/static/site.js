@@ -1,5 +1,5 @@
 (()=>{const d=document,b=d.body,H=d.documentElement,LS=localStorage;
-const th=LS.getItem('p5-theme');if(th)H.dataset.theme=th;
+const VALID_TH=/^(parchment|light|forest|sumi|celadon|blossom|dark|grape|ocean|pine|walnut|hc)$/;const th=LS.getItem('pt_theme');H.dataset.theme=VALID_TH.test(th||'')?th:'parchment';
 const fs=LS.getItem('p5-fs');if(fs)H.style.setProperty('--fs',fs+'px');
 const wide=()=>innerWidth>1024;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,12 +76,12 @@ ngs.forEach(g=>{
   });
 });
 
-const THEME_BG={dark:'#070b1a',light:'#f6f3ec',jade:'#edf8f2',amber:'#fbf3e4',grape:'#140c22',ocean:'#eaf4fa',sumi:'#f4f2ec',contrast:'#090908'};
+const THEME_BG={parchment:'#f5ecd8',light:'#f6f3ec',forest:'#e9f5ee',sumi:'#f3f1eb',celadon:'#edf4f5',blossom:'#faf1f3',dark:'#070b1a',grape:'#140c22',ocean:'#071926',pine:'#0b1915',walnut:'#1a130e',hc:'#090908'};
 function syncThemeUI(){
-  const cur=H.dataset.theme||'dark';
+  const cur=H.dataset.theme||'parchment';
   tpop&&tpop.querySelectorAll('button[data-theme]').forEach(btn=>btn.classList.toggle('on',btn.dataset.theme===cur));
   const m=d.querySelector('meta[name=theme-color]');
-  if(m)m.content=THEME_BG[cur]||'#070b1a';
+  if(m)m.content=THEME_BG[cur]||'#f5ecd8';
 }
 syncThemeUI();
 themeBtn&&themeBtn.addEventListener('click',e=>{
@@ -216,7 +216,7 @@ tpop&&tpop.addEventListener('click',e=>{
   const thBtn=e.target.closest('button[data-theme]');
   if(thBtn){
     H.dataset.theme=thBtn.dataset.theme;
-    try{LS.setItem('p5-theme',thBtn.dataset.theme)}catch(_){}
+    try{LS.setItem('pt_theme',thBtn.dataset.theme)}catch(_){}
     syncThemeUI();
     closeMenus();
     return;
