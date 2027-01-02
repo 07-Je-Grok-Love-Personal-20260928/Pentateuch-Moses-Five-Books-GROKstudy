@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import html as _h
 
-VERSION = 'v8.1.0'
-DATE = '2027-01-01'
-TAG = 'v8.1.0-20270101'
-SLUG = 'pentateuch-20270101-v81-grokstudy'
+VERSION = 'v9.0.0'
+DATE = '2027-01-02'
+TAG = 'v9.0.0-20270102'
+SLUG = 'pentateuch-20270102-v9-grokstudy'
 
 PAGES = [
     ('index.html', '📜', '摩西五经'),
@@ -60,13 +60,13 @@ NAV_GROUPS = [
     ]),
 ]
 
-# 8 套高对比主题（参照海德堡 v15 质感，每个主题标签直接使用该主题自身配色作底纹）
+# 8 套高对比主题（每个主题标签直接使用该主题自身配色作底纹）
 THEMES = [
     ('dark', '🌌', '星空深蓝', '经典夜读', '#0d1430', '#f5c451', '#e8ecf8'),
     ('light', '🌅', '晨曦米白', '明亮柔和', '#f6f3ec', '#855200', '#181d30'),
     ('jade', '🌲', '翡翠森林', '清爽护眼', '#e4f5ec', '#047650', '#0d2a21'),
-    ('amber', '☀️', '暖阳琥珀', '温暖纸感', '#f8ecd6', '#965200', '#2a1c0c'),
-    ('grape', '🍇', '葡萄紫金', '典雅夜读', '#170f28', '#d8b4fe', '#f3edfc'),
+    ('amber', '📜', '暖阳琥珀', '纸感温润', '#fbf3e4', '#a85a00', '#2b1d0c'),
+    ('grape', '🍇', '葡萄紫金', '典雅深紫', '#1a1030', '#d8b4fe', '#f3edfc'),
     ('ocean', '🌊', '海洋蔚蓝', '清澈通透', '#eaf4fa', '#0461a8', '#0e2436'),
     ('sumi', '🖋️', '水墨朱砂', '古籍书卷', '#f4f2ec', '#b91c1c', '#1c1b19'),
     ('contrast', '🔆', '高对比护眼', '最大对比度', '#090908', '#ffd400', '#fffaf0'),
@@ -84,6 +84,13 @@ MARK_STYLES = [
     ('rubric', '📜', '古卷朱批', '改教古卷朱红/靛青批注'),
     ('glow', '✨', '极简微光', '核心半底荧光 + 轻柔着色'),
     ('off', '🧽', '纯净无标', '关闭全部标记 · 纯净阅读'),
+]
+
+BIBLE_SOURCES = [
+    ('rcuv-local', '⚡', '和合本修订版 2010 · 本地离线', '默认 · 极速零失败兜底'),
+    ('fhl-rcuv', '🌐', '和合本修订版 2010 · 信望爱在线', '在线直连 · 断网自动回退本地'),
+    ('fhl-cuv', '📜', '和合本 CUV · 信望爱在线', '经典和合本 · 自动回退'),
+    ('bolls-cuv', '🌍', '和合本 CUV · Bolls 全球节点', '全球加速 · 自动回退本地'),
 ]
 
 def _base_file(href):
@@ -115,7 +122,6 @@ def page(fn, title, desc, hero, body, bk=None):
             f'<span class="gn">{gnum}</span><span class="gi">{gico}</span><span>{gtitle}</span><i>▾</i></button>'
             f'<div class="ndd" id="{dd_id}" role="menu"><b class="ndh">{gnum} {gico} {gtitle}</b>{links}</div></div>'
         )
-        # 侧边栏「全站 12 页速跳」只列出各主页面，保持简洁清晰
         page_items = [(pnum, f, pico, ptitle) for pnum, f, pico, ptitle, _ in items if '#' not in f]
         if page_items:
             site_links.append(
@@ -126,6 +132,11 @@ def page(fn, title, desc, hero, body, bk=None):
     nav_html = ''.join(nav_parts)
     site_switcher = ''.join(site_links)
 
+    bsrc_btns = ''.join(
+        f'<button type="button" class="bs-btn" data-bsrc="{bid}" aria-label="圣经来源：{bname}">'
+        f'<span class="bsi">{bico}</span><span class="bst"><b>{bname}</b><small>{bdesc}</small></span></button>'
+        for bid, bico, bname, bdesc in BIBLE_SOURCES
+    )
     theme_btns = ''.join(
         f'<button type="button" class="th-btn" data-theme="{tid}" style="--sw:{bg};--sa:{ac};--si:{fg}" aria-label="{name}">'
         f'<span class="tpv" aria-hidden="true"><i></i><em></em></span>'
@@ -161,7 +172,6 @@ def page(fn, title, desc, hero, body, bk=None):
         '<button type="button" class="fb" data-a="top" data-tip="回到顶部" aria-label="回到顶部">↑</button>'
         + fab_prv + fab_nxt +
         '<a class="fb" href="index.html" data-tip="首页 · 摩西五经" aria-label="首页">⌂</a>'
-        '<button type="button" class="fb" data-a="topbar" data-tip="显示/隐藏顶栏" aria-label="显示或隐藏顶栏">⇕</button>'
         '<button type="button" class="fb" data-a="bot" data-tip="跳到页底" aria-label="跳到页底">↓</button>'
         '</div>'
         '<button type="button" class="fabt" aria-expanded="false" aria-controls="fabm" aria-label="快捷导航" title="快捷导航">✦</button>'
@@ -174,17 +184,22 @@ def page(fn, title, desc, hero, body, bk=None):
 <title>{page_title}</title><meta name="description" content="{_h.escape(desc)}">
 <meta name="theme-color" content="#0d1430"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
 <link rel="stylesheet" href="assets/site.css?v={VERSION}"><link rel="stylesheet" href="assets/mmap.css?v={VERSION}"><meta name="view-transition" content="same-origin">
-<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('p5-theme');if(/^(dark|light|jade|amber|grape|ocean|sumi|contrast)$/.test(t||''))d.dataset.theme=t;var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}if(L.getItem('p5-top')==='off')d.classList.add('top-off')}}catch(e){{}}</script></head><body>
+<script>try{{var d=document.documentElement,L=localStorage;var t=L.getItem('p5-theme');if(/^(dark|light|jade|amber|grape|ocean|sumi|contrast)$/.test(t||''))d.dataset.theme=t;var m=L.getItem('p5-mks');if(/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(m||''))d.dataset.mks=m;var w=L.getItem('p5-tocw');if(w){{var n=+w;if(n>=220&&n<=640)d.style.setProperty('--toc',n+'px')}}}}catch(e){{}}</script></head><body>
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><button type="button" class="tb" data-a="toc" title="显示/隐藏左侧目录（快捷键 T）" aria-label="显示或隐藏目录">☰</button>
 <nav class="nav" aria-label="全站导航">{nav_html}</nav>
 <div class="ttools">
-<button type="button" class="tb" data-a="search" title="全站搜索（快捷键 /）" aria-label="全站搜索">🔍</button>
-<div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tpop" title="主题与语义标记（快捷键 M 切换标记）" aria-label="主题与语义标记">🎨</button><div class="tpop" id="tpop" role="menu"><div class="tp-sec"><div class="tp-hd">🎨 配色主题（8 套 · 自动保存）</div><div class="th-list">{theme_btns}</div></div><div class="tp-sec"><div class="tp-hd">🖍️ 语义标记（10套+纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div></div></div>
-<button type="button" class="tb" data-a="topbar" title="隐藏顶栏，扩大阅读空间" aria-label="隐藏顶栏">▴</button>
+<div class="tpw"><button type="button" class="tb" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tpop" title="控制中心：搜索 · 顶栏 · 圣经来源 · 主题 · 标记" aria-label="主题与功能控制中心">🎨</button><div class="tpop" id="tpop" role="menu">
+  <div class="tp-sec"><div class="tp-hd">⚡ 快捷功能</div><div class="tp-act">
+    <button type="button" class="tp-qbtn" data-a="search"><span class="qi">🔍</span><span class="qt"><b>全站搜索</b><small>快捷键 /</small></span></button>
+    <button type="button" class="tp-qbtn on" id="autoHideBtn" role="switch" aria-checked="true"><span class="qi">🧭</span><span class="qt"><b>顶部导航</b><small id="autoHideState">自动隐藏</small></span></button>
+  </div></div>
+  <div class="tp-sec"><div class="tp-hd">📖 圣经经文来源（自动回退兜底）</div><div class="bs-list">{bsrc_btns}</div></div>
+  <div class="tp-sec"><div class="tp-hd">🎨 配色主题（8 套 · 自动保存）</div><div class="th-list">{theme_btns}</div></div>
+  <div class="tp-sec"><div class="tp-hd">🖍️ 语义标记（10套+纯净 · 快捷键 M）</div><div class="mk-grid">{mark_btns}</div></div>
+</div></div>
 </div></header>
-<button type="button" class="top-restore" id="topRestore" data-a="topbar" aria-label="显示顶栏" title="显示顶栏">▾ 顶栏</button>
 <div class="prog"></div>
 <aside class="toc" id="toc" aria-label="本页目录">
 <div class="toc-hd"><h4>📑 本页目录</h4><button type="button" class="tb" data-a="toc" style="width:30px;height:30px;font-size:14px" aria-label="隐藏目录" title="隐藏目录">✕</button></div>

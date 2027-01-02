@@ -60,6 +60,7 @@ ngs.forEach(g=>{
     const willOpen=!dd.classList.contains('open');
     closeMenus(willOpen?g:null);
     if(willOpen){
+      H.classList.remove('top-hidden');
       placeDd(g);
       g.classList.add('open');
       dd.classList.add('open');
@@ -90,6 +91,7 @@ themeBtn&&themeBtn.addEventListener('click',e=>{
   const willOpen=!tpop.classList.contains('open');
   closeMenus(willOpen?tpop:null);
   if(willOpen){
+    H.classList.remove('top-hidden');
     placeTpop();
     tpop.classList.add('open');
     themeBtn.setAttribute('aria-expanded','true');
@@ -118,8 +120,99 @@ function setMks(m,say){
   if(say)showToast('🖍️ 语义标记：'+MK_NAME[m]);
 }
 syncMksUI();
+/* ===== v9: 圣经来源切换 + 顶部导航自动隐藏 + 快捷功能统一收纳进 #tpop ===== */
+const BSRC_NAME={'rcuv-local':'和合本修订版 2010 · 本地','fhl-rcuv':'和合本修订版 2010 · 信望爱','fhl-cuv':'和合本 CUV · 信望爱','bolls-cuv':'和合本 CUV · Bolls'};
+function getBibleSrc(){
+  try{const s=LS.getItem('pt_bible_src');if(s&&BSRC_NAME[s])return s;}catch(_){}
+  return 'rcuv-local';
+}
+function syncBibleSrcUI(){
+  const cur=getBibleSrc();
+  tpop&&tpop.querySelectorAll('button[data-bsrc]').forEach(btn=>btn.classList.toggle('on',btn.dataset.bsrc===cur));
+}
+syncBibleSrcUI();
+
+let autoHide=(()=>{try{return LS.getItem('pt_autohide')!=='0';}catch(_){return true;}})();
+const autoHideBtn=d.getElementById('autoHideBtn');
+const autoHideState=d.getElementById('autoHideState');
+function syncAutoHideUI(){
+  if(autoHideBtn){
+    autoHideBtn.classList.toggle('on',autoHide);
+    autoHideBtn.setAttribute('aria-checked',autoHide?'true':'false');
+  }
+  if(autoHideState)autoHideState.textContent=autoHide?'自动隐藏':'常驻固定';
+  if(!autoHide)H.classList.remove('top-hidden');
+}
+syncAutoHideUI();
+
+function isOverlayOpen(){
+  if(openNgEl)return true;
+  if(tpop&&tpop.classList.contains('open'))return true;
+  const sm=d.getElementById('srch-modal');
+  if(sm&&!sm.hidden)return true;
+  if(b.classList.contains('toc-mob'))return true;
+  return false;
+}
+
+let ahLastY=scrollY,ahAcc=0,ahRaf=0;
+addEventListener('scroll',()=>{
+  if(ahRaf)return;
+  ahRaf=requestAnimationFrame(()=>{
+    ahRaf=0;
+    const y=scrollY;
+    const dy=y-ahLastY;
+    ahLastY=y;
+    if(!autoHide||isOverlayOpen()){
+      H.classList.remove('top-hidden');
+      ahAcc=0;
+      return;
+    }
+    if(y<48){
+      H.classList.remove('top-hidden');
+      ahAcc=0;
+      return;
+    }
+    if((dy>0&&ahAcc<0)||(dy<0&&ahAcc>0))ahAcc=0;
+    ahAcc+=dy;
+    if(ahAcc<-6){
+      H.classList.remove('top-hidden');
+      ahAcc=0;
+    }else if(y>72&&ahAcc>8){
+      H.classList.add('top-hidden');
+      ahAcc=0;
+    }
+  });
+},{passive:true});
+
+d.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'&&e.clientY<=24&&H.classList.contains('top-hidden')){
+    H.classList.remove('top-hidden');
+  }
+},{passive:true});
+
 tpop&&tpop.addEventListener('click',e=>{
   e.stopPropagation();
+  if(e.target.closest('[data-a="search"]')){
+    closeMenus();
+    if(window.__openSearch)window.__openSearch();
+    return;
+  }
+  if(e.target.closest('#autoHideBtn')){
+    autoHide=!autoHide;
+    try{LS.setItem('pt_autohide',autoHide?'1':'0')}catch(_){}
+    syncAutoHideUI();
+    showToast(autoHide?'🧭 顶部导航：向下滚动自动隐藏':'🧭 顶部导航：已设为常驻固定');
+    return;
+  }
+  const bsBtn=e.target.closest('button[data-bsrc]');
+  if(bsBtn){
+    const id=bsBtn.dataset.bsrc;
+    try{LS.setItem('pt_bible_src',id)}catch(_){}
+    if(window.__verse&&window.__verse.setSource)window.__verse.setSource(id);
+    syncBibleSrcUI();
+    showToast('📖 圣经来源：'+(BSRC_NAME[id]||id));
+    return;
+  }
   const thBtn=e.target.closest('button[data-theme]');
   if(thBtn){
     H.dataset.theme=thBtn.dataset.theme;
@@ -145,13 +238,6 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('resize',()=>{if(openNgEl)placeDd(openNgEl);if(tpop?.classList.contains('open'))placeTpop();},{passive:true});
-
-/* 隐藏/显示顶栏 */
-function toggleTopbar(){
-  const off=H.classList.toggle('top-off');
-  try{LS.setItem('p5-top',off?'off':'on')}catch(_){}
-}
-d.querySelectorAll('[data-a=topbar]').forEach(btn=>btn.addEventListener('click',toggleTopbar));
 
 /* 字体缩放 */
 d.querySelectorAll('[data-a=fs]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -684,6 +770,7 @@ d.querySelectorAll('.livebox').forEach(x=>liveIO.observe(x));
     modal.hidden = true;
     document.body.style.overflow = '';
   }
+  window.__openSearch = openSearch;
   document.querySelectorAll('[data-a="search"]').forEach(b => b.addEventListener('click', openSearch));
   modal.addEventListener('click', e => {
     if (e.target === modal || e.target.closest('[data-srch-close]')) closeSearch();

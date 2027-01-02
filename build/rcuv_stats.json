@@ -1,16 +1,9 @@
 {
-"refs": 2664,
-"unique_refs": 1457,
-"pages": {},
-"needed": 3335,
-"embedded": 3333,
-"missing": [
-"2CO.13.14"
-],
-"omitted_in_rcuv": [
-"ACT.8.37"
-],
-"chapters_with_headings": 204,
-"books": 47,
-"kb": 409
+"refs": 3340,
+"unique_refs": 1626,
+"chapters": 463,
+"verses": 13739,
+"books": 49,
+"missing": [],
+"kb": 1624
 }

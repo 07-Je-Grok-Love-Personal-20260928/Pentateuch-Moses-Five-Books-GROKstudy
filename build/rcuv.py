@@ -1,19 +1,25 @@
 # -*- coding: utf-8 -*-
-"""v2.2.0 经文数据层：和合本修订版（RCUV 2010，简体）。
-来源：信望爱站 bible.fhl.net JSON API（version=rcuv, gb=1），1189 章缓存在 /workspace/rcuv_raw（可用 /workspace/rcuv_fetch.py 重新抓取）。
+"""v9.0.0 经文数据层：和合本修订版（RCUV 2010，简体）。
+来源：信望爱站 bible.fhl.net JSON API（version=rcuv, gb=1），1189 章缓存在 /workspace/rcuv_raw。
 - verses(ref)：给正文里的「钥节卡 / 填空」取纯文本。
-- build_json(docs)：只把全站实际引用到的经节打包成 docs/assets/data/rcuv/<BOOK>.json（按卷懒加载）。"""
+- build_json(site, out_stats)：为全站所有引用到的书卷章节（含全部摩西五经 187 章及所有整章/多章/跨章引用）打包完整章节经文到 site/assets/data/rcuv/<BOOK>.json。"""
 import json, os, re
 import vref
+
 RAW = os.environ.get("RCUV_RAW", "/workspace/rcuv_raw/")
 T2S = str.maketrans({'裏':'里','羣':'群','鈎':'钩','窰':'窑','躭':'耽','峯':'峰','銹':'锈','徵':'征','稭':'秸','粃':'秕','摺':'折'})
 FN = re.compile(r'\(\s*\[\s*(\d+)\.(\d+)(?:\s*[-–]\s*[\d.]+)?\s*\]\s*((?:[^()]|\([^()]*\))*)\)')
 _CH = {}
 FN2 = re.compile(r'\[\s*(\d+)\.(\d+)\s*\]\s*([^()\[\]]*)\)')
+
 def _clean(t):
-    t = re.sub(r'<br\s*/?>', '\n', t); t = re.sub(r'<u>(.*?)</u>', r'{\1}', t, flags=re.S); t = re.sub(r'<[^>]+>', '', t)
-    t = re.sub(r'[ \t\u3000]+', '', t); t = re.sub(r'\n+', '\n', t).strip().translate(T2S)
+    t = re.sub(r'<br\s*/?>', '\n', t)
+    t = re.sub(r'<u>(.*?)</u>', r'{\1}', t, flags=re.S)
+    t = re.sub(r'<[^>]+>', '', t)
+    t = re.sub(r'[ \t\u3000]+', '', t)
+    t = re.sub(r'\n+', '\n', t).strip().translate(T2S)
     return t
+
 def chapter(code, c):
     k = (code, c)
     if k in _CH: return _CH[k]
@@ -39,56 +45,75 @@ def chapter(code, c):
         for m in re.finditer(r'\x01(\d+)\x02([^\x01]*)', S):
             sec = int(m.group(1)); d[sec] = (_clean(m.group(2)), meta[sec][0], meta[sec][1], notes.get(sec, []))
     _CH[k] = d; return d
+
 def plain(t): return t.replace('{', '').replace('}', '').replace('\n', '')
+
 def verses(ref):
     """ref 形如 太5:3-12 / 约3:16 / 创12:1-3（单章）；返回去掉专名号与分行的纯文本。"""
     m = re.match(r'^(\D+?)\s*(\d+):(\d+)(?:-(\d+))?$', ref.strip())
     if not m: raise ValueError(ref)
     code = vref.NAME[m[1]]; c, v1, v2 = int(m[2]), int(m[3]), int(m[4] or m[3])
     ch = chapter(code, c)
-    if not all(v in ch for v in range(v1, v2+1)): raise KeyError(ref)
-    return ''.join(plain(ch[v][0]) for v in range(v1, v2+1))
-CAP = 40
+    if not all(v in ch for v in range(v1, v2 + 1)): raise KeyError(ref)
+    return ''.join(plain(ch[v][0]) for v in range(v1, v2 + 1))
+
+PENTATEUCH = ('GEN', 'EXO', 'LEV', 'NUM', 'DEU')
+
 def build_json(site, out_stats):
-    need = {}; heads = set(); miss = []; omit = []; tot = 0
+    # Collect every chapter needed across the entire site + all 187 chapters of the Pentateuch
+    need_ch = {}
+    for bk in PENTATEUCH:
+        need_ch[bk] = set(vref.VC[bk].keys())
     for code, c1, v1, c2, v2 in vref.REFS:
-        if v1 == 0:
-            for c in range(c1, c2+1): heads.add((code, c))
-            continue
-        n = 0
-        for c in range(c1, c2+1):
-            a = v1 if c == c1 else 1; b = v2 if c == c2 else vref.VC[code][c]
-            for v in range(a, b+1):
-                if n < CAP: need.setdefault(code, set()).add((c, v)); n += 1
-    out = {}
+        for c in range(c1, c2 + 1):
+            if c in vref.VC.get(code, {}):
+                need_ch.setdefault(code, set()).add(c)
+
+    out = {}; miss = []; tot_ch = 0; tot_v = 0
     for b in vref.CODES:
+        chs = sorted(need_ch.get(b, ()))
+        if not chs: continue
         o = {'v': {}, 'n': {}, 'h': {}, 'm': {}}
-        chs = {c for c, _ in need.get(b, ())} | {c for bb, c in heads if bb == b}
-        for c, v in sorted(need.get(b, ())):
-            tot += 1; d = chapter(b, c)
-            if v in d and d[v][0]:
-                o['v'].setdefault(str(c), {})[str(v)] = d[v][0]
-                if d[v][3]: o['n'].setdefault(str(c), {})[str(v)] = d[v][3]
-            elif v in d and not d[v][0]:   # 修订版并入前一节 / 古卷无此节
-                o['v'].setdefault(str(c), {})[str(v)] = ''
-            elif d and v < max(d):   # 修订版正文无此节（古卷异文，见上一节小注）
-                o['v'].setdefault(str(c), {})[str(v)] = ''; omit.append(f'{b}.{c}.{v}')
-            else: miss.append(f'{b}.{c}.{v}')
-        for c in sorted(chs):
+        for c in chs:
             d = chapter(b, c)
-            if not d: continue
-            o['m'][str(c)] = max(d)
-            if (b, c) in heads: o['h'][str(c)] = [[v, h, ';'.join(p)] for v, (t, hs, p, _) in sorted(d.items()) for h in hs]
+            if not d:
+                miss.append(f'{b}.{c}')
+                continue
+            tot_ch += 1
+            sc = str(c)
+            o['m'][sc] = max(d)
+            o['v'][sc] = {}
+            hs = []
+            for v, (txt, heads, par, notes) in sorted(d.items()):
+                o['v'][sc][str(v)] = txt
+                tot_v += 1
+                if notes:
+                    o['n'].setdefault(sc, {})[str(v)] = notes
+                for h in heads:
+                    hs.append([v, h, ';'.join(par)])
+            if hs:
+                o['h'][sc] = hs
         if not o['n']: del o['n']
-        if o['v'] or o['h']: out[b] = o
+        if not o['h']: del o['h']
+        if o['v']: out[b] = o
+
     D = os.path.join(site, 'assets', 'data', 'rcuv'); os.makedirs(D, exist_ok=True)
     for f in os.listdir(D): os.remove(os.path.join(D, f))
     sz = 0
     for b, o in out.items():
-        s = json.dumps(o, ensure_ascii=False, separators=(',', ':')); open(os.path.join(D, b + '.json'), 'w', encoding='utf-8').write(s); sz += len(s.encode())
-    emb = tot - len(miss) - len(omit)
-    st = {'refs': vref.STATS['refs'], 'unique_refs': len(vref.REFS), 'pages': vref.STATS['pages'], 'needed': tot, 'embedded': emb, 'missing': miss, 'omitted_in_rcuv': omit,
-          'chapters_with_headings': sum(len(o['h']) for o in out.values()), 'books': len(out), 'kb': sz // 1024}
+        s = json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+        open(os.path.join(D, b + '.json'), 'w', encoding='utf-8').write(s)
+        sz += len(s.encode())
+
+    st = {
+        'refs': vref.STATS['refs'],
+        'unique_refs': len(vref.REFS),
+        'chapters': tot_ch,
+        'verses': tot_v,
+        'books': len(out),
+        'missing': miss,
+        'kb': sz // 1024,
+    }
     json.dump(st, open(out_stats, 'w'), ensure_ascii=False, indent=0)
-    print(f"RCUV: {st['refs']} refs ({st['unique_refs']} unique) · verses needed {tot}, embedded {emb}, missing {len(miss)} · {len(out)} books · {sz//1024} KB")
+    print(f"RCUV v9: {st['refs']} refs ({st['unique_refs']} unique) · {tot_ch} full chapters · {tot_v} verses · {len(out)} books · {sz//1024} KB · missing {len(miss)}")
     return st

@@ -1,70 +1,393 @@
-/* 四福音书深读 v2.2.0 · 经文弹出：点按任一经文出处（.vr[data-r]）弹出和合本修订版（RCUV 2010），再点 / 点外面 / Esc / ✕ 收起。
-   数据：assets/data/rcuv/<BOOK>.json，按卷懒加载（悬停 / 按下时预取）；桌面为锚定浮层，窄屏为底部抽屉（可下滑关闭）。 */
+/* 摩西五经 GROKstudy v9.0.0 · 全站经文弹出（单节 / 多节 / 整章 / 多章标签页 + 4 圣经来源切换 + 本地离线零失败兜底） */
 (function(){'use strict';
-var BN={GEN:'创世记',EXO:'出埃及记',LEV:'利未记',NUM:'民数记',DEU:'申命记',JOS:'约书亚记',JDG:'士师记',RUT:'路得记','1SA':'撒母耳记上','2SA':'撒母耳记下','1KI':'列王纪上','2KI':'列王纪下','1CH':'历代志上','2CH':'历代志下',EZR:'以斯拉记',NEH:'尼希米记',EST:'以斯帖记',JOB:'约伯记',PSA:'诗篇',PRO:'箴言',ECC:'传道书',SNG:'雅歌',ISA:'以赛亚书',JER:'耶利米书',LAM:'耶利米哀歌',EZK:'以西结书',DAN:'但以理书',HOS:'何西阿书',JOL:'约珥书',AMO:'阿摩司书',OBA:'俄巴底亚书',JON:'约拿书',MIC:'弥迦书',NAM:'那鸿书',HAB:'哈巴谷书',ZEP:'西番雅书',HAG:'哈该书',ZEC:'撒迦利亚书',MAL:'玛拉基书',MAT:'马太福音',MRK:'马可福音',LUK:'路加福音',JHN:'约翰福音',ACT:'使徒行传',ROM:'罗马书','1CO':'哥林多前书','2CO':'哥林多后书',GAL:'加拉太书',EPH:'以弗所书',PHP:'腓立比书',COL:'歌罗西书','1TH':'帖撒罗尼迦前书','2TH':'帖撒罗尼迦后书','1TI':'提摩太前书','2TI':'提摩太后书',TIT:'提多书',PHM:'腓利门书',HEB:'希伯来书',JAS:'雅各书','1PE':'彼得前书','2PE':'彼得后书','1JN':'约翰一书','2JN':'约翰二书','3JN':'约翰三书',JUD:'犹大书',REV:'启示录'};
+var BOOKS=[
+  ['GEN','创','创世记',1],['EXO','出','出埃及记',2],['LEV','利','利未记',3],['NUM','民','民数记',4],['DEU','申','申命记',5],
+  ['JOS','书','约书亚记',6],['JDG','士','士师记',7],['RUT','得','路得记',8],['1SA','撒上','撒母耳记上',9],['2SA','撒下','撒母耳记下',10],
+  ['1KI','王上','列王纪上',11],['2KI','王下','列王纪下',12],['1CH','代上','历代志上',13],['2CH','代下','历代志下',14],
+  ['EZR','拉','以斯拉记',15],['NEH','尼','尼希米记',16],['EST','斯','以斯帖记',17],['JOB','伯','约伯记',18],['PSA','诗','诗篇',19],
+  ['PRO','箴','箴言',20],['ECC','传','传道书',21],['SNG','歌','雅歌',22],['ISA','赛','以赛亚书',23],['JER','耶','耶利米书',24],
+  ['LAM','哀','耶利米哀歌',25],['EZK','结','以西结书',26],['DAN','但','但以理书',27],['HOS','何','何西阿书',28],['JOL','珥','约珥书',29],
+  ['AMO','摩','阿摩司书',30],['OBA','俄','俄巴底亚书',31],['JON','拿','约拿书',32],['MIC','弥','弥迦书',33],['NAM','鸿','那鸿书',34],
+  ['HAB','哈','哈巴谷书',35],['ZEP','番','西番雅书',36],['HAG','该','哈该书',37],['ZEC','亚','撒迦利亚书',38],['MAL','玛','玛拉基书',39],
+  ['MAT','太','马太福音',40],['MRK','可','马可福音',41],['LUK','路','路加福音',42],['JHN','约','约翰福音',43],['ACT','徒','使徒行传',44],
+  ['ROM','罗','罗马书',45],['1CO','林前','哥林多前书',46],['2CO','林后','哥林多后书',47],['GAL','加','加拉太书',48],['EPH','弗','以弗所书',49],
+  ['PHP','腓','腓立比书',50],['COL','西','歌罗西书',51],['1TH','帖前','帖撒罗尼迦前书',52],['2TH','帖后','帖撒罗尼迦后书',53],
+  ['1TI','提前','提摩太前书',54],['2TI','提后','提摩太后书',55],['TIT','多','提多书',56],['PHM','门','腓利门书',57],['HEB','来','希伯来书',58],
+  ['JAS','雅','雅各书',59],['1PE','彼前','彼得前书',60],['2PE','彼后','彼得后书',61],['1JN','约壹','约翰一书',62],['2JN','约贰','约翰二书',63],
+  ['3JN','约叁','约翰三书',64],['JUD','犹','犹大书',65],['REV','启','启示录',66]
+];
+var BN={},FHL={},BNUM={};
+BOOKS.forEach(function(x){BN[x[0]]=x[2];FHL[x[0]]=x[1];BNUM[x[0]]=x[3]});
+
+var SOURCES={
+  'rcuv-local':{id:'rcuv-local',label:'和合本修订版 2010 · 本地',short:'RCUV 2010 · 本地'},
+  'fhl-rcuv':{id:'fhl-rcuv',label:'和合本修订版 2010 · 信望爱',short:'RCUV 2010 · 信望爱'},
+  'fhl-cuv':{id:'fhl-cuv',label:'和合本 CUV · 信望爱',short:'和合本 · 信望爱'},
+  'bolls-cuv':{id:'bolls-cuv',label:'和合本 CUV · Bolls',short:'和合本 · Bolls'}
+};
+function getSource(){
+  try{var s=localStorage.getItem('pt_bible_src');if(s&&SOURCES[s])return s}catch(e){}
+  return 'rcuv-local';
+}
+function setSource(id){
+  if(!SOURCES[id])id='rcuv-local';
+  try{localStorage.setItem('pt_bible_src',id)}catch(e){}
+  if(cur&&pop&&!pop.hidden)open(cur,true);
+  return id;
+}
+
 var me=document.querySelector('script[src*="verse.js"]'),ver=((me&&me.src||'').match(/[?&]v=([^&]+)/)||[])[1]||'';
-var cache={},pop=null,cur=null,raf=0,lastY=0;
-function load(b){if(!cache[b])cache[b]=fetch('assets/data/rcuv/'+b+'.json?v='+ver).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){delete cache[b];return null});return cache[b]}
-function parse(s){var m=s.match(/^(\w+)\.(\d+)\.(\d+)(?:-(\d+)\.(\d+))?$/);if(!m)return null;var c1=+m[2],v1=+m[3];return{b:m[1],c1:c1,v1:v1,c2:m[4]?+m[4]:c1,v2:m[5]?+m[5]:v1}}
+var localCache={},remoteCache={},pop=null,cur=null,raf=0,lastY=0,activeChap=0,curRef=null;
+
+function fetchTimeout(u,ms){
+  var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  var t=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},ms||4500):0;
+  return fetch(u,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  },function(err){clearTimeout(t);throw err});
+}
+
+function loadLocalBook(b){
+  if(!localCache[b]){
+    localCache[b]=fetch('assets/data/rcuv/'+b+'.json?v='+ver)
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .catch(function(){delete localCache[b];return null});
+  }
+  return localCache[b];
+}
+
+function cleanRemoteText(t){
+  return String(t||'').replace(/<h2>.*?<\/h2>/gi,'').replace(/（#[^）]*）/g,'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/[ \t\u3000]+/g,'').trim();
+}
+
+function loadRemoteChap(src,b,c){
+  var key=src+':'+b+'.'+c;
+  if(remoteCache[key])return remoteCache[key];
+  var p;
+  if(src==='fhl-rcuv'||src==='fhl-cuv'){
+    var vcode=src==='fhl-rcuv'?'rcuv':'unv';
+    var u='https://bible.fhl.net/json/qb.php?chineses='+encodeURIComponent(FHL[b]||b)+'&chap='+c+'&version='+vcode+'&gb=1';
+    p=fetchTimeout(u,4500).then(function(j){
+      if(!j||!j.record||!j.record.length)throw new Error('empty');
+      var v={};
+      j.record.forEach(function(r){var s=String(r.sec);v[s]=cleanRemoteText(r.bible_text)});
+      return{v:v,h:[],n:{},m:Object.keys(v).length,src:src};
+    });
+  }else if(src==='bolls-cuv'){
+    var bid=BNUM[b];
+    if(!bid)return Promise.reject(new Error('nobook'));
+    var u2='https://bolls.life/get-chapter/CUVS/'+bid+'/'+c+'/';
+    p=fetchTimeout(u2,4500).then(function(arr){
+      if(!Array.isArray(arr)||!arr.length)throw new Error('empty');
+      var v={};
+      arr.forEach(function(r){v[String(r.verse)]=cleanRemoteText(r.text)});
+      return{v:v,h:[],n:{},m:arr.length,src:src};
+    });
+  }else{
+    return Promise.reject(new Error('unknown'));
+  }
+  remoteCache[key]=p.catch(function(e){delete remoteCache[key];throw e});
+  return remoteCache[key];
+}
+
+function getLocalChapData(d,c){
+  if(!d||!d.v||!d.v[c])return null;
+  return{v:d.v[c],h:(d.h&&d.h[c])||[],n:(d.n&&d.n[c])||{},m:(d.m&&d.m[c])||Object.keys(d.v[c]).length,src:'rcuv-local'};
+}
+
+/* Load a single chapter with automatic zero-failure fallback chain */
+function loadChap(b,c){
+  var want=getSource();
+  if(want==='rcuv-local'){
+    return loadLocalBook(b).then(function(d){
+      var ch=getLocalChapData(d,c);
+      return{ch:ch,used:'rcuv-local',fallback:false};
+    });
+  }
+  var chain=want==='fhl-cuv'?['fhl-cuv','bolls-cuv']:[want];
+  function tryAt(i){
+    if(i>=chain.length){
+      return loadLocalBook(b).then(function(d){
+        return{ch:getLocalChapData(d,c),used:'rcuv-local',fallback:true};
+      });
+    }
+    return loadRemoteChap(chain[i],b,c).then(function(ch){
+      return{ch:ch,used:chain[i],fallback:chain[i]!==want};
+    }).catch(function(){return tryAt(i+1)});
+  }
+  return tryAt(0);
+}
+
+function parse(s){
+  if(!s)return null;
+  // Multi-chapter list: e.g. GEN.5,10,11,36
+  var ml=s.match(/^(\w+)\.(\d+(?:,\d+)+)$/);
+  if(ml){
+    var chs=ml[2].split(',').map(Number);
+    return{b:ml[1],kind:'chlist',chs:chs,c1:chs[0],c2:chs[chs.length-1],v1:0,v2:0};
+  }
+  var m=s.match(/^(\w+)\.(\d+)\.(\d+)(?:-(\d+)\.(\d+))?$/);
+  if(!m)return null;
+  var c1=+m[2],v1=+m[3],c2=m[4]?+m[4]:c1,v2=m[5]?+m[5]:v1;
+  if(v1===0){
+    var list=[];for(var c=c1;c<=c2;c++)list.push(c);
+    return{b:m[1],kind:list.length>1?'chrange':'chap',chs:list,c1:c1,c2:c2,v1:0,v2:0};
+  }
+  var vchs=[];for(var k=c1;k<=c2;k++)vchs.push(k);
+  return{b:m[1],kind:'verse',chs:vchs,c1:c1,c2:c2,v1:v1,v2:v2};
+}
+
 function unit(r){return r.b==='PSA'?' 篇':' 章'}
-function title(r){var n=BN[r.b]||r.b;if(!r.v1)return n+' '+r.c1+(r.c2!==r.c1?'–'+r.c2:'')+unit(r);return n+' '+r.c1+':'+r.v1+(r.c2!==r.c1?'–'+r.c2+':'+r.v2:(r.v2!==r.v1?'–'+r.v2:''))}
-function url(r){return'https://www.bible.com/bible/140/'+r.b+'.'+r.c1+'.RCUVSS'}
+function title(r){
+  var n=BN[r.b]||r.b;
+  if(r.kind==='chlist')return n+' 第 '+r.chs.join('、')+unit(r);
+  if(r.kind==='chap')return n+' 第 '+r.c1+unit(r);
+  if(r.kind==='chrange')return n+' 第 '+r.c1+'–'+r.c2+unit(r);
+  return n+' '+r.c1+':'+r.v1+(r.c2!==r.c1?'–'+r.c2+':'+r.v2:(r.v2!==r.v1?'–'+r.v2:''));
+}
+function url(r,c){return'https://www.bible.com/bible/140/'+r.b+'.'+(c||r.c1)+'.RCUVSS'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(t){return esc(t).replace(/\{([^{}]*)\}/g,'<u>$1</u>').replace(/\n/g,'<br>')}
-function plain(t){return t.replace(/[{}]/g,'').replace(/\n/g,'')}
-var CAP=40;
-function body(r,d){
-  if(!d)return{h:'<p class="vpx">⚠️ 经文数据暂时无法载入（可能离线）。请稍后再点，或点下方链接在线阅读。</p>',t:''};
-  if(!r.v1){var h='';for(var c=r.c1;c<=r.c2&&c<r.c1+4;c++){var hs=(d.h||{})[c]||[];h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+x[0]+'</i><span>'+esc(x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（本章无段落标题）</p>')+'</div>'}
-    if(r.c2>=r.c1+4)h+='<p class="vpx">… 其余各章请点下方链接。</p>';
-    return{h:h+'<p class="vpx">整章经文较长：上面是和合本修订版的段落标题，点「读全章」阅读全文。</p>',t:''}}
-  var o='',tx='',n=0,tot=0,notes=[];
-  for(var c=r.c1;c<=r.c2;c++){var ch=(d.v||{})[c]||{},nn=(d.n||{})[c]||{},a=c===r.c1?r.v1:1,b=c===r.c2?r.v2:((d.m||{})[c]||176);
-    for(var v=a;v<=b;v++){var t=ch[v];if(t===undefined){if(d.m&&d.m[c]&&v>d.m[c])continue;tot++;continue}tot++;if(n>=CAP)continue;n++;
+function plain(t){return String(t||'').replace(/[{}]/g,'').replace(/\n/g,'')}
+
+function renderChapterHtml(r,c,ch){
+  if(!ch||!ch.v)return{h:'<p class="vpx">⚠️ 经文数据暂时无法载入，请稍后重试或切换圣经来源。</p>',t:''};
+  var headMap={};
+  (ch.h||[]).forEach(function(x){
+    if(!headMap[x[0]])headMap[x[0]]=[];
+    headMap[x[0]].push(x);
+  });
+  var o='',tx='',notes=[];
+  var keys=Object.keys(ch.v).map(Number).filter(function(n){return n>0}).sort(function(a,b){return a-b});
+  keys.forEach(function(v){
+    var t=ch.v[v];
+    if(headMap[v]){
+      headMap[v].forEach(function(hx){
+        o+='<div class="vpsec">'+esc(hx[1])+(hx[2]?'<em>（平行：'+esc(hx[2])+'）</em>':'')+'</div>';
+      });
+    }
+    if(t==='')return;
+    o+='<p class="vpv"><sup>'+v+'</sup>'+fmt(t)+'</p>';
+    tx+=c+':'+v+' '+plain(t)+'\n';
+    if(ch.n&&ch.n[v])ch.n[v].forEach(function(x){notes.push(c+':'+v+' '+x)});
+  });
+  if(notes.length)o+='<div class="vpn">'+notes.map(function(x){return'<p>注 '+fmt(x)+'</p>'}).join('')+'</div>';
+  return{h:o||'<p class="vpx">⚠️ 本章暂无经文内容。</p>',t:tx.trim()};
+}
+
+function renderVersesHtml(r,chapResults){
+  var o='',tx='',notes=[];
+  for(var i=0;i<r.chs.length;i++){
+    var c=r.chs[i],res=chapResults[i],ch=res&&res.ch;
+    if(!ch||!ch.v)continue;
+    var a=c===r.c1?r.v1:1,b=c===r.c2?r.v2:(ch.m||176);
+    // Graceful handling for 2CO.13.14 (merged into 13:13 in RCUV 2010)
+    if(r.b==='2CO'&&c===13&&a===14&&b===14&&!ch.v[14]&&ch.v[13]){
+      o+='<p class="vpv"><sup>13</sup>'+fmt(ch.v[13])+'</p>';
+      o+='<div class="vpn"><p>注：和合本修订版 2010 将哥林多后书 13:13–14 合并为第 13 节（部分译本分作 13–14 节）。</p></div>';
+      tx+='13:13 '+plain(ch.v[13]);
+      continue;
+    }
+    for(var v=a;v<=b;v++){
+      var t=ch.v[v];
+      if(t===undefined){
+        if(r.b==='2CO'&&c===13&&v===14&&ch.v[13]){
+          notes.push('和合本修订版 2010 将哥林多后书 13:13–14 合并为第 13 节');
+        }
+        continue;
+      }
+      if(t===''){
+        o+='<p class="vpv vpom"><sup>'+(r.c2!==r.c1?c+':':'')+v+'</sup>（和合本修订版并入上一节或古卷无此节）</p>';
+        continue;
+      }
       var lab=(r.c2!==r.c1?c+':':'')+v;
-      if(t==='')o+='<span class="vpv vpe"><sup>'+lab+'</sup>〔修订版此节并入上下文或仅见于部分古卷〕</span>';
-      else{o+='<span class="vpv"><sup>'+lab+'</sup>'+fmt(t)+'</span>';tx+=plain(t)}
-      if(nn[v])nn[v].forEach(function(x){notes.push('<li><i>'+lab+'</i>'+esc(x)+'</li>')})}}
-  if(!n)return{h:'<p class="vpx">本处经文尚未离线收录，请点下方链接在线阅读。</p>',t:''};
-  if(tot>n)o+='<p class="vpx">… 共 '+tot+' 节，此处显示前 '+n+' 节；余下请点「读全章」。</p>';
-  if(notes.length)o+='<details class="vpn"><summary>📝 修订版小注（'+notes.length+'）</summary><ol>'+notes.join('')+'</ol></details>';
-  return{h:o,t:tx}}
-function ensure(){if(pop)return pop;pop=document.createElement('div');pop.id='vpop';pop.className='vpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.hidden=true;
-  pop.innerHTML='<div class="vpa" aria-hidden="true"></div><header><span class="vpi" aria-hidden="true">📖</span><b class="vpt"></b><span class="vpb">和合本2010</span><button type="button" class="vpk" aria-label="复制经文" title="复制经文">📋</button><button type="button" class="vpc" aria-label="关闭经文" title="关闭（Esc）">✕</button></header><div class="vpbd" tabindex="-1"></div><footer><span class="vpf">RCUV 2010 · 离线打包</span><a class="vpl" target="_blank" rel="noopener">读全章 ↗</a></footer>';
+      o+='<p class="vpv"><sup>'+lab+'</sup>'+fmt(t)+'</p>';
+      tx+=lab+' '+plain(t)+'\n';
+      if(ch.n&&ch.n[v])ch.n[v].forEach(function(x){notes.push(lab+' '+x)});
+    }
+  }
+  if(notes.length)o+='<div class="vpn">'+notes.map(function(x){return'<p>注 '+fmt(x)+'</p>'}).join('')+'</div>';
+  if(!o)o='<p class="vpx">⚠️ 暂未查到该节经文，请点下方链接在线阅读或切换圣经来源。</p>';
+  return{h:o,t:tx.trim()};
+}
+
+function ensure(){
+  if(pop)return pop;
+  pop=document.createElement('div');pop.className='vpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.hidden=true;
+  pop.innerHTML=
+    '<div class="vphd"><div class="vptw"><b class="vpt"></b><span class="vpsrc"></span></div>'
+    +'<div class="vpa"><button type="button" class="vpk" title="复制经文">复制</button><button type="button" class="vpxb" aria-label="关闭">✕</button></div></div>'
+    +'<div class="vptabs" hidden role="tablist" aria-label="切换章节"></div>'
+    +'<div class="vpbd"></div>'
+    +'<div class="vpft"><span class="vpft-s"></span><a class="vpl" target="_blank" rel="noopener">在线全章 ↗</a></div>';
   document.body.appendChild(pop);
-  pop.querySelector('.vpc').addEventListener('click',function(){close(true)});
-  pop.querySelector('.vpk').addEventListener('click',function(){var b=this,t=pop._txt?pop._txt+'（'+pop.querySelector('.vpt').textContent+'，和合本修订版）':'';if(!t)return;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='✓';setTimeout(function(){b.textContent='📋'},1200)},function(){b.textContent='✗';setTimeout(function(){b.textContent='📋'},1200)})});
-  /* 底部抽屉：下滑关闭 */
-  var sy=null;pop.addEventListener('touchstart',function(e){if(!pop.classList.contains('sheet'))return;var bd=pop.querySelector('.vpbd');if(e.target.closest('.vpbd')&&bd.scrollTop>0)return;sy=e.touches[0].clientY},{passive:true});
-  pop.addEventListener('touchmove',function(e){if(sy==null)return;var dy=e.touches[0].clientY-sy;if(dy>0)pop.style.transform='translateY('+dy+'px)'},{passive:true});
-  pop.addEventListener('touchend',function(e){if(sy==null)return;var dy=(e.changedTouches[0]||{}).clientY-sy;sy=null;pop.style.transform='';if(dy>70)close()},{passive:true});
-  return pop}
-function place(adj){if(!cur||!pop||pop.hidden)return;var rs=cur.getClientRects(),vw=document.documentElement.clientWidth,vh=innerHeight;
-  var r=rs[0]||cur.getBoundingClientRect();if(cur._px!=null){for(var i=0;i<rs.length;i++){var x=rs[i];if(cur._px>=x.left-2&&cur._px<=x.right+2&&cur._py>=x.top-2&&cur._py<=x.bottom+2){r=x;break}}}
-  var sheet=vw<600;pop.classList.toggle('sheet',sheet);
-  if(sheet){pop.style.left='';pop.style.top='';pop.style.maxHeight='';if(adj){var lim=vh-pop.offsetHeight-14;if(r.bottom>lim&&r.top>70){var dy=Math.min(r.bottom-lim+8,r.top-70);lastY+=dy;scrollBy({top:dy,behavior:'smooth'})}}return}
-  if(adj==='scroll'&&(r.bottom<56||r.top>vh)){close();return}
-  var w=pop.offsetWidth,tocEl=document.querySelector('aside.toc'),minX=8;if(tocEl&&innerWidth>1024&&!document.body.classList.contains('toc-off')){var tr=tocEl.getBoundingClientRect();if(tr.right>0)minX=Math.max(8,tr.right+12);}var x0=Math.min(Math.max(minX,r.left+r.width/2-w/2),Math.max(minX,vw-w-8)),below=vh-r.bottom-14,above=r.top-14-60;
-  var mh=Math.max(170,Math.min(440,Math.max(below,above)));pop.style.maxHeight=mh+'px';var h=pop.offsetHeight;
-  var up=below<h&&above>below,y=up?r.top-h-10:r.bottom+10;
-  pop.classList.toggle('up',up);pop.style.left=x0+'px';pop.style.top=Math.max(62,Math.min(y,vh-h-6))+'px';
-  pop.querySelector('.vpa').style.left=Math.min(w-22,Math.max(12,r.left+r.width/2-x0-7))+'px'}
-function open(el){var r=parse(el.dataset.r||'');if(!r)return;var p=ensure();
-  if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}
-  cur=el;el.classList.add('on');el.setAttribute('aria-expanded','true');el.setAttribute('aria-controls','vpop');
-  var tt=title(r);p.setAttribute('aria-label',tt+'（和合本修订版，2010）');p.querySelector('.vpt').textContent=tt;p.querySelector('.vpl').href=url(r);p._txt='';
-  var bd=p.querySelector('.vpbd');bd.innerHTML='<p class="vpx vpld">载入经文…</p>';p.classList.remove('in');p.hidden=false;lastY=scrollY;
-  place();requestAnimationFrame(function(){p.classList.add('in')});
-  load(r.b).then(function(d){if(cur!==el)return;var o=body(r,d);bd.innerHTML=o.h;p._txt=o.t;p.querySelector('.vpk').hidden=!o.t;bd.scrollTop=0;place(true)})}
-function close(focus){if(!pop||pop.hidden)return;pop.classList.remove('in');pop.hidden=true;pop.style.transform='';if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)try{cur.focus({preventScroll:true})}catch(e){}}cur=null}
-function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}
-document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.vr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target))close()},true);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){close(true);return}var el=e.target.closest&&e.target.closest('.vr[data-r]');if(el&&(e.key==='Enter'||e.key===' '))act(el,e)});
-/* 预取：悬停 / 按下 / 聚焦时先载入该卷 */
-function pre(e){var el=e.target.closest&&e.target.closest('.vr[data-r]');if(el){var b=(el.dataset.r||'').split('.')[0];if(b)load(b)}}
-document.addEventListener('pointerover',pre,{passive:true});document.addEventListener('pointerdown',pre,{passive:true});document.addEventListener('focusin',pre);
-addEventListener('scroll',function(){if(!cur||raf)return;raf=requestAnimationFrame(function(){raf=0;if(pop.classList.contains('sheet')){if(Math.abs(scrollY-lastY)>innerHeight*0.9)close();return}place('scroll')})},{passive:true});
+  pop.querySelector('.vpxb').addEventListener('click',function(){close(true)});
+  pop.querySelector('.vpk').addEventListener('click',function(){
+    var b=this,t=pop._txt;if(!t)return;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){
+      var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();
+    }).finally(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1200)});
+  });
+  pop.querySelector('.vptabs').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-ch]');
+    if(!btn||!curRef)return;
+    var chNum=+btn.dataset.ch;
+    if(chNum===activeChap)return;
+    renderSelectedChapter(curRef,chNum);
+  });
+  // Mobile bottom sheet drag-down to dismiss
+  var hd=pop.querySelector('.vphd'),sy=0,dy=0;
+  hd.addEventListener('touchstart',function(e){if(!pop.classList.contains('sheet'))return;sy=e.touches[0].clientY;dy=0},{passive:true});
+  hd.addEventListener('touchmove',function(e){if(!sy)return;dy=Math.max(0,e.touches[0].clientY-sy);pop.style.transform='translateY('+dy+'px)'},{passive:true});
+  hd.addEventListener('touchend',function(){if(!sy)return;sy=0;if(dy>60)close();else pop.style.transform=''});
+  return pop;
+}
+
+function updateSourceBadge(used,fallback){
+  var bdg=pop.querySelector('.vpsrc');
+  var fts=pop.querySelector('.vpft-s');
+  var info=SOURCES[used]||SOURCES['rcuv-local'];
+  if(fallback){
+    bdg.textContent='已自动回退 · 本地和合本修订版 2010';
+    bdg.classList.add('fb');
+    fts.textContent='在线源不可达，已自动回退至本地离线 RCUV 2010';
+  }else{
+    bdg.textContent=info.short;
+    bdg.classList.remove('fb');
+    fts.textContent=info.label;
+  }
+}
+
+function place(keep){
+  if(!pop||!cur)return;
+  var mob=innerWidth<=700;
+  pop.classList.toggle('sheet',mob);
+  if(mob){pop.style.left=pop.style.top=pop.style.width='';return}
+  var r=cur.getBoundingClientRect();
+  if(keep==='scroll'&&(r.bottom<0||r.top>innerHeight)){close();return}
+  var tocEl=document.getElementById('toc');
+  var leftMin=12;
+  if(tocEl&&innerWidth>1024&&!document.body.classList.contains('toc-off')){
+    var tr=tocEl.getBoundingClientRect();
+    if(tr.width>0&&tr.right>0)leftMin=Math.max(12,Math.round(tr.right)+12);
+  }
+  var w=Math.min(curRef&&curRef.kind!=='verse'?520:460,innerWidth-leftMin-12);
+  pop.style.width=w+'px';
+  var ph=pop.offsetHeight||280,gap=8;
+  var y=r.bottom+gap;if(y+ph>innerHeight-12&&r.top-gap-ph>12)y=r.top-gap-ph;
+  y=Math.max(12,Math.min(y,innerHeight-ph-12));
+  var px=cur._px!=null?cur._px:(r.left+r.right)/2;
+  var x=Math.max(leftMin,Math.min(px-w/2,innerWidth-w-12));
+  pop.style.left=Math.round(x)+'px';pop.style.top=Math.round(y)+'px';
+}
+
+function renderSelectedChapter(r,chNum){
+  activeChap=chNum;
+  var tabs=pop.querySelector('.vptabs');
+  tabs.querySelectorAll('button[data-ch]').forEach(function(b){
+    var on=+b.dataset.ch===chNum;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  var bd=pop.querySelector('.vpbd');
+  bd.innerHTML='<p class="vpx vpld">载入第 '+chNum+unit(r)+'…</p>';
+  pop.querySelector('.vpl').href=url(r,chNum);
+  loadChap(r.b,chNum).then(function(res){
+    if(curRef!==r||activeChap!==chNum)return;
+    updateSourceBadge(res.used,res.fallback);
+    var o=renderChapterHtml(r,chNum,res.ch);
+    bd.innerHTML=o.h;
+    pop._txt=(BN[r.b]||r.b)+' 第 '+chNum+unit(r)+'\n'+o.t;
+    pop.querySelector('.vpk').hidden=!o.t;
+    bd.scrollTop=0;
+    place(true);
+  });
+}
+
+function open(el,forceReload){
+  var r=parse(el.dataset.r||'');if(!r)return;
+  if(cur&&cur!==el){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}
+  cur=el;curRef=r;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  var p=ensure();
+  p.querySelector('.vpt').textContent=title(r);
+  p.querySelector('.vpl').href=url(r,r.c1);
+  var tabs=p.querySelector('.vptabs');
+  var bd=p.querySelector('.vpbd');
+  bd.innerHTML='<p class="vpx vpld">载入经文…</p>';
+  if(!forceReload){p.classList.remove('in');p.hidden=false;lastY=scrollY;place();requestAnimationFrame(function(){p.classList.add('in')})}
+
+  if(r.kind==='chap'||r.kind==='chrange'||r.kind==='chlist'){
+    if(r.chs.length>1){
+      tabs.hidden=false;
+      tabs.innerHTML=r.chs.map(function(c){
+        return '<button type="button" role="tab" data-ch="'+c+'" aria-selected="false">第 '+c+unit(r)+'</button>';
+      }).join('');
+    }else{
+      tabs.hidden=true;tabs.innerHTML='';
+    }
+    renderSelectedChapter(r,r.chs[0]);
+    return;
+  }
+
+  // Verse or verse-range
+  tabs.hidden=true;tabs.innerHTML='';activeChap=0;
+  Promise.all(r.chs.map(function(c){return loadChap(r.b,c)})).then(function(results){
+    if(cur!==el)return;
+    var first=results[0]||{used:'rcuv-local',fallback:false};
+    var anyFb=results.some(function(x){return x&&x.fallback});
+    updateSourceBadge(first.used,anyFb);
+    var o=renderVersesHtml(r,results);
+    bd.innerHTML=o.h;
+    p._txt=title(r)+'\n'+o.t;
+    p.querySelector('.vpk').hidden=!o.t;
+    bd.scrollTop=0;
+    place(true);
+  });
+}
+
+function close(focus){
+  if(!pop||pop.hidden)return;
+  pop.classList.remove('in');pop.hidden=true;pop.style.transform='';
+  if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)try{cur.focus({preventScroll:true})}catch(e){}}
+  cur=null;curRef=null;activeChap=0;
+}
+
+function act(el,e){
+  e.preventDefault();e.stopPropagation();
+  if(el===cur){close();return}
+  el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;
+  open(el);
+}
+
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('.vr[data-r]');
+  if(el){act(el,e);return}
+  if(pop&&!pop.hidden&&!pop.contains(e.target))close();
+},true);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&cur){close(true);return}
+  var el=e.target.closest&&e.target.closest('.vr[data-r]');
+  if(el&&(e.key==='Enter'||e.key===' '))act(el,e);
+});
+
+/* Prefetch local book JSON on hover/press/focus */
+function pre(e){
+  var el=e.target.closest&&e.target.closest('.vr[data-r]');
+  if(el){var b=(el.dataset.r||'').split('.')[0];if(b)loadLocalBook(b)}
+}
+document.addEventListener('pointerover',pre,{passive:true});
+document.addEventListener('pointerdown',pre,{passive:true});
+document.addEventListener('focusin',pre);
+
+addEventListener('scroll',function(){
+  if(!cur||raf)return;
+  raf=requestAnimationFrame(function(){
+    raf=0;
+    if(pop.classList.contains('sheet')){if(Math.abs(scrollY-lastY)>innerHeight*0.9)close();return}
+    place('scroll');
+  });
+},{passive:true});
 addEventListener('resize',function(){if(cur)place()},{passive:true});
-window.__verse={open:open,close:function(){close()},get cur(){return cur}};
+
+window.__verse={open:open,close:function(){close()},getSource:getSource,setSource:setSource,get cur(){return cur}};
 })();
